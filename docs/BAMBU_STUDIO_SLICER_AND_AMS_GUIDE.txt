@@ -1,0 +1,39 @@
+BAMBU STUDIO & AMS PRINT GUIDE (v12.0)
+Every plate fits standard 256 × 256 mm Bambu beds (X1C, P1S, P1P, A1, X2D) with zero supports.
+
+GLOBAL SETTINGS (APPLY TO ALL PLATES)
+• Filament:      PETG (main wood-tone color + optional accent color)
+• Nozzle/Layer:  0.4 mm nozzle, 0.20 mm Standard layer height
+• Build Plate:   Clean Textured PEI (no brim needed)
+• Strength:      4 walls, 4 top shells, 4 bottom shells
+• Supports:      OFF on every plate
+
+PER-PLATE SETTINGS
+• Test (rail_and_latch_test):             25% Gyroid | Ironing OFF | ~14 min (print first!)
+• Tool (cork_cut_template):              100% Solid  | Ironing OFF | ~6 min
+• Plate 1 (plate_base_only + inlay):      80% Gyroid | Ironing ON  | ~530 g (~7h 30m)
+• Plate 2 (plate_spine_and_hardware):     20% Gyroid | Ironing ON  | ~105 g (~2h 10m)
+• Plate 3 (plate_waist_column):           20% Gyroid | Ironing ON  | ~110 g (~2h 20m)
+• Plate 4 (plate_side_left + inlay):      15% Gyroid | Ironing OFF | ~85 g  (~1h 55m)
+• Plate 5 (plate_side_right + inlay):     15% Gyroid | Ironing OFF | ~85 g  (~1h 55m)
+
+Ironing tip: When enabled (Plates 1–3), use All top surfaces, 30 mm/s, 10% flow.
+Why 4 walls on Plate 2? The locking clips and wedges are thin enough that 4 walls
+automatically prints them 100% solid while keeping the spine light at 20% infill.
+
+HOW TO LOAD AMS MULTI-COLOR PLATES (ONLY 3 COLOR SWAPS PER PLATE!)
+  1. Click Add in Bambu Studio and Ctrl+Select BOTH the host STL and its matching
+     inlay STL at the same time (example: plate_side_left.stl + plate_inlay_left.stl).
+  2. When Bambu Studio asks "Load these files as a single object with multiple parts?",
+     click YES.
+  3. Do NOT click Auto-Arrange (all parts are already centered and aligned).
+  4. In the left sidebar, switch to Objects and assign:
+     • Host part  -> Slot 1 (main PETG color)
+     • Inlay part -> Slot 2 (accent PETG color)
+
+NO AMS? (SINGLE-COLOR OR SEPARATE PRESS-FIT INLAYS)
+• For a clean single-color stand, just skip the inlay STLs (or pick "Minimalist" in
+  the Configurator).
+• Want contrasting inlays without an AMS? Switch inlay_fit_mode to "press_fit" before
+  exporting. Print the inlays flat in your accent color and seat them with a tiny drop
+  of gel superglue.

@@ -1,0 +1,24 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0) — 3D Model Geometry License
+
+Project : Parametric Appalachian Mountain Dulcimer Stand — Zero-Hardware Heirloom (v12.0)
+Author  : Randall North (2026)
+
+This license applies to the parametric OpenSCAD model source
+(dulcimer_stand_v12_0_certified_Applecreek_ACD200K.scad) and any exported
+3D-printable meshes (.3mf, .stl) generated from it.
+
+You are free to:
+- Share — copy and redistribute the material in any medium or format.
+- Adapt — remix, transform, and build upon the material.
+
+Under the following terms:
+- Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made.
+- NonCommercial — You may not use the material for commercial purposes
+  (selling printed copies or digital files without explicit permission).
+- ShareAlike — If you remix, transform, or build upon the material, you must
+  distribute your contributions under the same license as the original.
+
+Full legal text:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode

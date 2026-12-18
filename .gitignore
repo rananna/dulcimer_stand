@@ -1,0 +1,20 @@
+# Local OpenSCAD / Bambu Studio build exports & logs
+STL_Export_*/
+exported_plates/
+dist/
+_logs/
+openscad_*.log
+manifest.txt
+*.stl
+*.3mf
+*.bak
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

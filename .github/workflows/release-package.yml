@@ -1,0 +1,61 @@
+name: Build MakerWorld Release Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run offline geometry & packaging audit (when present)
+        shell: bash
+        run: |
+          if [ -f audit_dulcimer_stand.py ]; then
+            python3 audit_dulcimer_stand.py --dir . --mode repo
+          fi
+
+      - name: Assemble release archive and SHA-256 checksums
+        shell: bash
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          if [ -z "$VER" ] || [ "$GITHUB_REF_TYPE" != "tag" ]; then
+            VER="snapshot-$(date -u +%Y%m%d)"
+          fi
+          REPO_SLUG="${GITHUB_REPOSITORY#*/}"
+          [ -z "$REPO_SLUG" ] && REPO_SLUG="dulcimer_stand"
+          OUT_ZIP="${REPO_SLUG}_release_${VER}.zip"
+          mkdir -p dist/stage
+          shopt -s nullglob
+          for f in *.scad index.html EXPORT_STLS_WINDOWS.bat export_stls.sh audit_dulcimer_stand.py README.md LICENSE LICENSE-MODEL.txt; do
+            [ -f "$f" ] && cp "$f" dist/stage/
+          done
+          [ -d docs ] && cp -r docs dist/stage/
+          [ -d assets ] && cp -r assets dist/stage/
+          (cd dist/stage && zip -r "../${OUT_ZIP}" .)
+          (cd dist && sha256sum "${OUT_ZIP}" > SHA256SUMS.txt)
+          echo "OUT_ZIP=dist/${OUT_ZIP}" >> "$GITHUB_ENV"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: makerworld-release-package
+          path: |
+            ${{ env.OUT_ZIP }}
+            dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release on tag push
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.OUT_ZIP }}
+            dist/SHA256SUMS.txt

@@ -1,0 +1,40 @@
+ENGINEERING SPECIFICATIONS & CHANGELOG (v12.0 MASTER LUTHIER + GITHUB PAGES BUNDLE)
+
+v12.0 MASTER LUTHIER AESTHETIC & ERGONOMIC OVERHAUL (8 MAJOR UPGRADES)
+Implemented across OpenSCAD 2021.01+, the Offline / GitHub Pages 3D WebGL PBR Studio, 5 Technical SVGs, and the MakerWorld Copy-Paste Upload Kit (all 100% support-free, zero hardware, zero glue):
+
+1. Flush / Concealed Front U-Lock Clip Catch Pockets (0.00 mm Front Protrusion, SF = 2.20×):
+   Recessed 2.6 mm deep (14.7 × 8.5 mm) counterbored catch pockets into the front face of all Spine, Riser, Yoke, and Test Coupon mortises and re-engineered the Diamond-Stud U-Lock Clip (12.60 mm cam shank, 1.85 mm × 14.4 mm deep-slotted flex legs, 19.2 mm overall) so its barbs snap flush (-0.20 mm recessed) inside the 12.4 mm clamped stack with 1.14% peak strain (SF = 2.20×).
+
+2. Swept Violin-Shoulder Back Spine Transition:
+   Replaced the rectangular Back Spine top with smooth S-curve Bézier violin shoulders tapering gracefully from inner_span down to 48.0 mm (split riser) or 44.0 mm (single yoke) above the side rails, finished with a matching 1.0 mm 45° rear perimeter bevel while keeping the front PEI face dead flat.
+
+3. Support-Free 2.2 mm 45° Floating Shadow-Line Base Undercut & Finger-Lift Grip:
+   Replaced the lower 2.2 mm vertical base rim with an exact 45.0° inward reverse bevel, creating an architectural floating shadow line and effortless fingertip grip around the C-bout waist for one-handed lifting (ACD200K @ 80% gyroid stability: 20.0° rear / 21.3° side / 24.9° front; 220 g scroll bump force).
+
+4. 3D-Flared Entry Chamfers on Waist Caliper Cheeks & Front Capture Bar:
+   Upgraded each Waist Caliper Cheek to a 3-segment smooth-lofted 2.0 mm upper 3D funnel flare above the exact 18.0 mm cork zone + 2.0 mm lower taper (0° overhang) and wrapped the 1.6 mm 45° side-frame rim bevel smoothly over the upper Front Capture Bar scroll.
+
+5. Customizable Front Apron Nameplate Cartouche (apron_text & apron_text_size):
+   Leave apron_text = "" for the classic Appalachian diamond-and-star medallion, or enter up to 14 characters (e.g., "D-A-D", "ACD-200K") for bold Liberation Serif carved/AMS flush lettering framed by miniature folk diamonds — previewed live in WebGL and exported cleanly in plate_base_only + plate_base_inlays.
+
+6. Double-Sided Sound-Hole Bevels & Stepped Luthier Plinth Shadow Reveal:
+   Added matching support-free front and rear chamfers to the Back Spine sound-hole, Fluted Riser lancet filigree, and pierced Swan-Neck Yoke heart, plus a crisp 0.8 × 0.5 mm stepped shadow-reveal groove tracing the base of the raised violin plinth (0° overhang).
+
+7. Ergonomic Rear Finger-Hook Carry Cutout (enable_carry_grip):
+   Added a double-beveled (1.2 mm 45° comfort chamfers both sides) arched carry cutout centered on the Back Spine near the stand's CG (>= 39 mm above sound-hole, 4.5 mm below rear splint tip).
+
+8. Parametric Underside Silicone Bumper Sizing (silicone_pad_od & silicone_pad_depth):
+   Exposed underside silicone pocket diameter (0–24 mm, default 20.0 mm, +0.4 mm drop-in clearance; 0 = flat underside) and depth (0–2.0 mm, default 0.6 mm) as guarded Customizer sliders and HTML quick-pick presets (20 mm Pad, 9.3 mm Dot, Flat), with the rear center pad at Y = -130.5 mm clearing the 2.2 mm shadow undercut.
+
+v12.0 GITHUB PAGES + MAKERWORLD INTEGRATION & HARDENING:
+• GitHub Pages Repo-Ready Bundle: Promoted verified 3D WebGL Studio directly to root index.html with Open Graph / Twitter Card meta tags, added .nojekyll, expanded .gitignore (STL_Export_*/, openscad_*.log, dist/), custom 1280×640 walnut & maple social preview PNG, dual MIT + CC BY-NC-SA 4.0 licenses, hardened GitHub Actions release-package.yml workflow with automatic audit step, and fixed $PSScriptRoot-based CONFIGURE_PROJECT.bat / scripts/configure_project.ps1.
+• Hardened v4 Batch Exporters (Windows + macOS/Linux): Full 40-pass cmd.exe & bash parity — pure 7-bit ASCII (0 mojibake), DisableDelayedExpansion path safety (!, &, parentheses), UNC pushd/popd, octal 01/08/09 input blocking, Downloads dedup + *.scad fallback, drag-and-drop folder/extension validation, clean PATH/Install/Scoop/Registry OpenSCAD discovery, auto-probed --backend=Manifold (2024+ speedup, 2021.01 safe), CLI flags (--test-only/--3mf/--dry-run/--no-pause/--no-open), >84-byte binary STL header guard on both core & optional plates, all-6 optional flag pre-skipping, isolated _logs/ folder, inline ERROR/WARNING console preview, unified manifest SUMMARY, and scoped URL-safe configure_project.ps1.
+• Back Spine Paired F-Hole Bridge Fix: Corrected spine_fhole_sc ((spine_sh_max_hw - 2.5) / 37.5) and spine_fhole_dx (18.75 * spine_fhole_sc + 2.5) for a clean 5.05 mm solid PETG center bridge (3.61 mm after 1.06× chamfer) and non-self-intersecting scalePolyCentroid WebGL hole bevels.
+• WebGL Mobile High-Precision Fix: Upgraded vertex shader to precision highp float, tightened frustum to near=20 / far=2800, removed 3 internal coplanar downward base caps while preserving analytic volume (baseMesh.volMM3).
+
+KEY PRIOR MILESTONES (v11.6 – v11.10)
+• v11.10: Centered fox_wedge_key (seam - 17.5), WebGL wedge rotY(PI) parity, +1.5 mm spine stiffening-rib vertical clearance, extreme-corner side_y_max_est, keyboard-accessible accent swatches, exact 4-tab Customizer checklist.
+• v11.9: Fixed MakerWorld Customizer view_mode dropdown comma parsing; moved 7 structural constants to /* [Hidden] */; upgraded calibration coupon clip block to full 15.0 mm stack; split Windows batch exporter into core vs optional modes.
+• v11.8: 192-corner extreme slider stress sweep; clamped inner_span_override <= 110 mm; guarded backrest_h_eff & yoke_h <= 148 mm for zero bed overflow across all slider extremes.
+• v11.6–v11.7: Transitioned to 100% zero-hardware solid dense 80% gyroid Violin-Bout Base and 5 spacious edge-safe plates; added smooth zero-step smooth_loft_poly() chamfers, 0.30 mm baked first-layer elephant-foot relief, and printable 1.0 mm cork stencil.
