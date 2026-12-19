@@ -291,7 +291,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <label class="check-row"><input type="checkbox" id="enableBasePurfling" checked> Double Violin-Bout Base Purfling Borders (Wing + Plinth)</label>
  <div class="grid2" style="margin-top:4px">
  <div class="field"><label for="apronText">Apron Nameplate</label><input type="text" id="apronText" maxlength="14" placeholder="Medallion (blank)" style="width:100%;padding:7px 9px;border:1px solid #d5c6b4;border-radius:9px;background:#fff;font-size:.86rem;font-weight:600"></div>
- <div class="field"><label for="apronTextSize">Text Size (mm)</label><input type="number" id="apronTextSize" value="7.0" min="4.5" max="9.5" step="0.5"></div>
+ <div class="field"><label for="apronTextSize">Text Size (mm)</label><input type="number" id="apronTextSize" value="7.0" min="4.5" max="14.0" step="0.5"></div>
  </div>
  <label class="check-row"><input type="checkbox" id="enableColumnAccents"> Column Sound-Hole &amp; Yoke Heart Accent Framing (Plates 2 &amp; 3 AMS)</label>
  <label class="check-row" id="pairedFholesRow"><input type="checkbox" id="spinePairedFholes" checked> Paired Mirrored Twin F-Holes on Back Spine</label>
@@ -669,7 +669,7 @@ function computeKinematics(){
  xOrigin:xOrigin,boutDrop:boutDrop,cradleY:cradleY,openAir:openAir,tableAir:tableAir,backrestH:backrestH,
  zSpineAtDeck:zSpineAtDeck,bridgeDepth:bridgeDepth,
  effWidth:effWidth,effDepth:effDepth,zMinFoot:zMinFoot,zMaxFoot:zMaxFoot,
- silPadOD:safeNum(state.silPadOD,20.0,0,24),silPadDepth:safeNum(state.silPadDepth,0.6,0,2.0),apronTextSize:safeNum(state.apronTextSize,7.0,4.5,9.5),baseInfillPct:baseInfillPct,baseMass:baseMass,cgY:cgY,cgZ:cgZ,rearTip:rearTip,frontTip:frontTip,sideTip:sideTip,
+ silPadOD:safeNum(state.silPadOD,20.0,0,24),silPadDepth:safeNum(state.silPadDepth,0.6,0,2.0),apronTextSize:safeNum(state.apronTextSize,7.0,4.5,14.0),baseInfillPct:baseInfillPct,baseMass:baseMass,cgY:cgY,cgZ:cgZ,rearTip:rearTip,frontTip:frontTip,sideTip:sideTip,
  minTip:minTip,bumpForce:bumpForce,totalMass:totalMass
  };
 }
@@ -908,7 +908,7 @@ function generateOpenSCAD(k){
 "enable_base_marquetry = "+(state.enableBaseInlay?"true":"false")+";",
 "enable_base_purfling = "+(state.enableBasePurfling?"true":"false")+"; // Double 1.8 mm purfling ribbons (outer violin wing + raised plinth)",
 "apron_text = \""+safeApronTxt+"\";",
-"apron_text_size = "+k.apronTextSize.toFixed(1)+"; // [4.5:0.5:9.5]",
+"apron_text_size = "+k.apronTextSize.toFixed(1)+"; // [4.5:0.5:14.0]",
 "enable_column_accents = "+(state.enableColumnAccents?"true":"false")+"; // Optional contrasting frame around Spine sound-hole & Yoke heart",
 "spine_paired_fholes = "+(state.spinePairedFholes?"true":"false")+"; // Mirrored twin F-holes on Back Spine when side_motif==f_hole",
 "show_ams_alignment_pins = "+(state.showAmsPins?"true":"false")+"; // Optional 0.20 mm corner dots to lock multi-STL AMS XY registration",
@@ -1237,10 +1237,10 @@ function generateOpenSCAD(k){
 "module base_apron_diamond_2d() {",
 " // Custom Engraved/AMS Nameplate Cartouche (when apron_text != \"\") or Classic Folk Diamond-and-Star Medallion",
 " translate([0, 77.5]) if (len(apron_text) > 0) {",
-" eff_sz = min(apron_text_size, (inner_span - 14.0) / max(1.0, len(apron_text) * 0.72));",
-" union() {",
+" eff_sz = min(apron_text_size, (inner_span - 14.0) / max(1.0, len(apron_text) * 0.68));",
+" rotate([0, 0, 180]) union() {",
 " text(apron_text, size=eff_sz, font=\"Liberation Serif:style=Bold\", halign=\"center\", valign=\"center\");",
-" dx_flank = min(inner_span/2 - 9.5, max(16.0, len(apron_text) * eff_sz * 0.40 + 6.5));",
+" dx_flank = min(inner_span/2 - 9.5, max(16.0, len(apron_text) * eff_sz * 0.38 + 6.5));",
 " if (dx_flank > len(apron_text) * eff_sz * 0.34 + 3.0)",
 " for (sx = [-1, 1]) translate([sx * dx_flank, 0]) folk_diamond_2d(3.2, 2.0);",
 " }",
@@ -2870,19 +2870,41 @@ function renderDimOverlay(V,P,cssW,cssH){
 var gl=null,prog=null,sceneItems=[],texMap={},use2DFallback=false,dirty=true;
 var cam={yaw:0.65,pitch:0.30,dist:680,tx:0,ty:235,tz:-25};
 
-function makeApronTextTex(txt,bgHex,fgHex){
- var c=document.createElement("canvas");c.width=512;c.height=128;
+function makeApronTextTex(txt,bgHex,fgHex,szMm,quadW,quadD,innerSpan){
+ var c=document.createElement("canvas");c.width=1024;c.height=512;
  var ctx=c.getContext("2d");
- ctx.fillStyle=bgHex||"#3b2618";ctx.fillRect(0,0,512,128);
- ctx.fillStyle=fgHex||"#dfc294";
- ctx.font="bold 64px Georgia,serif";ctx.textAlign="center";ctx.textBaseline="middle";
- ctx.fillText(txt||"",256,66);
+ ctx.fillStyle=bgHex||"#3b2618";ctx.fillRect(0,0,1024,512);
+ var s=String(txt||"").trim();
+ if(s.length>0){
+  var qw=quadW||58, qd=quadD||28, isp=innerSpan||71;
+  var effSz=Math.min(szMm||7.0,(isp-14.0)/Math.max(1.0,s.length*0.68));
+  var pxY=512.0/qd, pxX=1024.0/qw, fontPx=Math.max(24,(effSz/0.71)*pxY);
+  ctx.save();
+  ctx.translate(512,256);
+  ctx.scale(pxX/pxY,1.0);
+  ctx.fillStyle=fgHex||"#dfc294";
+  ctx.font="bold "+fontPx.toFixed(1)+"px Georgia,serif";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(s,0,-fontPx*0.03);
+  var dxF=Math.min(isp/2.0-9.5,Math.max(16.0,s.length*effSz*0.38+6.5));
+  if(dxF>s.length*effSz*0.34+3.0){
+   for(var sx=-1;sx<=1;sx+=2){
+    var cx=sx*dxF*pxY, rx=3.2*pxY, ry=2.0*pxY;
+    ctx.beginPath();ctx.moveTo(cx,-ry);ctx.lineTo(cx+rx,0);ctx.lineTo(cx,ry);ctx.lineTo(cx-rx,0);ctx.closePath();ctx.fill();
+   }
+  }
+  ctx.restore();
+ }
  var t=texMap.apron||gl.createTexture();
  gl.bindTexture(gl.TEXTURE_2D,t);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+ gl.generateMipmap(gl.TEXTURE_2D);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ var aniso=gl.getExtension("EXT_texture_filter_anisotropic")||gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+ if(aniso){gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)||4));}
  return t;
 }
 function makeProceduralTex(kind){
@@ -3060,7 +3082,7 @@ function buildPlateGeometryList(k,sv){
  var apMed=mergeMeshes([buildExtrudeMesh([[0,5.4],[10.5,0],[0,-5.4],[-10.5,0]],[],0.6), buildExtrudeMesh(starPoly(5.2,1.6),[],0.6)]);
  add("part",st8,mInlay,M4.mul(bedT(128,153-125.5,14.06),M4.rotX(-Math.PI/2)),{inlay:true});
  var aTxtP=String(state.apronText||"").trim();
- if(aTxtP.length>0&&gl&&!use2DFallback){texMap.apron=makeApronTextTex(aTxtP,pal.base,state.inlayColor);add("part",buildNameplateQuadMesh(Math.min(k.innerSpan-12,56),14),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},bedT(128,153+77.5,6.22),{inlay:true});}else{add("part",apMed,mInlay,M4.mul(bedT(128,153+77.5,6.22),M4.rotX(-Math.PI/2)),{inlay:true});}
+ if(aTxtP.length>0&&gl&&!use2DFallback){var npW=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(aTxtP,pal.base,state.inlayColor,k.apronTextSize,npW,28,k.innerSpan);add("part",buildNameplateQuadMesh(npW,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.mul(bedT(128,153+77.5,6.22),M4.rotY(Math.PI)),{inlay:true});}else{add("part",apMed,mInlay,M4.mul(bedT(128,153+77.5,6.22),M4.rotX(-Math.PI/2)),{inlay:true});}
  for(var ds=-1;ds<=1;ds+=2){
  add("part",buildExtrudeMesh([[0,3.6],[6.4,0],[0,-3.6],[-6.4,0]],[],0.6),mInlay,M4.mul(bedT(128+ds*k.innerSpan*0.36,153-125.0,14.02),M4.rotX(-Math.PI/2)),{inlay:true});
  if(k.innerSpan<=86.0){var wxS=Math.min(67.5,k.halfInner+k.frameThick+12.5);
@@ -3069,7 +3091,7 @@ function buildPlateGeometryList(k,sv){
  if(k.innerSpan<=108.0)add("part",buildExtrudeMesh(starPoly(6.2,1.7),[],0.6),mInlay,M4.mul(bedT(128+ds*(k.halfInner+12.0),153+64.5,14.02),M4.rotX(-Math.PI/2)),{inlay:true});
  }
  }
- if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor);add("part",buildNameplateQuadMesh(Math.min(k.innerSpan-12,56),14),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},bedT(128,153+77.5,6.22),{inlay:true});}
+ if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){var npW2=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor,k.apronTextSize,npW2,28,k.innerSpan);add("part",buildNameplateQuadMesh(npW2,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.mul(bedT(128,153+77.5,6.22),M4.rotY(Math.PI)),{inlay:true});}
  if(state.enableBasePurfling){
  var apronClip=function(x,y){return Math.abs(x)<k.halfInner+5.5&&y>59.0;};
  add("part",buildClippedPurflingMesh(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null),3.5,1.8,0.6,apronClip),mInlay,M4.mul(bedT(128,153,10.04),M4.rotX(-Math.PI/2)),{inlay:true});
@@ -3217,7 +3239,7 @@ function buildScene(k){
  ]);
  add("base",bigStar8,mInlay,M4.mul(M4.translate(0,14.04,-125.5),M4.rotX(-Math.PI/2)));
  var aTxt=String(state.apronText||"").trim();
- if(aTxt.length>0&&gl&&!use2DFallback){texMap.apron=makeApronTextTex(aTxt,pal.base,state.inlayColor);add("base",buildNameplateQuadMesh(Math.min(k.innerSpan-12,56),14),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.translate(0,6.22,77.5));}else{add("base",apMed,mInlay,M4.mul(M4.translate(0,6.10,77.5),M4.rotX(-Math.PI/2)));}
+ if(aTxt.length>0&&gl&&!use2DFallback){var npWA=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(aTxt,pal.base,state.inlayColor,k.apronTextSize,npWA,28,k.innerSpan);add("base",buildNameplateQuadMesh(npWA,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.translate(0,6.22,77.5));}else{add("base",apMed,mInlay,M4.mul(M4.translate(0,6.10,77.5),M4.rotX(-Math.PI/2)));}
  for(var ds=-1;ds<=1;ds+=2){
  add("base",diam,mInlay,M4.mul(M4.translate(ds*(k.innerSpan*0.36),14.04,-125.0),M4.rotX(-Math.PI/2)));
  if(k.innerSpan<=86.0){var wxSA=Math.min(67.5,k.halfInner+k.frameThick+12.5);
@@ -3226,7 +3248,7 @@ function buildScene(k){
  if(k.innerSpan<=108.0)add("base",smStar,mInlay,M4.mul(M4.translate(ds*(k.halfInner+12.0),14.04,64.5),M4.rotX(-Math.PI/2)));
  }
  }
- if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor);add("base",buildNameplateQuadMesh(Math.min(k.innerSpan-12,56),14),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.translate(0,6.22,77.5));}
+ if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){var npWA2=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor,k.apronTextSize,npWA2,28,k.innerSpan);add("base",buildNameplateQuadMesh(npWA2,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.translate(0,6.22,77.5));}
  // Double Violin-Bout Purfling Ribbons (clipped cleanly at the curved front apron opening!)
  if(state.enableBasePurfling){
  var apronClipFlip=function(x,y){return Math.abs(x)<k.halfInner+5.5&&y<-59.0;};
@@ -3830,7 +3852,7 @@ function loadHashConfig(){
  state.insertHoleD=safeNum(state.insertHoleD,4.2,3.8,4.8);
  state.silPadOD=safeNum(state.silPadOD,20.0,0,24);
  state.silPadDepth=safeNum(state.silPadDepth,0.6,0,2.0);
- state.apronTextSize=safeNum(state.apronTextSize,7.0,4.5,9.5);
+ state.apronTextSize=safeNum(state.apronTextSize,7.0,4.5,14.0);
  if(!PALETTES[state.palette])state.palette="appalachian";
  if(!/^#[0-9a-fA-F]{6}$/.test(state.inlayColor))state.inlayColor=PALETTES[state.palette].inlay;
  document.querySelectorAll("#unitToggle button").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-unit")===state.unitMode);});
@@ -4125,7 +4147,7 @@ function bindEvents(){
  document.getElementById(pair[0]).addEventListener("change",function(){state[pair[1]]=this.value;updateAll();});
  });
  document.getElementById("baseInfill").addEventListener("change",function(){state.baseInfill=parseInt(this.value,10)||80;updateAll();});
- [["silPadOD","silPadOD"],["silPadDepth","silPadDepth"],["apronTextSize","apronTextSize"]].forEach(function(pair){var el=document.getElementById(pair[0]);el.addEventListener("wheel",function(e){e.preventDefault();el.blur();},{passive:false});el.addEventListener("input",function(){var v=parseFloat(this.value);if(isFinite(v))state[pair[1]]=v;updateAll();});});
+ [["silPadOD","silPadOD"],["silPadDepth","silPadDepth"],["apronTextSize","apronTextSize"]].forEach(function(pair){var el=document.getElementById(pair[0]);el.addEventListener("wheel",function(e){e.preventDefault();el.blur();},{passive:false});function syncF(){var v=parseFloat(el.value);if(isFinite(v))state[pair[1]]=v;updateAll();}el.addEventListener("input",syncF);el.addEventListener("change",syncF);});
  document.getElementById("apronText").addEventListener("input",function(){state.apronText=this.value.replace(/["\\\r\n]/g,"").slice(0,14);updateAll();});
  document.querySelectorAll("#silQuickRow button").forEach(function(b){b.addEventListener("click",function(){var pts=b.getAttribute("data-sil").split(",");state.silPadOD=parseFloat(pts[0]);state.silPadDepth=parseFloat(pts[1]);document.getElementById("silPadOD").value=state.silPadOD;document.getElementById("silPadDepth").value=state.silPadDepth;updateAll();});});
 
