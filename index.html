@@ -142,7 +142,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <div class="pill-row">
  <span class="pill">No Glue or Epoxy Needed</span>
  <span class="pill">14 mm Smooth-Front Column (Flat-Pack Bolts)</span>
- <span class="pill">M3&times;8 SHCS + M3&times;5&times;4 Brass Inserts</span>
+ <span class="pill">M3&times;8 mm Screws + M3&times;5&times;4 Brass Inserts</span>
  <span class="pill">No Print Supports &bull; No Metal Weights</span>
  <span class="pill">20 mm Tail Strap-Button Clearance</span>
  <span class="pill">2 Spare Rear Accessory Insert Holes</span>
@@ -236,20 +236,20 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <div class="grid2">
  <div class="field" id="mountFields"><label for="mountProt">Mount Protrusion (<span class="u-lbl">mm</span>)</label><input type="number" id="mountProt" value="15" min="0" max="28" step="1" data-hl="mount"></div>
  <div class="field"><label for="saddleAngle">Saddle V-Angle (&deg;)</label><input type="number" id="saddleAngle" value="68.0" min="0.0" max="72.0" step="1.0" data-hl="bout"></div>
- <div class="field"><label for="tolMM">PETG Tolerance (mm)</label><input type="number" id="tolMM" value="0.22" min="0.12" max="0.40" step="0.02"></div>
- <div class="field"><label for="insertHoleD">M3 Insert Hole &Oslash; (mm)</label><input type="number" id="insertHoleD" value="4.3" min="3.8" max="4.8" step="0.1"></div>
+ <div class="field"><label for="tolMM">PLA Tolerance (mm)</label><input type="number" id="tolMM" value="0.20" min="0.12" max="0.40" step="0.02"></div>
+ <div class="field"><label for="insertHoleD">M3 Insert Hole &Oslash; (mm)</label><input type="number" id="insertHoleD" value="4.2" min="3.8" max="4.8" step="0.1"></div>
  </div>
  </div>
 
  <div class="card">
  <h2>2. Stability, Base Density &amp; Waist Column</h2>
  <div class="field">
- <label for="baseInfill">Plate 1 Base Infill Density (Solid PETG &mdash; No Metal Weights)</label>
+ <label for="baseInfill">Plate 1 Base Infill Density (Solid PLA &mdash; No Metal Weights)</label>
  <select id="baseInfill">
- <option value="80" selected>80% Gyroid (~515 g) &mdash; Recommended Flat &amp; Planted</option>
- <option value="100">100% Solid PETG (~601 g) &mdash; Maximum Stability</option>
- <option value="60">60% Gyroid (~439 g) &mdash; Balanced</option>
- <option value="45">45% Gyroid (~363 g) &mdash; Filament-Saver</option>
+ <option value="80" selected>80% Gyroid (~503 g) &mdash; Recommended Flat &amp; Planted</option>
+ <option value="100">100% Solid PLA (~587 g) &mdash; Maximum Stability</option>
+ <option value="60">60% Gyroid (~429 g) &mdash; Balanced</option>
+ <option value="45">45% Gyroid (~354 g) &mdash; Filament-Saver</option>
  </select>
  </div>
  <label class="check-row"><input type="checkbox" id="enableWaist" checked> Tailored Harp Column &amp; Swan-Neck Waist Yoke</label>
@@ -283,7 +283,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <div class="motif-swatch" id="motifSwatch" title="Live 2D Motif Preview"></div>
  </div>
  <div class="seg" id="motifStyleSeg">
- <button type="button" class="active" data-val="colored_inlay">Colored PETG Inlay</button>
+ <button type="button" class="active" data-val="colored_inlay">Colored PLA Inlay</button>
  <button type="button" data-val="blank_hole">Blank Hole (Cutout)</button>
  </div>
  <label class="check-row"><input type="checkbox" id="enablePurfling" checked> Luthier Purfling Border Inlay (1.8 mm Bold Ribbon)</label>
@@ -326,7 +326,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <button type="button" class="btn primary full" id="btnDownload">1. Download High-Res 5-Plate OpenSCAD v12.0 (.scad)</button>
  <button type="button" class="btn full" id="btnCopyScad">2. Copy Complete .scad Code (Android Safe)</button>
  <button type="button" class="btn full" id="btnPrintSheet">3. Print 1-Page Workbench Sheet</button>
- <div class="notice"><strong>How to Export STLs:</strong> Download your custom <code>.scad</code> file and open it in <strong>OpenSCAD 2021.01+</strong> (or double-click <code>EXPORT_STLS_WINDOWS.bat</code>). Print <code>rail_and_latch_test</code> (~16 min) first to test all joints, rubber foot, cork strip, and 3-step M3 brass insert sizing before printing the full stand.</div>
+ <div class="notice"><strong>How to Export STLs:</strong> Download your custom <code>.scad</code> file and open it in <strong>OpenSCAD 2021.01+</strong> (or double-click <code>EXPORT_STLS_WINDOWS.bat</code>). Print <code>rail_and_latch_test</code> (~75 g PLA, ~1h 35m) first to test all joints, rubber foot, cork strip, and 3-step M3 brass insert sizing before printing the full stand.</div>
  </div>
  </aside>
 
@@ -440,8 +440,8 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
 
  <section class="pane" id="pane-print">
  <div class="card">
- <h2 id="printTitle">Bambu Studio Print Plan (256&times;256 mm, PETG, No Supports)</h2>
- <div class="notice" id="plateNote" style="margin-bottom:8px">Every plate prints without supports on a standard 256&times;256 mm bed. Printing the base at 80% Gyroid gives it enough weight (~515 g) without metal washers or sand.</div>
+ <h2 id="printTitle">Bambu Studio Print Plan (256&times;256 mm, PLA, No Supports)</h2>
+ <div class="notice" id="plateNote" style="margin-bottom:8px">Every plate prints without supports on a standard 256&times;256 mm bed. Printing the base at 80% Gyroid gives it enough weight (~503 g) without metal washers or sand.</div>
  <table class="spec" id="slicerTable">
  <thead><tr><th>Print Plate (<code>view_mode</code>)</th><th>What&rsquo;s on This Plate</th><th>Bed Margin Check</th><th>Est. Filament, Time &amp; Settings</th></tr></thead>
  <tbody id="slicerBody"></tbody>
@@ -452,16 +452,16 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <li><strong>Export Your STLs:</strong> Double-click <code>EXPORT_STLS_WINDOWS.bat</code> (or open your <code>.scad</code> in OpenSCAD 2021.01+, set <code>render_quality = &quot;export&quot;</code>, pick each plate in <code>view_mode</code>, press <strong>F6</strong>, and export STL).</li>
  <li><strong>Multi-Color with AMS (<code>ams_flush</code>):</strong> Ctrl+Select a main plate STL and its matching inlay STL together (for example, <code>plate_side_left</code> + <code>plate_inlay_left</code>) and click <strong>Yes</strong> to load them as one multi-part object. Do <strong>not</strong> click Auto-Arrange. Assign Slot 1 (main color) and Slot 2 (accent color). On Plate 1, move the prime tower into an open corner outside the curved base or flush into infill.</li>
  <li><strong>Accent Rear Splice Plates (Optional):</strong> On Plate 2, you can assign the flush rectangular splice plates to your accent filament (Slot 2) for a clean two-tone rear detail.</li>
- <li><strong>Finish Tips:</strong> Use <strong>0.20 mm Standard layers</strong> (required so all 3 single-layer sacrificial bridges and the 5.4 mm splice plate align cleanly) with 4 walls and zero supports. Slice <strong>Plate 1</strong> at <strong>80% Gyroid</strong> so the base is heavy and flat; turn on <strong>Top-Surface Ironing</strong> (All top surfaces, 30 mm/s, 10% flow) for <strong>Plates 1, 2 &amp; 3</strong> and print Plates 4 &amp; 5 face-down on Textured PEI.</li>
+ <li><strong>Finish Tips:</strong> Use <strong>0.20 mm Standard layers</strong> (required so all 1-layer printable bridges and the 5.4 mm splice plate align cleanly) with 4 walls and zero supports. Slice <strong>Plate 1</strong> at <strong>80% Gyroid</strong> so the base is heavy and flat; turn on <strong>Top-Surface Ironing</strong> (All top surfaces, 30 mm/s, 10% flow) for <strong>Plates 1, 2 &amp; 3</strong> and print Plates 4 &amp; 5 face-down on Textured PEI.</li>
  </ol>
 
  <h2>Shopping List</h2>
  <table class="spec">
  <thead><tr><th>Item</th><th>What to Get</th><th>Why It&rsquo;s Used</th></tr></thead>
  <tbody>
- <tr><td>PETG Filament</td><td id="bomFilament">~920 g Matte Dark Walnut or Cherry PETG (1&times; 1 kg spool) + ~35 g Honey Maple / Brass accent PETG</td><td>Strong, bump-resistant, and looks like rubbed wood on a textured PEI plate</td></tr>
- <tr><td>M3&times;8 mm Socket-Head Screws</td><td id="bomScrews">9 screws (split column: 2&times;4 rear splice + 1 underside base lock) &mdash; standard M3 SHCS</td><td>Bolts the rear splice plates and underside base lock tight with zero glue (flat-packable!)</td></tr>
- <tr><td>M3&times;5 OD &times; 4 mm Brass Inserts</td><td id="bomInserts">9 inserts (+ 2 optional for the spare rear accessory insert holes = 11 total)</td><td>Heat-set into built-in funnel holes for strong metal threads in PETG</td></tr>
+ <tr><td>PLA Filament</td><td id="bomFilament">~1,025 g Matte Dark Walnut or Cherry PLA (plan on 2 spools, or drop Plate 1 to 70&ndash;75% Gyroid for a single 1 kg spool) + ~35 g Honey Maple / Brass accent PLA</td><td>Rigid, crisp-detail, and looks like rubbed wood on a textured PEI plate (indoor display; keep out of &gt;50&deg;C / 122&deg;F hot cars &mdash; use PETG only for hot-vehicle storage)</td></tr>
+ <tr><td>M3&times;8 mm Socket-Head Screws</td><td id="bomScrews">9 screws (split column: 2&times;4 rear splice + 1 underside base lock) &mdash; standard M3&times;8 mm socket-head screws</td><td>Bolts the rear splice plates and underside base lock tight with zero glue (flat-packable!)</td></tr>
+ <tr><td>M3&times;5 OD &times; 4 mm Brass Inserts</td><td id="bomInserts">9 inserts (+ 2 optional for the spare rear accessory insert holes = 11 total)</td><td>Heat-set into built-in funnel holes for strong metal threads in PLA</td></tr>
  <tr><td>Self-Adhesive Cork Tape</td><td id="bomCork">8 mm (5/16&quot;) wide &times; 1.5&ndash;2 mm thick (~55 cm / 22&quot;)</td><td>Lines every contact point so your dulcimer&rsquo;s wood never touches plastic</td></tr>
  <tr><td>Stick-On Rubber Feet (5&times;)</td><td id="bomSilicone">20 mm (3/4&quot;) round silicone or rubber pads (size adjustable in Card 2)</td><td>Keeps the stand from slipping on smooth tables or hardwood floors</td></tr>
  </tbody>
@@ -469,9 +469,9 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
 
  <h2>Simple 4-Step Assembly (No Glue Needed)</h2>
  <ol style="font-size:.83rem;padding-left:18px;margin:6px 0">
- <li><strong>Press In the Brass Inserts:</strong> Using a soldering iron set around 230&ndash;250&deg;C, press M3&times;5&times;4 mm brass inserts straight into the chamfered holes in the back-column pockets, the bottom locking tab of the spine, and (optionally) the 2 low-mounted rear accessory insert holes (24 mm spacing, ~10.4 mm above the base deck so accessories stay low and stable). On the upper waist cradle, the iron melts cleanly right through the single 0.20 mm bridge layer covering the holes (seat ~0.1 mm below flush or trim any tiny melted burr with a craft knife so the splice plate bolts flat).</li>
- <li><strong>Add Feet &amp; Cork Pads:</strong> Press the 5 rubber feet onto the bottom of the base. Print the 6-minute cork guide (<code>cork_cut_template</code>), trace all 9 cork pads, and press them into their pockets.</li>
- <li><strong>Bolt the Back Column Together:</strong> Place each flush rear splice plate into its pocket (the two molded nubs line up the front seam automatically) and tighten <strong>4&times; M3&times;8 mm socket-head screws</strong> snugly. Poke the screws cleanly through the thin 0.20 mm counterbore bridge layers first.</li>
+ <li><strong>Press In the Brass Inserts:</strong> Using a soldering iron set around 190&ndash;210&deg;C, press M3&times;5&times;4 mm brass inserts straight into the chamfered holes in the back-column pockets, the bottom locking tab of the spine, and (optionally) the 2 low-mounted rear accessory insert holes (24 mm spacing, ~10.4 mm above the base deck so accessories stay low and stable). On the upper waist cradle, the iron melts cleanly right through the single 0.20 mm bridge layer covering the holes (seat ~0.1 mm below flush or trim any tiny melted burr with a craft knife so the splice plate bolts flat, and poke open the thin 1-layer skin over the center alignment dimple).</li>
+ <li><strong>Add Feet &amp; Cork Pads:</strong> Press the 5 rubber feet onto the bottom of the base. Print the cork guide (<code>cork_cut_template</code>, ~35 g PLA, ~40 min), trace all 9 cork pads, and press them into their pockets.</li>
+ <li><strong>Bolt the Back Column Together:</strong> Place each flush rear splice plate into its pocket (the two molded nubs line up the front seam automatically) and tighten <strong>4&times; M3&times;8 mm socket-head screws</strong> snugly. Poke the screws cleanly through the thin 1-layer screw-hole bridges first.</li>
  <li><strong>Assemble Base, Side Walls &amp; Bottom Lock Screw:</strong> Drop Left and Right side walls into the base slots and slide them <strong>forward</strong>. Slide the bolted back column down between the side walls until its bottom tab drops into the base bridge, flip carefully, and drive <strong>1&times; M3&times;8 mm screw</strong> from underneath through the base bridge to lock everything rock-solid.</li>
  </ol>
  </div>
@@ -534,13 +534,13 @@ var PALETTES={
  laurel:{base:"#233529",frame:"#2e4636",inlay:"#cfa556"}
 };
 
-var BASE_INFILL_MASS={100:601,80:515,60:439,45:363};
+var BASE_INFILL_MASS={100:587,80:503,60:429,45:354};
 
 var state={
  preset:"acd200k",
  lowerBout:165,bodyDepth:52,totalLength:940,stringPinSpan:44,corkThick:2.0,leanAngle:9.0,
  waistWidth:101.6,waistHeight:431.8,backrestH:240.0,
- boutShape:"hourglass",saddleAngle:68.0,hasMount:true,mountProt:15,tolMM:0.22,insertHoleD:4.3,
+ boutShape:"hourglass",saddleAngle:68.0,hasMount:true,mountProt:15,tolMM:0.20,insertHoleD:4.2,
  baseInfill:80,enableWaist:true,enableStiffener:false,enableBandNotch:true,enableCarryGrip:true,silPadOD:20.0,silPadDepth:0.6,apronText:"",apronTextSize:7.0,bottomHeavy:true,
  sideMotif:"f_hole",motifStyle:"colored_inlay",inlayFit:"ams_flush",
  enablePurfling:true,enableBaseInlay:true,enableBasePurfling:true,enableColumnAccents:false,
@@ -569,8 +569,8 @@ function computeKinematics(){
  var wWidth=safeNum(state.waistWidth,101.6,65,175);
  var wHeight=safeNum(state.waistHeight,431.8,245,500);
  var mount=state.hasMount?safeNum(state.mountProt,15,0,28):0;
- var tol=safeNum(state.tolMM,0.22,0.12,0.40);
- var insertHoleD=safeNum(state.insertHoleD,4.3,3.8,4.8);
+ var tol=safeNum(state.tolMM,0.20,0.12,0.40);
+ var insertHoleD=safeNum(state.insertHoleD,4.2,3.8,4.8);
  var rad=lean*Math.PI/180, cosL=Math.cos(rad), sinL=Math.sin(rad), tanL=Math.tan(rad);
  var sRad=sAng*Math.PI/180, tanS=Math.tan(sRad);
 
@@ -583,9 +583,9 @@ function computeKinematics(){
  var hBevel=frameThick*tanS;
  var frontBarH=Math.max(50.0,hBevel+24.0);
  var corkProud=Math.max(0.4,cork-0.8);
- var slotPetg=bd+dropGap+2.0*corkProud;
+ var slotWidth=bd+dropGap+2.0*corkProud;
  var zFrontCork=43.0;
- var xOrigin=zFrontCork-slotPetg/cosL;
+ var xOrigin=zFrontCork-slotWidth/cosL;
 
  var R=lb/2;
  var clampedHalf=Math.min(halfInner,R-4);
@@ -616,8 +616,8 @@ function computeKinematics(){
  // Compensate 15-deg cheek shear at dulcimer back plane (Z=17.5+corkProud, coplanar with lower backrest cork!)
  var sh15=Math.tan(15.0*Math.PI/180);
  var zDulcBack=17.5+corkProud;
- var waistTargetPetg=wWidth+2.0*corkProud+4.0; // exact +2.0 mm/side cork clearance at dulcimer back
- var waistInner=Math.max(44.0,waistTargetPetg-2.0*zDulcBack*sh15); // Z=0 cheek root span (exact float parity with OpenSCAD)
+ var waistTargetWidth=wWidth+2.0*corkProud+4.0; // exact +2.0 mm/side cork clearance at dulcimer back
+ var waistInner=Math.max(44.0,waistTargetWidth-2.0*zDulcBack*sh15); // Z=0 cheek root span (exact float parity with OpenSCAD)
  var waistCorkSpan=Math.round((waistInner+2.0*zDulcBack*sh15-2.0*corkProud)*10)/10; // exact cork-to-cork span at dulcimer back
  var h0=(-cradleY+8.5*sinL)/cosL;
  var hWaist=wHeight-boutDrop;
@@ -638,12 +638,12 @@ function computeKinematics(){
 
  var instMass=1150*(tl/940)*(lb/165)*(bd/52);
  var baseInfillPct=safeNum(state.baseInfill,80,45,100);
- var baseMass=BASE_INFILL_MASS[baseInfillPct]||Math.round(473.3*1.27*(0.28+0.72*(baseInfillPct/100)));
+ var baseMass=BASE_INFILL_MASS[baseInfillPct]||Math.round(473.3*1.24*(0.28+0.72*(baseInfillPct/100)));
  var upperMass=(state.bottomHeavy?165:210)+(state.enableWaist?(splitRiser?85:50):0);
  var totalMass=instMass+baseMass+upperMass;
 
  var instCG_H=(cradleY-boutDrop)+(tl*0.41)*cosL;
- var instCG_Z=xOrigin+(slotPetg*0.5)*cosL-(tl*0.41-boutDrop)*sinL;
+ var instCG_Z=xOrigin+(slotWidth*0.5)*cosL-(tl*0.41-boutDrop)*sinL;
  var cgY=(instMass*instCG_H+baseMass*8+upperMass*165)/totalMass;
  var cgZ=(instMass*instCG_Z+baseMass*(-25.0)+upperMass*(-55))/totalMass;
 
@@ -665,7 +665,7 @@ function computeKinematics(){
  spineTotalH:spineTotalH,
  mount:mount,tol:tol,insertHoleD:insertHoleD,innerSpan:innerSpan,halfInner:halfInner,frameThick:frameThick,sideCX:sideCX,
  baseWidth:baseWidth,baseDepth:baseDepth,baseH:baseH,wingTipH:wingTipH,catenaryDip:catenaryDip,
- dropGap:dropGap,frontBarH:frontBarH,corkProud:corkProud,slotPetg:slotPetg,zFrontCork:zFrontCork,
+ dropGap:dropGap,frontBarH:frontBarH,corkProud:corkProud,slotWidth:slotWidth,zFrontCork:zFrontCork,
  xOrigin:xOrigin,boutDrop:boutDrop,cradleY:cradleY,openAir:openAir,tableAir:tableAir,backrestH:backrestH,
  zSpineAtDeck:zSpineAtDeck,bridgeDepth:bridgeDepth,
  effWidth:effWidth,effDepth:effDepth,zMinFoot:zMinFoot,zMaxFoot:zMaxFoot,
@@ -691,15 +691,15 @@ function sampleBez3(p0,p1,p2,p3,steps){
 function buildAppalachianSideContour(k,hBevel){
  function cz(f,h){return [+(k.xOrigin+f*k.cosL-h*k.sinL).toFixed(2),+(k.cradleY+f*k.sinL+h*k.cosL).toFixed(2)];}
  var backLen=(k.backrestH-k.cradleY)/k.cosL;
- var pBB=cz(0,hBevel), pBT=cz(0,backLen), pFB=cz(k.slotPetg,hBevel), pLI=cz(k.slotPetg,k.frontBarH);
- var pLO=cz(k.slotPetg+13.5,k.frontBarH-4.0), pPM=cz(k.slotPetg+15.5,10.0);
+ var pBB=cz(0,hBevel), pBT=cz(0,backLen), pFB=cz(k.slotWidth,hBevel), pLI=cz(k.slotWidth,k.frontBarH);
+ var pLO=cz(k.slotWidth+13.5,k.frontBarH-4.0), pPM=cz(k.slotWidth+15.5,10.0);
  var xFD=+(Math.max(58.0,pPM[0]+2.5)).toFixed(2);
  var pRB=[-115.0,k.baseH], pFD=[xFD,k.baseH];
 
  var prowSweep=sampleBez3(pFD,[xFD+0.5,k.baseH+28.0],[pLO[0]+6.0,pLO[1]-32.0],pLO,10);
- var pLipFlare=cz(k.slotPetg+2.4,k.frontBarH+1.2), pLipTan=cz(k.slotPetg,k.frontBarH-5.0);
- var prowScroll=sampleBez3(pLO,cz(k.slotPetg+15.0,k.frontBarH+5.0),cz(k.slotPetg+6.5,k.frontBarH+6.0),pLipFlare,8);
- var prowEntry=sampleBez3(pLipFlare,cz(k.slotPetg+0.3,k.frontBarH-1.2),cz(k.slotPetg,k.frontBarH-3.5),pLipTan,5);
+ var pLipFlare=cz(k.slotWidth+2.4,k.frontBarH+1.2), pLipTan=cz(k.slotWidth,k.frontBarH-5.0);
+ var prowScroll=sampleBez3(pLO,cz(k.slotWidth+15.0,k.frontBarH+5.0),cz(k.slotWidth+6.5,k.frontBarH+6.0),pLipFlare,8);
+ var prowEntry=sampleBez3(pLipFlare,cz(k.slotWidth+0.3,k.frontBarH-1.2),cz(k.slotWidth,k.frontBarH-3.5),pLipTan,5);
 
  var pCrestRear=cz(-26.5,backLen-10.0);
  var topScroll=sampleBez3(pBT,cz(-5.0,backLen+5.0),cz(-20.0,backLen+4.0),pCrestRear,10);
@@ -872,7 +872,7 @@ function generateOpenSCAD(k){
 "// ============================================================================",
 "",
 "/* [View + Quality + Print Plates (256x256 mm Verified)] */",
-"view_mode = \"assembled_preview\"; // [assembled_preview:Assembled 3D Preview, plate_base_only:Plate 1 - Violin-Bout Base (75-80% Gyroid), plate_base_inlays:Plate 1 Inlay - Base Star Marquetry & Purfling, plate_spine_and_hardware:Plate 2 - Back Spine + Rear M3 Splice Plates, plate_spine_inlays:Plate 2 Inlay - Optional Spine Sound-Hole Accent, plate_waist_column:Plate 3 - Fluted Riser + Swan-Neck Yoke (Spacious), plate_yoke_inlays:Plate 3 Inlay - Optional Yoke Heart Accent, plate_side_left:Plate 4 - Side Left Alone (Centered Face-Down), plate_inlay_left:Plate 4 Inlay - Side Left Motif & Purfling, plate_side_right:Plate 5 - Side Right Alone (Centered Face-Down), plate_inlay_right:Plate 5 Inlay - Side Right Motif & Purfling, rail_and_latch_test:Test - Complete Fit & Insert Test Coupon (16 min), cork_cut_template:Tool - 1 mm Printable Cork-Cutting Stencil (6 min), rail_only_test:Test - Foot Rail Only (5 min)]",
+"view_mode = \"assembled_preview\"; // [assembled_preview:Assembled 3D Preview, plate_base_only:Plate 1 - Violin-Bout Base (75-80% Gyroid), plate_base_inlays:Plate 1 Inlay - Base Star Marquetry & Purfling, plate_spine_and_hardware:Plate 2 - Back Spine + Rear M3 Splice Plates, plate_spine_inlays:Plate 2 Inlay - Optional Spine Sound-Hole Accent, plate_waist_column:Plate 3 - Fluted Riser + Swan-Neck Yoke (Spacious), plate_yoke_inlays:Plate 3 Inlay - Optional Yoke Heart Accent, plate_side_left:Plate 4 - Side Left Alone (Centered Face-Down), plate_inlay_left:Plate 4 Inlay - Side Left Motif & Purfling, plate_side_right:Plate 5 - Side Right Alone (Centered Face-Down), plate_inlay_right:Plate 5 Inlay - Side Right Motif & Purfling, rail_and_latch_test:Test - Complete 6-in-1 Fit & Insert Coupon (~75 g PLA / ~1h 35m), cork_cut_template:Tool - 1 mm Printable Cork-Cutting Stencil (~35 g PLA / ~40 min), rail_only_test:Test - Foot Rail Only (~15 min)]",
 "render_quality = \"preview\"; // [preview:Preview (Fast), export:Export STL (High-Res)]",
 "",
 "/* [Instrument Dimensions (mm)] */",
@@ -929,9 +929,9 @@ function generateOpenSCAD(k){
 "$fn = (render_quality == \"export\") ? 72 : 36;",
 "bez_steps = (render_quality == \"export\") ? 18 : 10;",
 "cork_proud = max(0.4, cork_thick - 0.8);",
-"slot_petg = body_depth + drop_gap + 2.0 * cork_proud;",
+"slot_width = body_depth + drop_gap + 2.0 * cork_proud;",
 "z_front_cork = 43.0;",
-"x_origin = z_front_cork - slot_petg / cos(lean_angle);",
+"x_origin = z_front_cork - slot_width / cos(lean_angle);",
 "inner_span = min(110.0, (inner_span_override > 0) ? max(50.0, inner_span_override) : max(string_pin_span + 24, round(lower_bout_w * 0.43)));",
 "bout_r = lower_bout_w / 2.0;",
 "clamped_half = min(inner_span / 2.0, bout_r - 4.0);",
@@ -977,8 +977,8 @@ function generateOpenSCAD(k){
 "p3_y_bot = (256.0 - p3_stack_h) / 2.0;",
 "p3_riser_yc = p3_y_bot + 24.0;",
 "p3_yoke_y0 = split_waist_riser ? (p3_y_bot + 48.0 + p3_gap) : p3_y_bot;",
-"side_x_max_est = max(58.0, (x_origin + (slot_petg + 15.5) * cos(lean_angle) - 10.0 * sin(lean_angle)) + 2.5);",
-"side_y_max_est = max(cradle_y + back_len * cos(lean_angle) + 2.0, cradle_y + (slot_petg + 6.5) * sin(lean_angle) + (front_bar_h + 6.0) * cos(lean_angle));",
+"side_x_max_est = max(58.0, (x_origin + (slot_width + 15.5) * cos(lean_angle) - 10.0 * sin(lean_angle)) + 2.5);",
+"side_y_max_est = max(cradle_y + back_len * cos(lean_angle) + 2.0, cradle_y + (slot_width + 6.5) * sin(lean_angle) + (front_bar_h + 6.0) * cos(lean_angle));",
 "side_tx_x = 128.0 + ((base_h - foot_h) + side_y_max_est) / 2.0;",
 "side_tx_yl = 128.0 - (-115.0 + side_x_max_est) / 2.0;",
 "side_tx_yr = 128.0 + (-115.0 + side_x_max_est) / 2.0;",
@@ -1092,7 +1092,7 @@ function generateOpenSCAD(k){
 " translate([0, 0, -0.35]) cylinder(d=rim_d, h=0.35 + eps);",
 " translate([0, 0, -1.05]) cylinder(d1=bore_d, d2=rim_d, h=0.70 + eps);",
 " }",
-" // Main insert sizing bore (4.3 mm PETG default for M3x5x4; adjustable 3.8..4.8 mm)",
+" // Main insert sizing bore (4.2 mm PLA default for M3x5x4; adjustable 3.8..4.8 mm)",
 " translate([0, 0, -insert_bore_depth]) cylinder(d=bore_d, h=insert_bore_depth + z_top);",
 " // Stepped molten-plastic & M3x8 screw-tip relief reservoir (3.4 mm dia to full depth)",
 " translate([0, 0, -depth]) cylinder(d=m3_clear_d, h=depth - insert_bore_depth + eps);",
@@ -1165,8 +1165,8 @@ function generateOpenSCAD(k){
 " // 2x upward insert holes with 0.20 mm sacrificial bridge layer at pocket ceiling (Z=5.6..5.8)",
 " for (sx = [-1, 1]) translate([sx * m3_hole_sx, m3_hole_sy, splice_pocket_d])",
 " mirror([0, 0, 1]) m3_insert_hole_3d(insert_depth_total, true);",
-" // Matching locating dimple (small Ø3.6 mm bridges cleanly without membrane)",
-" translate([0, m3_hole_sy, splice_pocket_d - eps])",
+" // Matching locating dimple with 0.20 mm bridge layer (Z=5.6..5.8 -> zero floating circle in pocket ceiling!)",
+" translate([0, m3_hole_sy, splice_pocket_d + 0.20])",
 " cylinder(d=loc_nub_d + 2*tol, h=loc_nub_h + 0.3 + eps);",
 " }",
 " }",
@@ -1419,7 +1419,7 @@ function generateOpenSCAD(k){
 "// ============================================================================",
 "// 3. BEZIER APPALACHIAN HARP SIDE FRAME + 68-DEG V-CRADLE + ZERO-WARNING CORK BEZELS",
 "// ============================================================================",
-"function side_outer_pts() = let(p_back_bot=cz(0, h_bevel), p_back_top=cz(0, back_len), p_front_bot=cz(slot_petg, h_bevel), p_lip_flare=cz(slot_petg+2.4, front_bar_h+1.2), p_lip_tan=cz(slot_petg, front_bar_h-5.0), p_lip_out=cz(slot_petg+13.5, front_bar_h-4.0), p_prow_mid=cz(slot_petg+15.5, 10.0), x_front_deck=max(58.0, p_prow_mid[0]+2.5), p_rb=[-115.0, base_h], p_fd=[x_front_deck, base_h], p_crest_rear=cz(-26.5, back_len-10.0), p_waist=[-89.0, backrest_h_eff*0.64], p_swell=[-113.5, max(64.0, backrest_h_eff*0.28)]) concat([p_rb, p_fd], bez_arc(p_fd, [x_front_deck+0.5, base_h+28.0], [p_lip_out[0]+6.0, p_lip_out[1]-32.0], p_lip_out, bez_steps), bez_arc(p_lip_out, cz(slot_petg+15.0, front_bar_h+5.0), cz(slot_petg+6.5, front_bar_h+6.0), p_lip_flare, bez_steps), bez_arc(p_lip_flare, cz(slot_petg+0.3, front_bar_h-1.2), cz(slot_petg, front_bar_h-3.5), p_lip_tan, 6), [p_front_bot, p_back_bot, p_back_top], bez_arc(p_back_top, cz(-5.0, back_len+5.0), cz(-20.0, back_len+4.0), p_crest_rear, bez_steps), bez_arc(p_crest_rear, [p_crest_rear[0]-8.0, p_crest_rear[1]-28.0], [p_waist[0]+10.0, p_waist[1]+24.0], p_waist, bez_steps), bez_arc(p_waist, [p_waist[0]-11.0, p_waist[1]-26.0], [p_swell[0]-1.0, p_swell[1]+32.0], p_swell, bez_steps), [for (i=[1:bez_steps-1]) bez3(p_swell, [p_swell[0]-1.5, p_swell[1]-22.0], [-115.0, base_h+16.0], p_rb, i/bez_steps)]);",
+"function side_outer_pts() = let(p_back_bot=cz(0, h_bevel), p_back_top=cz(0, back_len), p_front_bot=cz(slot_width, h_bevel), p_lip_flare=cz(slot_width+2.4, front_bar_h+1.2), p_lip_tan=cz(slot_width, front_bar_h-5.0), p_lip_out=cz(slot_width+13.5, front_bar_h-4.0), p_prow_mid=cz(slot_width+15.5, 10.0), x_front_deck=max(58.0, p_prow_mid[0]+2.5), p_rb=[-115.0, base_h], p_fd=[x_front_deck, base_h], p_crest_rear=cz(-26.5, back_len-10.0), p_waist=[-89.0, backrest_h_eff*0.64], p_swell=[-113.5, max(64.0, backrest_h_eff*0.28)]) concat([p_rb, p_fd], bez_arc(p_fd, [x_front_deck+0.5, base_h+28.0], [p_lip_out[0]+6.0, p_lip_out[1]-32.0], p_lip_out, bez_steps), bez_arc(p_lip_out, cz(slot_width+15.0, front_bar_h+5.0), cz(slot_width+6.5, front_bar_h+6.0), p_lip_flare, bez_steps), bez_arc(p_lip_flare, cz(slot_width+0.3, front_bar_h-1.2), cz(slot_width, front_bar_h-3.5), p_lip_tan, 6), [p_front_bot, p_back_bot, p_back_top], bez_arc(p_back_top, cz(-5.0, back_len+5.0), cz(-20.0, back_len+4.0), p_crest_rear, bez_steps), bez_arc(p_crest_rear, [p_crest_rear[0]-8.0, p_crest_rear[1]-28.0], [p_waist[0]+10.0, p_waist[1]+24.0], p_waist, bez_steps), bez_arc(p_waist, [p_waist[0]-11.0, p_waist[1]-26.0], [p_swell[0]-1.0, p_swell[1]+32.0], p_swell, bez_steps), [for (i=[1:bez_steps-1]) bez3(p_swell, [p_swell[0]-1.5, p_swell[1]-22.0], [-115.0, base_h+16.0], p_rb, i/bez_steps)]);",
 "module side_outer_2d() { polygon(side_outer_pts()); }",
 "module beveled_foot_rail_3d(len_x) {",
 " // 45-deg blunt-land foot rail with 0.8 mm x 45-deg leading nose chamfer + 0.30 mm bed-edge relief",
@@ -1437,7 +1437,7 @@ function generateOpenSCAD(k){
 " translate([-120.0, base_h - 1.0]) square([200.0, 6.0]);",
 " translate([x_origin, cradle_y]) rotate([0, 0, lean_angle]) {",
 " translate([-11.5, h_deck_spine - 6.0]) square([13.0, back_len - h_deck_spine + 8.0]);",
-" translate([-2.0, -10.0]) square([slot_petg + 4.5, front_bar_h - 5.5]);",
+" translate([-2.0, -10.0]) square([slot_width + 4.5, front_bar_h - 5.5]);",
 " }",
 " }",
 "}",
@@ -1474,13 +1474,13 @@ function generateOpenSCAD(k){
 " translate([x_origin, cradle_y, 0]) rotate([0, 0, lean_angle]) {",
 " // Steep Parametric V-Cradle Saddle Bevel (0-deg overhang: profile shrinks upward from Z=0 to Z=12!)",
 " translate([0, h_bevel, 0]) rotate([saddle_chamfer_angle, 0, 0]) {",
-" translate([-eps, 0, -2.0]) cube([slot_petg + 2*eps, h_bevel + 24.0, saddle_face_w + 6.0]);",
+" translate([-eps, 0, -2.0]) cube([slot_width + 2*eps, h_bevel + 24.0, saddle_face_w + 6.0]);",
 " // Centered 10.4 mm x 0.8 mm recessed saddle cork channel with 45-deg upper bevel (0 cantilever warning!)",
-" translate([2.0, eps, saddle_cork_z0]) rotate([0, 0, -90]) cork_channel_3d(0.8 + eps, slot_petg - 4.0, saddle_cork_w);",
+" translate([2.0, eps, saddle_cork_z0]) rotate([0, 0, -90]) cork_channel_3d(0.8 + eps, slot_width - 4.0, saddle_cork_w);",
 " }",
 " // Support-free 45-deg top-beveled backrest & front-bar cork channels (0 cantilever warning!)",
 " translate([eps, h_bevel + 6.0, 1.6]) mirror([1, 0, 0]) cork_channel_3d(0.8 + eps, max(12.0, back_len - h_bevel - 18.0), frame_thick - 3.6);",
-" translate([slot_petg - eps, h_bevel + 4.0, 1.6]) cork_channel_3d(0.8 + eps, max(10.0, front_bar_h - h_bevel - 10.0), frame_thick - 3.6);",
+" translate([slot_width - eps, h_bevel + 4.0, 1.6]) cork_channel_3d(0.8 + eps, max(10.0, front_bar_h - h_bevel - 10.0), frame_thick - 3.6);",
 " // 45-deg Hooked Side Spine Channel (smooth slide-in for flat-pack disassembly; underside M3 screw locks column!)",
 " translate([-3.5, back_len + 4.0, frame_thick])",
 " mirror([1, 0, 0]) rotate([0, 90, -90])",
@@ -1546,7 +1546,9 @@ function generateOpenSCAD(k){
 " translate([inner_span, rail_y_top, 0]) rotate([90, 0, 0]) linear_extrude(height = rail_len, convexity = 10) spine_rail_profile_2d(0);",
 " // Subtle 0.06 mm/side tactile alignment ribs (smooth slide-in, zero stiff snap scraping!)",
 " for (ry = [y_deck + 18.0, y_deck + 54.0]) {",
+" translate([-x_rib_out, ry, 1.6]) cylinder(r1=r_rib - 0.4, r2=r_rib, h=0.4 + eps);",
 " translate([-x_rib_out, ry, 2.0]) cylinder(r=r_rib, h=5.0);",
+" translate([inner_span + x_rib_out, ry, 1.6]) cylinder(r1=r_rib - 0.4, r2=r_rib, h=0.4 + eps);",
 " translate([inner_span + x_rib_out, ry, 2.0]) cylinder(r=r_rib, h=5.0);",
 " }",
 " // Optional Twin 4.0 mm Tapered Rear Stiffening Ribs (default OFF; 14 mm column is already 2.7x stiffer!)",
@@ -1560,11 +1562,11 @@ function generateOpenSCAD(k){
 " if (side_motif == \"f_hole\" && spine_paired_fholes) {",
 " translate([cx - spine_fhole_dx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.06, convexity = 10) scale([spine_fhole_sc, spine_fhole_sc]) motif_2d();",
 " translate([cx + spine_fhole_dx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.06, convexity = 10) mirror([1, 0]) scale([spine_fhole_sc, spine_fhole_sc]) motif_2d();",
-" translate([cx - spine_fhole_dx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.03, convexity = 10) scale([spine_fhole_sc * 1.03, spine_fhole_sc * 1.03]) motif_2d();",
-" translate([cx + spine_fhole_dx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.03, convexity = 10) mirror([1, 0]) scale([spine_fhole_sc * 1.03, spine_fhole_sc * 1.03]) motif_2d();",
+" translate([cx - spine_fhole_dx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.015, convexity = 10) scale([spine_fhole_sc * 1.015, spine_fhole_sc * 1.015]) motif_2d();",
+" translate([cx + spine_fhole_dx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.015, convexity = 10) mirror([1, 0]) scale([spine_fhole_sc * 1.015, spine_fhole_sc * 1.015]) motif_2d();",
 " } else {",
 " translate([cx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.06, convexity = 10) spine_soundhole_2d();",
-" translate([cx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.03, convexity = 10) scale([1.03, 1.03]) spine_soundhole_2d();",
+" translate([cx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.015, convexity = 10) scale([1.015, 1.015]) spine_soundhole_2d();",
 " }",
 " if (enable_column_accents) translate([cx, y_sh_c, col_t - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) difference() { offset(r = 3.2) spine_soundhole_2d(); offset(r = 1.4) spine_soundhole_2d(); }",
 " // Ergonomic Double-Beveled Rear Carry-Grip Finger Cutout (exact 45-deg comfort chamfers on both faces!)",
@@ -1725,7 +1727,7 @@ function generateOpenSCAD(k){
 "}",
 "",
 "// ============================================================================",
-"// 6. COMPLETE 6-IN-1 FIT & INSERT TEST COUPON (~16 min, ~26 g)",
+"// 6. COMPLETE 6-IN-1 FIT & INSERT TEST COUPON (~75 g PLA, ~1h 35m)",
 "// Tests: 1) Base Foot Slot (+ 0.8 mm lead-in, rubber foot pocket, 20 mm cork strip),",
 "//        2) 14 mm Spine Rail (+ 0.06 mm alignment rib, 1.2 mm entry chamfer),",
 "//        3) 3-Step M3 Brass Insert Sizing Gauge (-0.1 / 0 / +0.1 mm),",
@@ -1776,6 +1778,7 @@ function generateOpenSCAD(k){
 " union() {",
 " cube([18, 34, col_t]);",
 " translate([18, 34, 0]) rotate([90, 0, 0]) linear_extrude(height = 34, convexity = 10) spine_rail_profile_2d(0);",
+" translate([18 + x_rib_out, 17, 1.6]) cylinder(r1=r_rib - 0.4, r2=r_rib, h=0.4 + eps);",
 " translate([18 + x_rib_out, 17, 2.0]) cylinder(r=r_rib, h=5.0);",
 " }",
 " translate([18 + 4.0, 0.0, -eps]) linear_extrude(height = 10.0, convexity = 10) polygon([[eps, -eps], [-1.2, -eps], [eps, 1.2]]);",
@@ -1846,11 +1849,11 @@ function generateOpenSCAD(k){
 " }",
 "}",
 "",
-"// Printable 1.0 mm Razor-Trace Cork-Cutting Stencil (~6 min, exact -0.3 mm fit for all pads!)",
+"// Printable 1.0 mm Razor-Trace Cork-Cutting Stencil (~35 g PLA, ~40 min, exact -0.3 mm fit for all pads!)",
 "module cork_cut_stencil() {",
 " s_fw = frame_thick / cos(saddle_chamfer_angle);",
 " s_cw = min(10.4, s_fw - 3.0) - 0.3;",
-" s_len = max(12.0, slot_petg - 4.3);",
+" s_len = max(12.0, slot_width - 4.3);",
 " b_len = max(12.0, back_len - h_bevel - 18.3);",
 " f_len = max(10.0, front_bar_h - h_bevel - 10.3);",
 " ch_d = max(16.0, body_depth - 20.0);",
@@ -2498,14 +2501,14 @@ function buildClippedPurflingMesh(pathPts,insetDist,width,depth,clipFn){
 function buildSidePolyAtSaddleH(k,hS){
  function cz(f,h){return [+(k.xOrigin+f*k.cosL-h*k.sinL).toFixed(2),+(k.cradleY+f*k.sinL+h*k.cosL).toFixed(2)];}
  var backLen=(k.backrestH-k.cradleY)/k.cosL;
- var pBB=cz(0,hS), pBT=cz(0,backLen), pFB=cz(k.slotPetg,hS);
- var pLO=cz(k.slotPetg+13.5,k.frontBarH-4.0), pPM=cz(k.slotPetg+15.5,10.0);
+ var pBB=cz(0,hS), pBT=cz(0,backLen), pFB=cz(k.slotWidth,hS);
+ var pLO=cz(k.slotWidth+13.5,k.frontBarH-4.0), pPM=cz(k.slotWidth+15.5,10.0);
  var xFD=+(Math.max(58.0,pPM[0]+2.5)).toFixed(2);
  var pRB=[-115.0,k.baseH], pFD=[xFD,k.baseH];
  var prowSweep=sampleBez3(pFD,[xFD+0.5,k.baseH+28.0],[pLO[0]+6.0,pLO[1]-32.0],pLO,10);
- var pLipFlare=cz(k.slotPetg+2.4,k.frontBarH+1.2), pLipTan=cz(k.slotPetg,k.frontBarH-5.0);
- var prowScroll=sampleBez3(pLO,cz(k.slotPetg+15.0,k.frontBarH+5.0),cz(k.slotPetg+6.5,k.frontBarH+6.0),pLipFlare,8);
- var prowEntry=sampleBez3(pLipFlare,cz(k.slotPetg+0.3,k.frontBarH-1.2),cz(k.slotPetg,k.frontBarH-3.5),pLipTan,5);
+ var pLipFlare=cz(k.slotWidth+2.4,k.frontBarH+1.2), pLipTan=cz(k.slotWidth,k.frontBarH-5.0);
+ var prowScroll=sampleBez3(pLO,cz(k.slotWidth+15.0,k.frontBarH+5.0),cz(k.slotWidth+6.5,k.frontBarH+6.0),pLipFlare,8);
+ var prowEntry=sampleBez3(pLipFlare,cz(k.slotWidth+0.3,k.frontBarH-1.2),cz(k.slotWidth,k.frontBarH-3.5),pLipTan,5);
  var pCrestRear=cz(-26.5,backLen-10.0);
  var topScroll=sampleBez3(pBT,cz(-5.0,backLen+5.0),cz(-20.0,backLen+4.0),pCrestRear,10);
  var pWaist=[-89.0,+(k.backrestH*0.64).toFixed(2)];
@@ -2530,7 +2533,7 @@ function buildExactSideFrameMesh(k,holes,zOuter,zInner,mirrorX){
  if(y<=18.5)return 0.0;
  var dx=rx-k.xOrigin, dy=y-k.cradleY;
  var f=dx*k.cosL+dy*k.sinL, h=-dx*k.sinL+dy*k.cosL;
- if(f>=-11.5&&f<=k.slotPetg+3.0&&h<=k.frontBarH+3.0)return 0.0;
+ if(f>=-11.5&&f<=k.slotWidth+3.0&&h<=k.frontBarH+3.0)return 0.0;
  if(f>=-11.5&&f<=2.5&&h<=backLen+2.0)return 0.0;
  return 1.0;
  }
@@ -2672,7 +2675,7 @@ function buildTaperedRibMesh(xC,y0,y1,z0,z1,wBot,wTop){
 
 function buildCorkStencilMesh(k){
  var sRad=k.saddleAngle*Math.PI/180, sCw=Math.min(10.4,k.frameThick/Math.cos(sRad)-3.0)-0.3;
- var sLen=Math.max(12.0,k.slotPetg-4.3), backLen=(k.backrestH-k.cradleY)/k.cosL;
+ var sLen=Math.max(12.0,k.slotWidth-4.3), backLen=(k.backrestH-k.cradleY)/k.cosL;
  var bLen=Math.min(192.0,Math.max(12.0,backLen-k.hBevel-18.3));
  var fLen=Math.max(10.0,k.frontBarH-k.hBevel-10.3);
  var chD=Math.max(16.0,k.bd-20.0), sh15=Math.tan(15.0*Math.PI/180);
@@ -2692,7 +2695,7 @@ function buildCorkStencilMesh(k){
  return buildLoftBandMesh(outer,outer,holes,holes,0.0,1.0,true,true);
 }
 
-// Signed-Tetrahedron Exact Solid Volume (mm^3) -> PETG Grams & Bambu Print Time!
+// Signed-Tetrahedron Exact Solid Volume (mm^3) -> PLA Grams & Bambu Print Time!
 function computeMeshVolumeMM3(mesh,M){
  if(!mesh||!mesh.cnt)return 0;
  if(typeof mesh.volMM3==="number")return mesh.volMM3;
@@ -2720,11 +2723,11 @@ function estimatePlateWeightAndTime(items,infillFrac,amsSwaps){
  }
  // Effective fill factor for 4 walls (1.68 mm) + 4 top/bottom shells (0.8 mm) on 10-14 mm heirloom parts:
  var effFill=Math.min(1.00, 0.30 + 0.70 * infillFrac);
- var hostG=(volHost/1000.0)*1.27*effFill;
- var inlayG=(volInlay/1000.0)*1.27*0.98;
+ var hostG=(volHost/1000.0)*1.24*effFill;
+ var inlayG=(volInlay/1000.0)*1.24*0.98;
  var purgeG=(amsSwaps>0&&volInlay>10)?(amsSwaps*1.25):0;
  var totG=hostG+inlayG+purgeG;
- // Bambu Lab P1S/X1C 0.20 mm PETG volumetric speed (~11 mm^3/s avg incl. walls/ironing):
+ // Bambu Lab P1S/X1C 0.20 mm PLA volumetric speed (~11 mm^3/s avg incl. walls/ironing):
  var printMin=Math.max(6, Math.round((volHost*effFill + volInlay)/(10.5*60.0) + (amsSwaps>0?amsSwaps*1.5:0) + 7));
  return {hostG:Math.round(hostG),inlayG:Math.round(inlayG),purgeG:Math.round(purgeG),totG:Math.round(totG),min:printMin,volCM3:(volHost+volInlay)/1000.0};
 }
@@ -2812,8 +2815,8 @@ function auditAllPlates(k){
 
  var sc=buildAppalachianSideContour(k,k.hBevel), sPts=sc.outer;
  var backLen=(k.backrestH-k.cradleY)/k.cosL;
- var sideXMaxEst=Math.max(58.0,(k.xOrigin+(k.slotPetg+15.5)*k.cosL-10.0*k.sinL)+2.5);
- var sideYMaxEst=Math.max(k.cradleY+backLen*k.cosL+2.0,k.cradleY+(k.slotPetg+6.5)*k.sinL+(k.frontBarH+6.0)*k.cosL);
+ var sideXMaxEst=Math.max(58.0,(k.xOrigin+(k.slotWidth+15.5)*k.cosL-10.0*k.sinL)+2.5);
+ var sideYMaxEst=Math.max(k.cradleY+backLen*k.cosL+2.0,k.cradleY+(k.slotWidth+6.5)*k.sinL+(k.frontBarH+6.0)*k.cosL);
  var sideTxX=128.0+((k.baseH-8.0)+sideYMaxEst)/2.0;
  var sideTxYL=128.0-(-115.0+sideXMaxEst)/2.0;
  var sideTxYR=128.0+(-115.0+sideXMaxEst)/2.0;
@@ -2937,7 +2940,7 @@ function initGL(){
  if(!vs||!fs){use2DFallback=true;return;}
  prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){use2DFallback=true;return;}
- texMap.petg=makeProceduralTex("petg");
+ texMap.pla=makeProceduralTex("pla");
  texMap.wood=makeProceduralTex("wood");
  texMap.cork=makeProceduralTex("cork");
  texMap.apron=makeApronTextTex("");
@@ -2967,13 +2970,13 @@ function uploadMesh(mesh){
 function buildPlateGeometryList(k,sv){
  var list=[];
  var pal=PALETTES[state.palette]||PALETTES.appalachian;
- var mBed={col:[0.19,0.20,0.22],rough:0.78,alpha:1,tex:"petg"};
- var mGrid={col:[0.30,0.32,0.35],rough:0.70,alpha:1,tex:"petg"};
- var mCutter={col:[0.82,0.20,0.18],rough:0.55,alpha:0.85,tex:"petg"};
- var mBase={col:hexToRgb(pal.base),rough:0.52,alpha:1,tex:"petg"};
- var mFrame={col:hexToRgb(pal.frame),rough:0.46,alpha:1,tex:"petg"};
- var mInlay={col:hexToRgb(state.inlayColor),rough:0.32,alpha:1,tex:"petg"};
- var mPocket={col:[0.14,0.09,0.06],rough:0.85,alpha:1,tex:"petg"};
+ var mBed={col:[0.19,0.20,0.22],rough:0.78,alpha:1,tex:"pla"};
+ var mGrid={col:[0.30,0.32,0.35],rough:0.70,alpha:1,tex:"pla"};
+ var mCutter={col:[0.82,0.20,0.18],rough:0.55,alpha:0.85,tex:"pla"};
+ var mBase={col:hexToRgb(pal.base),rough:0.52,alpha:1,tex:"pla"};
+ var mFrame={col:hexToRgb(pal.frame),rough:0.46,alpha:1,tex:"pla"};
+ var mInlay={col:hexToRgb(state.inlayColor),rough:0.32,alpha:1,tex:"pla"};
+ var mPocket={col:[0.14,0.09,0.06],rough:0.85,alpha:1,tex:"pla"};
  function add(grp,mesh,mat,mat4,opts){
  if(!mesh||!mesh.cnt)return;
  var o=opts||{};
@@ -3111,8 +3114,8 @@ function buildPlateGeometryList(k,sv){
  function mir(pts){return isR?pts.map(function(p){return [-p[0],p[1]];}).reverse():pts;}
  var holes=(state.motifStyle==="blank_hole"&&mShapes.length)?mShapes.map(function(sh){return mir(sh.outer.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];}));}):[];
  var backLen=(k.backrestH-k.cradleY)/k.cosL;
- var sideXMaxEst=Math.max(58.0,(k.xOrigin+(k.slotPetg+15.5)*k.cosL-10.0*k.sinL)+2.5);
- var sideYMaxEst=Math.max(k.cradleY+backLen*k.cosL+2.0,k.cradleY+(k.slotPetg+6.5)*k.sinL+(k.frontBarH+6.0)*k.cosL);
+ var sideXMaxEst=Math.max(58.0,(k.xOrigin+(k.slotWidth+15.5)*k.cosL-10.0*k.sinL)+2.5);
+ var sideYMaxEst=Math.max(k.cradleY+backLen*k.cosL+2.0,k.cradleY+(k.slotWidth+6.5)*k.sinL+(k.frontBarH+6.0)*k.cosL);
  var sideTxX=128.0+((k.baseH-8.0)+sideYMaxEst)/2.0;
  var sOy=isR?(128.0+(-115.0+sideXMaxEst)/2.0):(128.0-(-115.0+sideXMaxEst)/2.0), sDir=isR?-1:1;
  var sideBaseM=M4.mul(bedT(sideTxX,sOy,0),M4.rotY(Math.PI/2));
@@ -3172,17 +3175,17 @@ function buildScene(k){
  if(state.studioView!=="assembled"){buildPrintPlateScene(k);return;}
  disposeSceneBuffers();
  var pal=PALETTES[state.palette]||PALETTES.appalachian;
- var mBase={col:hexToRgb(pal.base),rough:0.52,alpha:1,tex:"petg"};
- var mFrame={col:hexToRgb(pal.frame),rough:0.46,alpha:1,tex:"petg"};
- var mInlay={col:hexToRgb(state.inlayColor),rough:0.32,alpha:1,tex:"petg"};
+ var mBase={col:hexToRgb(pal.base),rough:0.52,alpha:1,tex:"pla"};
+ var mFrame={col:hexToRgb(pal.frame),rough:0.46,alpha:1,tex:"pla"};
+ var mInlay={col:hexToRgb(state.inlayColor),rough:0.32,alpha:1,tex:"pla"};
  var mCork={col:[0.74,0.56,0.38],rough:0.86,alpha:1,tex:"cork"};
- var mRubber={col:[0.14,0.14,0.15],rough:0.80,alpha:1,tex:"petg"};
- var mPocket={col:[0.14,0.09,0.06],rough:0.85,alpha:1,tex:"petg"};
- var mMetal={col:[0.74,0.75,0.78],rough:0.22,alpha:1,tex:"petg"};
+ var mRubber={col:[0.14,0.14,0.15],rough:0.80,alpha:1,tex:"pla"};
+ var mPocket={col:[0.14,0.09,0.06],rough:0.85,alpha:1,tex:"pla"};
+ var mMetal={col:[0.74,0.75,0.78],rough:0.22,alpha:1,tex:"pla"};
  var mFloor={col:[0.83,0.77,0.68],rough:0.84,alpha:1,tex:"wood"};
  var mCherry={col:[0.67,0.35,0.19],rough:0.28,alpha:(state.dulcMode==="ghost"?0.34:1.0),tex:"wood"};
  var mDarkWood={col:[0.26,0.15,0.09],rough:0.35,alpha:(state.dulcMode==="ghost"?0.45:1.0),tex:"wood"};
- var mCG={col:[0.88,0.18,0.18],rough:0.3,alpha:0.85,tex:"petg"};
+ var mCG={col:[0.88,0.18,0.18],rough:0.3,alpha:0.85,tex:"pla"};
 
  function add(grp,mesh,mat,mat4){
  if(mesh&&mesh.cnt)sceneItems.push({grp:grp,mesh:mesh,gpu:uploadMesh(mesh),mat:mat,M:mat4||M4.id()});
@@ -3282,12 +3285,12 @@ function buildScene(k){
  add(sGrp,purfMesh,mInlay,M4.mul(M4.translate(outerFaceX,0,0),M4.rotY(-Math.PI/2)));
  }
  // Saddle cork seated flush on the true 68-deg sloped saddle face (+0.6 mm proud normal to the bevel!)
- var cMid=cz(k.slotPetg/2,k.hBevel/2);
+ var cMid=cz(k.slotWidth/2,k.hBevel/2);
  var cMat=M4.mul(M4.mul(M4.mul(M4.translate(sx*k.sideCX,cMid[1],cMid[0]),M4.rotX(-k.rad)),M4.rotZ(sx*sRad)),M4.translate(0,0.55,0));
- add(sGrp,buildBoxMesh(saddleCorkW,1.6,k.slotPetg-4),mCork,cMat);
+ add(sGrp,buildBoxMesh(saddleCorkW,1.6,k.slotWidth-4),mCork,cMat);
  var bMid=cz(0.6,sc.backLen*0.48);
  add(sGrp,buildBoxMesh(8.8,sc.backLen-22,1.8),mCork,M4.mul(M4.translate(sx*k.sideCX,bMid[1],bMid[0]),M4.rotX(-k.rad)));
- var fMid=cz(k.slotPetg-0.6,k.frontBarH*0.5);
+ var fMid=cz(k.slotWidth-0.6,k.frontBarH*0.5);
  add(sGrp,buildBoxMesh(8.8,k.frontBarH-10,1.8),mCork,M4.mul(M4.translate(sx*k.sideCX,fMid[1],fMid[0]),M4.rotX(-k.rad)));
  }
 
@@ -3425,7 +3428,7 @@ function buildScene(k){
  }
  for(var i=60;i>=0;i--)dPts.push([-dPts[i][0],dPts[i][1]]);
  var dMesh=buildExtrudeMesh(dPts,[],k.bd);
- var dOrig=cz(k.slotPetg/2,-k.boutDrop);
+ var dOrig=cz(k.slotWidth/2,-k.boutDrop);
  var dMat=M4.mul(M4.translate(0,dOrig[1],dOrig[0]),M4.rotX(-k.rad));
  add("dulc",dMesh,mCherry,dMat);
  add("dulc",buildBoxMesh(36,k.tl*0.76,18),mDarkWood,M4.mul(dMat,M4.translate(0,k.tl*0.40,k.bd/2+9)));
@@ -3517,7 +3520,7 @@ function render3D(forceW,forceH){
  gl.uniform3f(uCol,it.mat.col[0],it.mat.col[1],it.mat.col[2]);
  gl.uniform1f(uRough,it.mat.rough);
  gl.uniform1f(uAlpha,it.mat.alpha);
- gl.bindTexture(gl.TEXTURE_2D,texMap[it.mat.tex]||texMap.petg);
+ gl.bindTexture(gl.TEXTURE_2D,texMap[it.mat.tex]||texMap.pla);
  gl.bindBuffer(gl.ARRAY_BUFFER,it.gpu.pb);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ARRAY_BUFFER,it.gpu.nb);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ARRAY_BUFFER,it.gpu.ub);gl.enableVertexAttribArray(aU);gl.vertexAttribPointer(aU,2,gl.FLOAT,false,0,0);
@@ -3562,7 +3565,7 @@ function renderSlicerTable(k){
  var hwDesc=state.enableWaist?(k.splitRiser?" + 2&times; Flush Rear M3 Splice Plates (left bay, accent-ready)":" + 1&times; Flush Rear M3 Splice Plate (left bay)"):"";
 
  var rows=[
- '<tr><td><strong>Test: <code>rail_and_latch_test</code></strong><br>(or 5-min <code>rail_only_test</code>)</td><td>6-in-1 fit test (~16 min): base foot slot + rubber foot + cork strip, 14 mm side rail, <strong>3-step M3 insert sizing gauge</strong>, base locking lug + M3 screw, and labeled <strong>UP / DN</strong> 14 mm splice blocks</td><td><code>X 64.0..192.0</code><br><code>Y 58.0..200.0</code><br><span class="clear-badge ok">2D CLEAR PASS &bull; 128&times;142 mm &bull; Edge 56.0 mm</span></td><td>'+fmtVol("p_test",0.25,0,"0.20 mm, 4 walls, 25% gyroid, 0 supports.")+'</td></tr>',
+ '<tr><td><strong>Test: <code>rail_and_latch_test</code></strong><br>(or ~15-min <code>rail_only_test</code>)</td><td>6-in-1 fit test (~75 g PLA, ~1h 35m): base foot slot + rubber foot + cork strip, 14 mm side rail, <strong>3-step M3 insert sizing gauge</strong>, base locking lug + M3 screw, and labeled <strong>UP / DN</strong> 14 mm splice blocks</td><td><code>X 64.0..192.0</code><br><code>Y 58.0..200.0</code><br><span class="clear-badge ok">2D CLEAR PASS &bull; 128&times;142 mm &bull; Edge 56.0 mm</span></td><td>'+fmtVol("p_test",0.25,0,"0.20 mm, 4 walls, 25% gyroid, 0 supports.")+'</td></tr>',
  '<tr><td><strong>Tool: <code>cork_cut_template</code></strong></td><td>Printable <strong>1.0 mm Razor-Trace Cork-Cutting Stencil</strong> (exact -0.3 mm windows for saddle, backrest, front, arched pillow &amp; cheeks)</td><td>'+fmtAud(aud.pCork)+'</td><td>'+fmtVol("p_cork",1.0,0,"0.20 mm, 100% solid (5 layers), 0 supports.")+'</td></tr>',
  '<tr><td><strong>Plate 1: <code>plate_base_only</code></strong>'+((state.enableBaseInlay||state.enableBasePurfling||String(state.apronText||"").trim().length>0)?'<br>(+ <code>plate_base_inlays</code>)':'')+'</td><td>1-Piece Solid Sculpted Violin-Bout Base (centered; 5&times; underside silicone pockets, smooth-loft 45&deg; chamfers, 0.8 mm foot lead-ins'+(state.enableBaseInlay?(' + '+inlayModeTxt+' compass rose, C-bout stars &amp; apron medallion'):'')+(state.enableBasePurfling?' + double 1.8 mm purfling':'')+')</td><td>'+fmtAud(aud.p1)+'</td><td>'+fmtVol("p_base",baseInfF,(state.enableBaseInlay||state.enableBasePurfling||String(state.apronText||"").trim().length>0)?3:0,"0.20 mm, 4 walls, <strong>"+baseInf+"</strong>, top ironing, 0 supports.")+'</td></tr>',
  '<tr><td><strong>Plate 2: <code>plate_spine_and_hardware</code></strong>'+(state.enableColumnAccents?'<br>(+ <code>plate_spine_inlays</code>)':'')+'</td><td>Appalachian Folk Back Spine centered'+hwDesc+' (4 walls prints the 5.4 mm splice plates sturdy and stiff)</td><td>'+fmtAud(aud.p2)+'</td><td>'+fmtVol("p_spine",colInfF,state.enableColumnAccents?3:0,"0.20 mm, 4 walls, <strong>"+colInf+"</strong>, top ironing, 0 supports.")+'</td></tr>'
@@ -3583,9 +3586,9 @@ function renderSlicerTable(k){
  var grandG=v1.totG+v2.totG+v3.totG+v4.totG+v5.totG;
  var grandInlG=v1.inlayG+v2.inlayG+v3.inlayG+v4.inlayG+v5.inlayG;
  var grandMin=v1.min+v2.min+v3.min+v4.min+v5.min;
- var grandCost=(grandG*0.025).toFixed(2), gH=Math.floor(grandMin/60), gM=grandMin%60;
+ var grandCost=(grandG*0.020).toFixed(2), gH=Math.floor(grandMin/60), gM=grandMin%60;
  var bomEl=document.getElementById("bomFilament");
- if(bomEl)bomEl.textContent="Exact Mesh Volume Total: ~"+grandG+" g PETG ("+gH+"h "+gM+"m print, ~$"+grandCost+" USD @ $25/kg)"+(grandInlG>0?(" incl. ~"+grandInlG+" g accent inlay + AMS purge"):" (single-color PETG)");
+ if(bomEl)bomEl.textContent="Exact Mesh Volume Total: ~"+grandG+" g PLA ("+gH+"h "+gM+"m print, ~$"+grandCost+" USD @ $20/kg)"+(grandInlG>0?(" incl. ~"+grandInlG+" g accent inlay + AMS purge"):" (single-color PLA)");
  var allClear=aud.p1.pass&&aud.p2.pass&&(!state.enableWaist||aud.p3.pass)&&aud.p4.pass&&aud.p5.pass;
  var dPr=document.getElementById("dPrint");
  if(dPr&&k.cork>1.0){
@@ -3648,7 +3651,7 @@ function renderSVGs(k){
  (state.enableBaseInlay?'<polygon points="320,52 323,59 330,62 323,65 320,72 317,65 310,62 317,59" fill="'+state.inlayColor+'"/><circle cx="264" cy="124" r="5" fill="'+state.inlayColor+'"/><circle cx="376" cy="124" r="5" fill="'+state.inlayColor+'"/>':'')+(String(state.apronText||"").trim()?svgText(320,182,String(state.apronText).trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),state.inlayColor,"middle",10):(state.enableBaseInlay?'<polygon points="320,174 328,179 320,184 312,179" fill="'+state.inlayColor+'"/>':''))+
  '<line x1="320" y1="36" x2="320" y2="200" stroke="#c0392b" stroke-dasharray="4,3"/><circle cx="320" cy="'+Math.max(48,Math.min(188,36+((k.cgZ-(-148.0))/246.0)*164.0)).toFixed(1)+'" r="7" fill="#c0392b"/>'+
  svgText(320,22,"Rear Tip "+k.rearTip.toFixed(1)+" deg | Front Tip "+k.frontTip.toFixed(1)+" deg | Side Tip "+k.sideTip.toFixed(1)+" deg","#291d15","middle",12)+
- svgText(320,220,"1-Piece Curved Base: "+k.effWidth.toFixed(0)+" x "+k.effDepth.toFixed(0)+" mm ("+k.baseInfillPct+"% Dense PETG: ~"+k.baseMass+" g, No Metal Weights)","#6b3618","middle",11)+
+ svgText(320,220,"1-Piece Curved Base: "+k.effWidth.toFixed(0)+" x "+k.effDepth.toFixed(0)+" mm ("+k.baseInfillPct+"% Dense PLA: ~"+k.baseMass+" g, No Metal Weights)","#6b3618","middle",11)+
  '</svg>';
  document.getElementById("svgFig3").innerHTML=f3;
 
@@ -3656,7 +3659,7 @@ function renderSVGs(k){
  var f4='<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">'+
  '<rect x="8" y="10" width="148" height="200" rx="8" fill="#fffdf9" stroke="#d5c6b4"/><rect x="166" y="10" width="148" height="200" rx="8" fill="#fffdf9" stroke="#d5c6b4"/>'+
  '<rect x="324" y="10" width="148" height="200" rx="8" fill="#fffdf9" stroke="#d5c6b4"/><rect x="482" y="10" width="150" height="200" rx="8" fill="#fffdf9" stroke="#d5c6b4"/>'+
- svgText(82,30,"1. Blunt-Land 45 deg Foot","#6b3618","middle",10)+
+ svgText(82,30,"1. 45 deg Locking Foot","#6b3618","middle",10)+
  '<polygon points="42,170 122,170 122,135 95,108 95,84 42,84" fill="'+pal.frame+'"/>'+
  svgText(82,195,"Wide bottom, 0 deg overhang","#291d15","middle",9)+
  svgText(240,30,"2. Slide-In Spine Rails","#6b3618","middle",10)+
@@ -3665,7 +3668,7 @@ function renderSVGs(k){
  svgText(240,195,"45 deg Channels (No Clamp)","#291d15","middle",9)+
  svgText(398,30,"3. Rear M3 Splice Plate","#6b3618","middle",10)+
  '<rect x="366" y="64" width="64" height="100" rx="8" fill="'+state.inlayColor+'" stroke="'+pal.base+'" stroke-width="1.5"/><line x1="348" y1="114" x2="448" y2="114" stroke="'+pal.frame+'" stroke-dasharray="4,3"/><circle cx="382" cy="86" r="6" fill="#33383e"/><circle cx="414" cy="86" r="6" fill="#33383e"/><circle cx="382" cy="142" r="6" fill="#33383e"/><circle cx="414" cy="142" r="6" fill="#33383e"/>'+
- svgText(398,195,"4x M3x8 SHCS + Brass Inserts","#291d15","middle",9)+
+ svgText(398,195,"4x M3x8 Screws + Brass Inserts","#291d15","middle",9)+
  svgText(557,30,"4. Base Lock Screw","#6b3618","middle",10)+
  '<rect x="516" y="128" width="82" height="34" rx="4" fill="'+pal.base+'"/><rect x="536" y="66" width="42" height="72" rx="4" fill="'+pal.frame+'"/><rect x="551" y="110" width="12" height="36" rx="2" fill="#33383e"/><rect x="546" y="144" width="22" height="10" rx="2" fill="#33383e"/>'+
  svgText(557,195,"Locks Spine &amp; Side Walls","#291d15","middle",9)+
@@ -3823,8 +3826,8 @@ function loadHashConfig(){
  state.leanAngle=safeNum(state.leanAngle,9.0,6.0,14.0);
  state.saddleAngle=safeNum(state.saddleAngle,68.0,0.0,72.0);
  state.mountProt=safeNum(state.mountProt,15,0,28);
- state.tolMM=safeNum(state.tolMM,0.22,0.12,0.40);
- state.insertHoleD=safeNum(state.insertHoleD,4.3,3.8,4.8);
+ state.tolMM=safeNum(state.tolMM,0.20,0.12,0.40);
+ state.insertHoleD=safeNum(state.insertHoleD,4.2,3.8,4.8);
  state.silPadOD=safeNum(state.silPadOD,20.0,0,24);
  state.silPadDepth=safeNum(state.silPadDepth,0.6,0,2.0);
  state.apronTextSize=safeNum(state.apronTextSize,7.0,4.5,9.5);
@@ -3884,16 +3887,16 @@ function updateAll(){
  document.getElementById("btnDownload").textContent="1. Download High-Res "+platesCount+"-Plate OpenSCAD v12.0 (.scad)";
  document.getElementById("studioTitle").textContent="Interactive 3D Preview — Dulcimer Stand v12.0 ("+platesCount+" Plates)";
  document.getElementById("diagTitle").textContent="5 Live Dimension & Layout Diagrams ("+platesCount+"-Plate Stand)";
- document.getElementById("printTitle").textContent="Bambu Studio Print Plan (256×256 mm, PETG, No Supports — "+platesCount+" Plates)";
+ document.getElementById("printTitle").textContent="Bambu Studio Print Plan (256×256 mm, PLA, No Supports — "+platesCount+" Plates)";
  document.getElementById("codeTitle").textContent="Generated OpenSCAD File (v12.0 — 14 mm Column + M3 Inserts, "+platesCount+" Plates)";
  var backLenB=(k.backrestH-k.cradleY)/k.cosL, sh15B=Math.tan(15.0*Math.PI/180), pilWB=Math.min(56.0,(k.waistInner/2+17.5*sh15B-6.0)*2.0), chDB=Math.max(16.0,k.bd-20.0);
- var corkNetCm=((2*(k.slotPetg-4.0)+2*Math.max(12.0,backLenB-k.hBevel-18.0)+2*Math.max(10.0,k.frontBarH-k.hBevel-10.0)+(state.enableWaist?(pilWB-4.0+2*(chDB-6.2)):0))/10.0);
+ var corkNetCm=((2*(k.slotWidth-4.0)+2*Math.max(12.0,backLenB-k.hBevel-18.0)+2*Math.max(10.0,k.frontBarH-k.hBevel-10.0)+(state.enableWaist?(pilWB-4.0+4*(chDB-6.2)):0))/10.0);
  var corkBuyCm=Math.ceil((corkNetCm+8.0)/5.0)*5;
  document.getElementById("bomCork").textContent="8 mm (5/16\") wide (or trim 10 mm / 3/8\" tape ~1 mm for side channels) × "+k.cork.toFixed(1)+" mm thick (~"+Math.ceil(corkNetCm)+" cm net; ~"+corkBuyCm+" cm w/ trim)";
  var bomSil=document.getElementById("bomSilicone");if(bomSil)bomSil.textContent=(k.silPadOD>=4.0&&k.silPadDepth>0)?("Ø"+k.silPadOD.toFixed(1)+" mm silicone dots ("+k.silPadDepth.toFixed(1)+" mm recessed pockets, Ø"+(k.silPadOD+0.4).toFixed(1)+" mm bore)"):"Flat underside (0 pockets — stick-on pads optional)";
  var m3Cnt=state.enableWaist?(k.splitRiser?9:5):1;
  var m3Mode=state.enableWaist?(k.splitRiser?"split column: 2×4 rear splice + 1 underside base lock":"single upper column: 4 rear splice + 1 underside base lock"):"lower cradle only: 1 underside base lock";
- var bomSc=document.getElementById("bomScrews");if(bomSc)bomSc.textContent=m3Cnt+(m3Cnt===1?" screw (":" screws (")+m3Mode+") — standard M3×8 SHCS";
+ var bomSc=document.getElementById("bomScrews");if(bomSc)bomSc.textContent=m3Cnt+(m3Cnt===1?" screw (":" screws (")+m3Mode+") — standard M3×8 mm socket-head screws";
  var bomIn=document.getElementById("bomInserts");if(bomIn)bomIn.textContent=m3Cnt+(m3Cnt===1?" insert (":" inserts (")+"+ 2 optional for spare rear accessory insert holes = "+(m3Cnt+2)+" total; "+k.insertHoleD.toFixed(1)+" mm bore)";
  // bomFilament is populated directly from signed-tetrahedron exact mesh volume in renderSlicerTable(k)
 
@@ -3913,16 +3916,16 @@ function updateAll(){
  }else if(state.studioView==="p_sideL"||state.studioView==="p_sideR"){
  svHud.textContent=(state.studioView==="p_sideL"?"Plate 4: Side Left Alone":"Plate 5: Side Right Alone")+" — Centered Face-Down (~10 mm X, ~41 mm Y)";
  }else if(state.studioView==="p_cork"){
- svHud.textContent="Tool: 1.0 mm Printable Cork-Cutting Stencil (~6 min)";
+ svHud.textContent="Tool: 1.0 mm Printable Cork-Cutting Stencil (~35 g PLA, ~40 min)";
  }else if(state.studioView==="p_test"){
- svHud.textContent="Test: Complete 6-in-1 Fit & Insert Test Coupon (~16 min)";
+ svHud.textContent="Test: Complete 6-in-1 Fit & Insert Test Coupon (~75 g PLA, ~1h 35m)";
  }
 
  var af=document.getElementById("autofixStrip");
  if(!okS||!okP){
  af.classList.add("show");
  document.getElementById("btnAutoFix").style.display="inline-block";
- document.getElementById("autofixMsg").textContent=!okS?"Tip stability is below 15° — switch Plate 1 Base Infill to 80–100% Solid PETG + Lightweight Upper Parts.":"Cork thickness ≤1.0 mm — bump to 2.0 mm natural cork tape for full cherry protection.";
+ document.getElementById("autofixMsg").textContent=!okS?"Tip stability is below 15° — switch Plate 1 Base Infill to 80–100% Solid PLA + Lightweight Upper Parts.":"Cork thickness ≤1.0 mm — bump to 2.0 mm natural cork tape for full cherry protection.";
  }else if(!state.prevFixSnapshot){af.classList.remove("show");document.getElementById("btnAutoFix").style.display="inline-block";}
 
  document.getElementById("mRear").textContent=k.rearTip.toFixed(1)+"°";
@@ -4235,7 +4238,7 @@ function bindEvents(){
  syncUnitInputs();
  document.getElementById("btnAutoFix").style.display="none";
  document.getElementById("btnUndoFix").style.display="inline-block";
- document.getElementById("autofixMsg").textContent="Auto-Fix applied: 100% Solid Dense Base + Lightweight Upper Parts + 2.0 mm Cork active.";
+ document.getElementById("autofixMsg").textContent="Auto-Fix applied: 100% Solid Dense Base + Lightweight Upper Parts + "+safeNum(state.corkThick,2,0.8,3.5).toFixed(1)+" mm Cork active.";
  updateAll();
  });
  document.getElementById("btnUndoFix").addEventListener("click",function(){
