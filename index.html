@@ -317,17 +317,17 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <div class="field">
  <label for="inlayFit">Inlay Tolerance Mode</label>
  <select id="inlayFit">
- <option value="ams_flush" selected>AMS / Dual-Nozzle Flush (0.0 mm)</option>
- <option value="press_fit">Separate Press-Fit (0.20 mm gap)</option>
+ <option value="ams_flush" selected>AMS / Dual-Nozzle (0 mm)</option>
+ <option value="press_fit">Press-Fit (0.20 mm gap)</option>
  </select>
  </div>
  <div class="field">
  <label for="inlayDepth">Inlay Depth (Opacity)</label>
  <select id="inlayDepth">
- <option value="0.6" selected>0.6 mm (3 layers &mdash; Standard)</option>
- <option value="0.8">0.8 mm (4 layers &mdash; Deeper)</option>
- <option value="1.0">1.0 mm (5 layers &mdash; Yellow / Light PLA)</option>
- <option value="1.2">1.2 mm (6 layers &mdash; Max Opacity)</option>
+ <option value="0.6" selected>0.6 mm (3 layers)</option>
+ <option value="0.8">0.8 mm (4 layers)</option>
+ <option value="1.0">1.0 mm (5 layers &mdash; Yellow)</option>
+ <option value="1.2">1.2 mm (6 layers &mdash; Max)</option>
  </select>
  </div>
  </div>
@@ -2639,6 +2639,74 @@ function buildChamferedPartMesh(outer,holes,zBot,zTop,topChamfer,holeExpand,mask
  return mergeMeshes([m1,m2]);
 }
 
+function buildOpenRibbonStripMesh(pts,width,depth){
+ var n=pts.length, hd=depth/2, hw=width/2;
+ var pos=[], nor=[], uv=[];
+ if(n<2)return {pos:new Float32Array(0),nor:new Float32Array(0),uv:new Float32Array(0),cnt:0};
+ var left=[], right=[];
+ for(var i=0;i<n;i++){
+ var p=pts[i], l=Math.hypot(p[2],p[3])||1, nx=p[2]/l, ny=p[3]/l;
+ left.push([p[0]-nx*hw,p[1]-ny*hw]);
+ right.push([p[0]+nx*hw,p[1]+ny*hw]);
+ }
+ function addQuad(a0,b0,b1,a1,nz){
+ pos.push(a0[0],a0[1],nz*hd, b0[0],b0[1],nz*hd, b1[0],b1[1],nz*hd, a0[0],a0[1],nz*hd, b1[0],b1[1],nz*hd, a1[0],a1[1],nz*hd);
+ for(var q=0;q<6;q++){nor.push(0,0,nz);uv.push(0.5,0.5);}
+ }
+ for(var i=0;i<n-1;i++){
+ addQuad(left[i],right[i],right[i+1],left[i+1],1);
+ addQuad(left[i],left[i+1],right[i+1],right[i],-1);
+ }
+ return {pos:new Float32Array(pos),nor:new Float32Array(nor),uv:new Float32Array(uv),cnt:pos.length/3};
+}
+function clipOpenRibbonX(pts,xlim,yMax){
+ var out=[];
+ function lerpPt(p,q,xt){var t=(xt-p[0])/(q[0]-p[0]);return [xt,p[1]+t*(q[1]-p[1]),p[2]+t*(q[2]-p[2]),p[3]+t*(q[3]-p[3])];}
+ for(var i=0;i<pts.length-1;i++){
+ var a=pts[i], b=pts[i+1];
+ if((a[0]<-xlim&&b[0]<-xlim)||(a[0]>xlim&&b[0]>xlim))continue;
+ var pa=a, pb=b;
+ if(pa[0]<-xlim)pa=lerpPt(a,b,-xlim); else if(pa[0]>xlim)pa=lerpPt(a,b,xlim);
+ if(pb[0]<-xlim)pb=lerpPt(a,b,-xlim); else if(pb[0]>xlim)pb=lerpPt(a,b,xlim);
+ if(yMax!=null&&pa[1]>yMax&&pb[1]>yMax)continue;
+ if(!out.length||Math.hypot(out[out.length-1][0]-pa[0],out[out.length-1][1]-pa[1])>1e-4)out.push(pa);
+ if(Math.hypot(out[out.length-1][0]-pb[0],out[out.length-1][1]-pb[1])>1e-4)out.push(pb);
+ }
+ return out;
+}
+function buildBaseWindowArchMesh(k,depth,flipY){
+ var byMax=k.zSpineAtDeck+k.bridgeDepth/2, fLen=Math.max(10.0,62.0-byMax), hw=k.halfInner, hh=fLen/2.0;
+ var arch=Math.min(7.5,fLen*0.18), rc=Math.min(8.0,k.innerSpan*0.16,Math.max(0.5,(fLen-2.0*arch)*0.28));
+ var rA=[[0,-hh]].concat(sampleBez3([0,-hh],[hw*0.55,-hh],[hw,-hh+arch*0.35],[hw,-hh+arch+rc],36));
+ var curve=[];
+ for(var i=rA.length-1;i>=0;i--)curve.push([-rA[i][0],rA[i][1]+byMax+hh]);
+ for(var i=1;i<rA.length;i++)curve.push([rA[i][0],rA[i][1]+byMax+hh]);
+ var off=[];
+ for(var i=0;i<curve.length;i++){
+ var p0=curve[Math.max(0,i-1)], p1=curve[Math.min(curve.length-1,i+1)];
+ var dx=p1[0]-p0[0], dy=p1[1]-p0[1], l=Math.hypot(dx,dy)||1, nx=dy/l, ny=-dx/l;
+ off.push([curve[i][0]+nx*2.4,curve[i][1]+ny*2.4,nx,ny]);
+ }
+ var cl=clipOpenRibbonX(off,Math.max(6.0,hw-4.0),byMax+8.0);
+ if(flipY)cl=cl.map(function(p){return [p[0],-p[1],p[2],-p[3]];});
+ return buildOpenRibbonStripMesh(cl,1.6,depth);
+}
+function buildApronBowMesh(k,depth,flipY){
+ var wF=k.baseWidth/2-8.0, yFront=98.0;
+ var rA=[[wF,42.0]].concat(sampleBez3([wF,42.0],[wF-3.0,72.0],[wF*0.56,yFront],[0,yFront],64));
+ var curve=[];
+ for(var i=0;i<rA.length;i++)curve.push([-rA[i][0],rA[i][1]]);
+ for(var i=rA.length-2;i>=0;i--)curve.push([rA[i][0],rA[i][1]]);
+ var off=[];
+ for(var i=0;i<curve.length;i++){
+ var p0=curve[Math.max(0,i-1)], p1=curve[Math.min(curve.length-1,i+1)];
+ var dx=p1[0]-p0[0], dy=p1[1]-p0[1], l=Math.hypot(dx,dy)||1, nx=dy/l, ny=-dx/l;
+ off.push([curve[i][0]+nx*3.4,curve[i][1]+ny*3.4,nx,ny]);
+ }
+ var cl=clipOpenRibbonX(off,Math.max(6.0,k.halfInner-8.0),null);
+ if(flipY)cl=cl.map(function(p){return [p[0],-p[1],p[2],-p[3]];});
+ return buildOpenRibbonStripMesh(cl,1.6,depth);
+}
 function buildClippedPurflingMesh(pathPts,insetDist,width,depth,clipFn){
  var pts=ensureWinding(sanitizeRing(pathPts),true);
  var n=pts.length, hd=depth/2, hw=width/2;
@@ -3271,7 +3339,7 @@ function buildPlateGeometryList(k,sv){
  }
  if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){var npW2=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor,k.apronTextSize,npW2,28,k.innerSpan,k.apronFont);add("part",buildNameplateQuadMesh(npW2,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.mul(bedT(128,153+77.5,6.22),M4.rotY(Math.PI)),{inlay:true});}
  var apronClip=function(x,y){return Math.abs(x)<k.halfInner+5.5&&y>59.0;};
- var zWingI=10.0-k.inlayDepth/2+0.06, zPlinI=14.0-k.inlayDepth/2+0.06, zAprI=6.0-k.inlayDepth/2+0.06;
+ var zWingI=10.0-k.inlayDepth/2+0.06, zPlinI=14.0-k.inlayDepth/2+0.06;
  if(state.enableBasePurfling){
  add("part",buildClippedPurflingMesh(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null),3.5,1.8,k.inlayDepth,apronClip),mInlay,M4.mul(bedT(128,153,zWingI),M4.rotX(-Math.PI/2)),{inlay:true});
  add("part",buildClippedPurflingMesh(buildFiddlePlinthPts(96.0,80.0,90.0,-138.5,88.5,null,null),3.1,1.8,k.inlayDepth,apronClip),mInlay,M4.mul(bedT(128,153,zPlinI),M4.rotX(-Math.PI/2)),{inlay:true});
@@ -3280,11 +3348,8 @@ function buildPlateGeometryList(k,sv){
  add("part",buildClippedPurflingMesh(buildFiddlePlinthPts(101.4,85.4,95.4,-140.5,90.5,null,null),-0.6,1.2,k.inlayDepth,apronClip),mInlay,M4.mul(bedT(128,153,zWingI),M4.rotX(-Math.PI/2)),{inlay:true});
  }
  if(state.enableBaseWindowAccents){
- var byMaxP=k.zSpineAtDeck+k.bridgeDepth/2, fLenP=Math.max(10.0,62.0-byMaxP);
- var wfPtsP=buildArchedFolkWindowPts(k.innerSpan,fLenP,10,true).map(function(p){return [p[0],p[1]+(byMaxP+fLenP/2)];});
- var wfArchClip=function(x,y){return Math.abs(x)>k.halfInner-4.0||y>byMaxP+8.0;}; var bowClip=function(x,y){return Math.abs(x)>k.halfInner-8.0||y<84.0;};
- add("part",buildClippedPurflingMesh(wfPtsP,-2.4,1.6,k.inlayDepth,wfArchClip),mInlay,M4.mul(bedT(128,153,zPlinI),M4.rotX(-Math.PI/2)),{inlay:true});
- add("part",buildClippedPurflingMesh(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null),3.4,1.6,k.inlayDepth,bowClip),mInlay,M4.mul(bedT(128,153,zAprI),M4.rotX(-Math.PI/2)),{inlay:true});
+ add("part",buildBaseWindowArchMesh(k,k.inlayDepth,false),mInlay,M4.mul(bedT(128,153,14.0-k.inlayDepth/2+0.14),M4.rotX(-Math.PI/2)),{inlay:true});
+ add("part",buildApronBowMesh(k,k.inlayDepth,false),mInlay,M4.mul(bedT(128,153,6.0-k.inlayDepth/2+0.18),M4.rotX(-Math.PI/2)),{inlay:true});
  }
  }else if(sv==="p_spine"){
  var spYMid=(k.baseH/k.cosL-5.5+k.spineTotalH)/2.0;
@@ -3466,11 +3531,8 @@ function buildScene(k){
  add("base",buildClippedPurflingMesh(flipRingY(buildFiddlePlinthPts(101.4,85.4,95.4,-140.5,90.5,null,null)),-0.6,1.2,0.5,apronClipFlip),mInlay,M4.mul(M4.translate(0,10.04,0),M4.rotX(-Math.PI/2)));
  }
  if(state.enableBaseWindowAccents){
- var byMaxA=k.zSpineAtDeck+k.bridgeDepth/2, fLenA=Math.max(10.0,62.0-byMaxA);
- var wfPtsA=flipRingY(buildArchedFolkWindowPts(k.innerSpan,fLenA,10,true).map(function(p){return [p[0],p[1]+(byMaxA+fLenA/2)];}));
- var wfArchClipF=function(x,y){return Math.abs(x)>k.halfInner-4.0||y<-(byMaxA+8.0);}; var bowClipF=function(x,y){return Math.abs(x)>k.halfInner-8.0||y>-84.0;};
- add("base",buildClippedPurflingMesh(wfPtsA,-2.4,1.6,0.5,wfArchClipF),mInlay,M4.mul(M4.translate(0,14.04,0),M4.rotX(-Math.PI/2)));
- add("base",buildClippedPurflingMesh(flipRingY(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null)),3.4,1.6,0.5,bowClipF),mInlay,M4.mul(M4.translate(0,6.04,0),M4.rotX(-Math.PI/2)));
+ add("base",buildBaseWindowArchMesh(k,0.30,true),mInlay,M4.mul(M4.translate(0,14.12,0),M4.rotX(-Math.PI/2)));
+ add("base",buildApronBowMesh(k,0.30,true),mInlay,M4.mul(M4.translate(0,6.18,0),M4.rotX(-Math.PI/2)));
  }
  // 5x Parametric Underside Silicone Grip Pads (clears 2.2 mm floating shadow undercut!)
  if(k.silPadOD>=4.0){var sR=k.silPadOD/2;[[-75.5,-96],[75.5,-96],[-73,36],[73,36],[0,-130.5]].forEach(function(pt){add("base",buildCylMesh(sR,sR,Math.max(0.6,k.silPadDepth),16),mRubber,M4.translate(pt[0],Math.max(0.3,k.silPadDepth/2),pt[1]));});}
@@ -3914,7 +3976,7 @@ function renderSVGs(k){
  '<path d="M 320,36 C 388,36 426,54 426,80 C 426,104 406,112 406,126 C 406,142 418,154 418,172 C 418,192 376,200 320,200 C 264,200 222,192 222,172 C 222,154 234,142 234,126 C 234,112 214,104 214,80 C 214,54 252,36 320,36 Z" fill="'+pal.base+'" stroke="#291d15" stroke-width="1.5"/>'+
  (state.enableBasePurfling?'<path d="M 320,42 C 382,42 418,58 418,80 C 418,101 400,110 400,126 C 400,143 411,155 411,171 C 411,187 372,194 320,194 C 268,194 229,187 229,171 C 229,155 240,143 240,126 C 240,110 222,101 222,80 C 222,58 258,42 320,42 Z" fill="none" stroke="'+state.inlayColor+'" stroke-width="1.5" opacity=".9"/>':'')+
  '<path d="M 320,48 C 368,48 400,62 400,82 C 400,100 385,109 385,126 C 385,142 394,154 394,169 C 394,182 362,188 320,188 C 278,188 246,182 246,169 C 246,154 255,142 255,126 C 255,109 240,100 240,82 C 240,62 272,48 320,48 Z" fill="'+pal.frame+'" opacity=".82"/>'+
- (state.enableBaseInlay?'<polygon points="320,52 323,59 330,62 323,65 320,72 317,65 310,62 317,59" fill="'+state.inlayColor+'"/><circle cx="264" cy="124" r="5" fill="'+state.inlayColor+'"/><circle cx="376" cy="124" r="5" fill="'+state.inlayColor+'"/>':'')+(String(state.apronText||"").trim()?svgText(320,182,String(state.apronText).trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),state.inlayColor,"middle",10):(state.enableBaseInlay?'<polygon points="320,174 328,179 320,184 312,179" fill="'+state.inlayColor+'"/>':''))+
+ (state.enableBaseInlay?'<polygon points="320,52 323,59 330,62 323,65 320,72 317,65 310,62 317,59" fill="'+state.inlayColor+'"/><circle cx="264" cy="124" r="5" fill="'+state.inlayColor+'"/><circle cx="376" cy="124" r="5" fill="'+state.inlayColor+'"/>':'')+(state.enableBaseWindowAccents?'<path d="M 294,142 Q 320,136 346,142" fill="none" stroke="'+state.inlayColor+'" stroke-width="1.8"/><path d="M 294,193 Q 320,197 346,193" fill="none" stroke="'+state.inlayColor+'" stroke-width="1.8"/>':'')+(String(state.apronText||"").trim()?svgText(320,182,String(state.apronText).trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),state.inlayColor,"middle",10):(state.enableBaseInlay?'<polygon points="320,174 328,179 320,184 312,179" fill="'+state.inlayColor+'"/>':''))+
  '<line x1="320" y1="36" x2="320" y2="200" stroke="#c0392b" stroke-dasharray="4,3"/><circle cx="320" cy="'+Math.max(48,Math.min(188,36+((k.cgZ-(-148.0))/246.0)*164.0)).toFixed(1)+'" r="7" fill="#c0392b"/>'+
  svgText(320,22,"Rear Tip "+k.rearTip.toFixed(1)+" deg | Front Tip "+k.frontTip.toFixed(1)+" deg | Side Tip "+k.sideTip.toFixed(1)+" deg","#291d15","middle",12)+
  svgText(320,220,"1-Piece Curved Base: "+k.effWidth.toFixed(0)+" x "+k.effDepth.toFixed(0)+" mm ("+k.baseInfillPct+"% Dense PLA: ~"+k.baseMass+" g, No Metal Weights)","#6b3618","middle",11)+
