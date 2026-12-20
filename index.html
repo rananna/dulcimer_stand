@@ -52,6 +52,7 @@ header.hero{background:linear-gradient(135deg,#2e1c12 0%,#4f2e1b 58%,#734222 100
 .check-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:.84rem;font-weight:600;cursor:pointer}
 .check-row input{width:16px;height:16px;accent-color:var(--accent)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+.seg.seg3{grid-template-columns:repeat(3,1fr)}
 .seg button,.btn{border:1px solid #d5c6b4;background:#fff;border-radius:9px;padding:8px 11px;font-size:.82rem;font-weight:700;cursor:pointer;transition:.15s}
 .seg button.active,.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .mini-row{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
@@ -282,26 +283,53 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  </div>
  <div class="motif-swatch" id="motifSwatch" title="Live 2D Motif Preview"></div>
  </div>
- <div class="seg" id="motifStyleSeg">
- <button type="button" class="active" data-val="colored_inlay">Colored PLA Inlay</button>
- <button type="button" data-val="blank_hole">Blank Hole (Cutout)</button>
+ <div class="seg seg3" id="motifStyleSeg">
+ <button type="button" class="active" data-val="colored_inlay">Solid Inlay</button>
+ <button type="button" data-val="cutout_rim">Cutout + Rim</button>
+ <button type="button" data-val="blank_hole">Blank Hole</button>
  </div>
  <label class="check-row"><input type="checkbox" id="enablePurfling" checked> Luthier Purfling Border Inlay (1.8 mm Bold Ribbon)</label>
  <label class="check-row"><input type="checkbox" id="enableBaseInlay" checked> Compass Rose, C-Bout Wing Stars &amp; Apron Medallion</label>
  <label class="check-row"><input type="checkbox" id="enableBasePurfling" checked> Double Violin-Bout Base Purfling Borders (Wing + Plinth)</label>
+ <label class="check-row"><input type="checkbox" id="enablePlinthBinding" checked> Inlaid Plinth Base Binding Ring (1.2 mm Luthier Step Trim)</label>
+ <label class="check-row"><input type="checkbox" id="enableBaseWindowAccents"> Base Window Arch &amp; Front Apron Bow Pinstripes (Plate 1 AMS)</label>
  <div class="grid2" style="margin-top:4px">
  <div class="field"><label for="apronText">Apron Nameplate</label><input type="text" id="apronText" maxlength="14" placeholder="Medallion (blank)" style="width:100%;padding:7px 9px;border:1px solid #d5c6b4;border-radius:9px;background:#fff;font-size:.86rem;font-weight:600"></div>
  <div class="field"><label for="apronTextSize">Text Size (mm)</label><input type="number" id="apronTextSize" value="7.0" min="4.5" max="14.0" step="0.5"></div>
  </div>
- <label class="check-row"><input type="checkbox" id="enableColumnAccents"> Column Sound-Hole &amp; Yoke Heart Accent Framing (Plates 2 &amp; 3 AMS)</label>
+ <div class="field" id="apronFontRow" style="margin-top:4px">
+ <label for="apronFont">Nameplate Font Style</label>
+ <select id="apronFont">
+ <option value="serif_bold" selected>Classic Luthier Serif &mdash; Liberation Serif Bold (Universal)</option>
+ <option value="serif_italic">Heritage Italic Serif &mdash; Liberation Serif Bold Italic (Universal)</option>
+ <option value="sans_bold">Clean Modern Sans &mdash; Liberation Sans Bold (Universal)</option>
+ <option value="sans_italic">Modern Sans Italic &mdash; Liberation Sans Bold Italic (Universal)</option>
+ <option value="mono_bold">Luthier Stamp Mono &mdash; Liberation Mono Bold (Universal)</option>
+ <option value="georgia_bold">Warm Book Serif &mdash; Georgia Bold (Win / Mac)</option>
+ <option value="script_bold">Handwritten Script &mdash; Segoe Script Bold (Windows)</option>
+ <option value="impact">Bold Woodcut Block &mdash; Impact (Win / Mac)</option>
+ </select>
+ </div>
+ <label class="check-row"><input type="checkbox" id="enableColumnAccents"> Full Column Accents: Spine + Carry Grip, Riser, Yoke Heart &amp; Crown (Plates 2 &amp; 3)</label>
  <label class="check-row" id="pairedFholesRow"><input type="checkbox" id="spinePairedFholes" checked> Paired Mirrored Twin F-Holes on Back Spine</label>
  <label class="check-row" id="amsPinsRow"><input type="checkbox" id="showAmsPins"> AMS Corner Registration Dots (0.20 mm Multi-STL Lock)</label>
- <div class="field" id="inlayFitRow">
+ <div class="grid2" id="inlayFitRow">
+ <div class="field">
  <label for="inlayFit">Inlay Tolerance Mode</label>
  <select id="inlayFit">
- <option value="ams_flush" selected>AMS Multi-Color Flush (0.0 mm gap, face-down)</option>
- <option value="press_fit">Separate Press-Fit (0.20 mm gap + chamfer)</option>
+ <option value="ams_flush" selected>AMS / Dual-Nozzle Flush (0.0 mm)</option>
+ <option value="press_fit">Separate Press-Fit (0.20 mm gap)</option>
  </select>
+ </div>
+ <div class="field">
+ <label for="inlayDepth">Inlay Depth (Opacity)</label>
+ <select id="inlayDepth">
+ <option value="0.6" selected>0.6 mm (3 layers &mdash; Standard)</option>
+ <option value="0.8">0.8 mm (4 layers &mdash; Deeper)</option>
+ <option value="1.0">1.0 mm (5 layers &mdash; Yellow / Light PLA)</option>
+ <option value="1.2">1.2 mm (6 layers &mdash; Max Opacity)</option>
+ </select>
+ </div>
  </div>
  <div id="lblPalette" style="font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:5px">Traditional Appalachian Wood &amp; Trim Palette</div>
  <div class="palette-grid" id="paletteGrid" role="group" aria-labelledby="lblPalette">
@@ -536,14 +564,25 @@ var PALETTES={
 
 var BASE_INFILL_MASS={100:587,80:503,60:429,45:354};
 
+var APRON_FONTS={
+ serif_bold:{css:'bold {PX}px "Liberation Serif","Times New Roman",Georgia,serif',wFac:0.68},
+ serif_italic:{css:'italic bold {PX}px "Liberation Serif","Times New Roman",Georgia,serif',wFac:0.68},
+ sans_bold:{css:'bold {PX}px "Liberation Sans",Arial,Helvetica,sans-serif',wFac:0.66},
+ sans_italic:{css:'italic bold {PX}px "Liberation Sans",Arial,Helvetica,sans-serif',wFac:0.66},
+ mono_bold:{css:'bold {PX}px "Liberation Mono","Courier New",monospace',wFac:0.72},
+ georgia_bold:{css:'bold {PX}px Georgia,"Liberation Serif",serif',wFac:0.70},
+ script_bold:{css:'bold {PX}px "Segoe Script","Brush Script MT","Apple Chancery",cursive',wFac:0.78},
+ impact:{css:'{PX}px Impact,"Arial Black",sans-serif',wFac:0.50}
+};
+
 var state={
  preset:"acd200k",
  lowerBout:165,bodyDepth:52,totalLength:940,stringPinSpan:44,corkThick:2.0,leanAngle:9.0,
  waistWidth:101.6,waistHeight:431.8,backrestH:240.0,
  boutShape:"hourglass",saddleAngle:68.0,hasMount:true,mountProt:15,tolMM:0.20,insertHoleD:4.2,
- baseInfill:80,enableWaist:true,enableStiffener:false,enableBandNotch:true,enableCarryGrip:true,silPadOD:20.0,silPadDepth:0.6,apronText:"",apronTextSize:7.0,bottomHeavy:true,
- sideMotif:"f_hole",motifStyle:"colored_inlay",inlayFit:"ams_flush",
- enablePurfling:true,enableBaseInlay:true,enableBasePurfling:true,enableColumnAccents:false,
+ baseInfill:80,enableWaist:true,enableStiffener:false,enableBandNotch:true,enableCarryGrip:true,silPadOD:20.0,silPadDepth:0.6,apronText:"",apronTextSize:7.0,apronFont:"serif_bold",bottomHeavy:true,
+ sideMotif:"f_hole",motifStyle:"colored_inlay",inlayFit:"ams_flush",inlayDepth:0.6,
+ enablePurfling:true,enableBaseInlay:true,enableBasePurfling:true,enablePlinthBinding:true,enableBaseWindowAccents:false,enableColumnAccents:false,
  spinePairedFholes:true,showAmsPins:false,
  palette:"appalachian",inlayColor:"#dfc294",
  unitMode:"mm",studioView:"assembled",inlayViewMode:"seated",
@@ -669,7 +708,7 @@ function computeKinematics(){
  xOrigin:xOrigin,boutDrop:boutDrop,cradleY:cradleY,openAir:openAir,tableAir:tableAir,backrestH:backrestH,
  zSpineAtDeck:zSpineAtDeck,bridgeDepth:bridgeDepth,
  effWidth:effWidth,effDepth:effDepth,zMinFoot:zMinFoot,zMaxFoot:zMaxFoot,
- silPadOD:safeNum(state.silPadOD,20.0,0,24),silPadDepth:safeNum(state.silPadDepth,0.6,0,2.0),apronTextSize:safeNum(state.apronTextSize,7.0,4.5,14.0),baseInfillPct:baseInfillPct,baseMass:baseMass,cgY:cgY,cgZ:cgZ,rearTip:rearTip,frontTip:frontTip,sideTip:sideTip,
+ silPadOD:safeNum(state.silPadOD,20.0,0,24),silPadDepth:safeNum(state.silPadDepth,0.6,0,2.0),apronTextSize:safeNum(state.apronTextSize,7.0,4.5,14.0),apronFont:(APRON_FONTS[state.apronFont]?state.apronFont:"serif_bold"),inlayDepth:safeNum(state.inlayDepth,0.6,0.4,1.2),baseInfillPct:baseInfillPct,baseMass:baseMass,cgY:cgY,cgZ:cgZ,rearTip:rearTip,frontTip:frontTip,sideTip:sideTip,
  minTip:minTip,bumpForce:bumpForce,totalMass:totalMass
  };
 }
@@ -725,7 +764,7 @@ function buildFiddleBasePts(hw,yRear,yFront,apronHW,bridgeY,winHW){
  sampleBez3([wW,-30.0],[wW,2.0],[wF+2.0,14.0],[wF,42.0],10)
  );
  if(apronHW==null){
- rPts=rPts.concat(sampleBez3([wF,42.0],[wF-3.0,72.0],[wF*0.56,yFront],[0,yFront],10));
+ rPts=rPts.concat(sampleBez3([wF,42.0],[wF-3.0,72.0],[wF*0.56,yFront],[0,yFront],18));
  }else{
  var wh=(winHW!=null)?winHW:apronHW;
  var yA=yFront-4.0*(apronHW/Math.max(1,wF));
@@ -861,6 +900,7 @@ function generateOpenSCAD(k){
 
  var spineHeartPoly=scadPolyStr(getMotifShapes("heart")[0].outer);
  var safeApronTxt=String(state.apronText||"").replace(/["\\\r\n]/g,"").trim().slice(0,14);
+ var safeApronFont=APRON_FONTS[state.apronFont]?state.apronFont:"serif_bold";
 
  return [
 "// ============================================================================",
@@ -903,21 +943,26 @@ function generateOpenSCAD(k){
 "",
 "/* [Traditional Appalachian Folk Styling + Inlays] */",
 "side_motif = \""+state.sideMotif+"\"; // [heart, f_hole, laurel, quatrefoil, teardrops, scroll, eighth, minimalist]",
-"motif_style = \""+state.motifStyle+"\"; // [colored_inlay, blank_hole]",
+"motif_style = \""+state.motifStyle+"\"; // [colored_inlay:Solid Colored Inlay, cutout_rim:Open Cutout + Inlay Rim, blank_hole:Open Cutout Only]",
 "enable_purfling = "+(state.enablePurfling?"true":"false")+";",
 "enable_base_marquetry = "+(state.enableBaseInlay?"true":"false")+";",
 "enable_base_purfling = "+(state.enableBasePurfling?"true":"false")+"; // Double 1.8 mm purfling ribbons (outer violin wing + raised plinth)",
+"enable_plinth_binding = "+(state.enablePlinthBinding?"true":"false")+"; // Continuous 1.2 mm inlaid binding ring around raised violin plinth base (Z = 10 mm)",
+"enable_base_window_accents = "+(state.enableBaseWindowAccents?"true":"false")+"; // Optional 1.6 mm contrasting arch pinstripes on front base window & front apron bow",
 "apron_text = \""+safeApronTxt+"\";",
 "apron_text_size = "+k.apronTextSize.toFixed(1)+"; // [4.5:0.5:14.0]",
-"enable_column_accents = "+(state.enableColumnAccents?"true":"false")+"; // Optional contrasting frame around Spine sound-hole & Yoke heart",
+"apron_font = \""+safeApronFont+"\"; // [serif_bold:Classic Luthier Serif (Universal), serif_italic:Heritage Italic Serif (Universal), sans_bold:Clean Modern Sans (Universal), sans_italic:Modern Sans Italic (Universal), mono_bold:Luthier Stamp Mono (Universal), georgia_bold:Warm Book Serif (Georgia), script_bold:Handwritten Script (Segoe Script), impact:Bold Woodcut Block (Impact)]",
+"enable_column_accents = "+(state.enableColumnAccents?"true":"false")+"; // Full column inlay continuity: Spine front+rear + carry-grip outline, Riser, Yoke heart & crown",
 "spine_paired_fholes = "+(state.spinePairedFholes?"true":"false")+"; // Mirrored twin F-holes on Back Spine when side_motif==f_hole",
 "show_ams_alignment_pins = "+(state.showAmsPins?"true":"false")+"; // Optional 0.20 mm corner dots to lock multi-STL AMS XY registration",
 "inlay_fit_mode = \""+state.inlayFit+"\"; // [ams_flush, press_fit]",
-"inlay_depth = 0.6; // [0.4:0.2:1.2]",
+"inlay_depth = "+k.inlayDepth.toFixed(1)+"; // [0.4:0.2:1.2]",
 "elephant_foot_relief = 0.25; // [0.0:0.05:0.40]",
 "",
 "/* [Hidden] */",
 "frame_thick = 12.0;",
+"apron_font_spec = (apron_font == \"serif_italic\") ? \"Liberation Serif:style=Bold Italic\" : ((apron_font == \"sans_bold\") ? \"Liberation Sans:style=Bold\" : ((apron_font == \"sans_italic\") ? \"Liberation Sans:style=Bold Italic\" : ((apron_font == \"mono_bold\") ? \"Liberation Mono:style=Bold\" : ((apron_font == \"georgia_bold\") ? \"Georgia:style=Bold\" : ((apron_font == \"script_bold\") ? \"Segoe Script:style=Bold\" : ((apron_font == \"impact\") ? \"Impact\" : \"Liberation Serif:style=Bold\"))))));",
+"apron_font_wfac = (apron_font == \"impact\") ? 0.50 : ((apron_font == \"script_bold\") ? 0.78 : ((apron_font == \"mono_bold\") ? 0.72 : ((apron_font == \"georgia_bold\") ? 0.70 : ((apron_font == \"sans_bold\" || apron_font == \"sans_italic\") ? 0.66 : 0.68))));",
 "col_t = 14.0;",
 "col_bevel = 1.8;",
 "base_width = 244.0;",
@@ -958,8 +1003,9 @@ function generateOpenSCAD(k){
 "x_groove_top = x_origin - 11.5 / cos(lean_angle) - (y_motif_c + 42.0 - cradle_y) * tan(lean_angle);",
 "x_motif_c = (-104.0 + min(x_groove_mid, x_groove_top + 6.0) - 4.0) / 2.0;",
 "motif_hw_ref = (side_motif == \"quatrefoil\") ? 23.0 : ((side_motif == \"heart\" || side_motif == \"teardrops\") ? 20.2 : 18.8);",
-"rx_motif_avail = min((x_groove_top - 3.5) - x_motif_c, x_motif_c - (-102.0));",
-"ry_motif_avail = min(y_motif_c - 24.0, backrest_h_eff * 0.72 - y_motif_c);",
+"rim_pad = (motif_style == \"cutout_rim\") ? 1.8 : 0.0;",
+"rx_motif_avail = min((x_groove_top - 3.5 - rim_pad) - x_motif_c, x_motif_c - (-102.0 + rim_pad));",
+"ry_motif_avail = min(y_motif_c - 24.0 - rim_pad, backrest_h_eff * 0.72 - y_motif_c - rim_pad);",
 "side_motif_scale = min(1.48, max(0.45, min(rx_motif_avail / motif_hw_ref, ry_motif_avail / 38.0)));",
 "// Parametric Waist Cradle Geometry (exact 2.0 mm/side cork clearance AT dulcimer back plane Z=17.5+cork_proud)",
 "h_zero_spine = (-cradle_y + 8.5 * sin(lean_angle)) / cos(lean_angle);",
@@ -1237,11 +1283,11 @@ function generateOpenSCAD(k){
 "module base_apron_diamond_2d() {",
 " // Custom Engraved/AMS Nameplate Cartouche (when apron_text != \"\") or Classic Folk Diamond-and-Star Medallion",
 " translate([0, 77.5]) if (len(apron_text) > 0) {",
-" eff_sz = min(apron_text_size, (inner_span - 14.0) / max(1.0, len(apron_text) * 0.68));",
+" eff_sz = min(apron_text_size, (inner_span - 14.0) / max(1.0, len(apron_text) * apron_font_wfac));",
 " rotate([0, 0, 180]) union() {",
-" text(apron_text, size=eff_sz, font=\"Liberation Serif:style=Bold\", halign=\"center\", valign=\"center\");",
-" dx_flank = min(inner_span/2 - 9.5, max(16.0, len(apron_text) * eff_sz * 0.38 + 6.5));",
-" if (dx_flank > len(apron_text) * eff_sz * 0.34 + 3.0)",
+" text(apron_text, size=eff_sz, font=apron_font_spec, halign=\"center\", valign=\"center\");",
+" dx_flank = min(inner_span/2 - 9.5, max(16.0, len(apron_text) * eff_sz * (apron_font_wfac * 0.56) + 6.5));",
+" if (dx_flank > len(apron_text) * eff_sz * (apron_font_wfac * 0.50) + 3.0)",
 " for (sx = [-1, 1]) translate([sx * dx_flank, 0]) folk_diamond_2d(3.2, 2.0);",
 " }",
 " } else {",
@@ -1258,6 +1304,36 @@ function generateOpenSCAD(k){
 " }",
 "}",
 "",
+"module base_plinth_binding_2d() {",
+" // Continuous 1.2 mm acoustic-guitar-style binding ring tracing the stepped base of the raised violin plinth",
+" difference() {",
+" offset(r = 1.2) fiddle_plinth_2d(101.4, 85.4, 95.4, -140.5, 90.5);",
+" fiddle_plinth_2d(101.4, 85.4, 95.4, -140.5, 90.5);",
+" translate([-(inner_span/2 + 4.5), 60.0]) square([inner_span + 9.0, 36.0]);",
+" }",
+"}",
+"module base_window_arch_accent_2d() {",
+" // Sweeping 1.6 mm contrasting arch tracing the curved rear edge of the front open window (+4.95 mm clear of spine lug)",
+" by_max = z_spine_at_deck + bridge_depth / 2;",
+" f_len = max(10.0, 62.0 - by_max);",
+" intersection() {",
+" translate([0, by_max + f_len/2]) difference() {",
+" offset(r = 3.2) polygon(arched_folk_window_pts(inner_span, f_len, true));",
+" offset(r = 1.6) polygon(arched_folk_window_pts(inner_span, f_len, true));",
+" }",
+" translate([-(inner_span/2 - 4.0), by_max - 4.0]) square([inner_span - 8.0, 12.0]);",
+" }",
+"}",
+"module base_apron_bow_accent_2d() {",
+" // Sweeping 1.6 mm contrasting pinstripe tracing the curved front bow edge of the lowered apron shelf",
+" intersection() {",
+" difference() {",
+" offset(r = -2.6) fiddle_base_wing_2d(base_width/2, -148.0, 98.0);",
+" offset(r = -4.2) fiddle_base_wing_2d(base_width/2, -148.0, 98.0);",
+" }",
+" translate([-(inner_span/2 - 8.0), 84.0]) square([inner_span - 16.0, 16.0]);",
+" }",
+"}",
 "module base_purfling_2d() {",
 " // Inner 1.8 mm contrasting purfling ribbon tracing the upper raised violin-bout plinth deck",
 " difference() {",
@@ -1314,11 +1390,15 @@ function generateOpenSCAD(k){
 " translate([-(inner_span/2 + 2.5), -catenary_dip - 4.0]) square([inner_span + 5.0, 4.0]);",
 " }",
 "",
-" // Crisp 0.8 x 0.5 mm Stepped Luthier Shadow Reveal Groove around Violin Plinth Base (0-deg overhang!)",
+" // Continuous Plinth Base Binding Ring (inlay_depth when inlaid) or 0.8 x 0.5 mm Stepped Shadow Reveal Groove",
+" if (enable_plinth_binding) {",
+" translate([0, 0, wing_tip_h - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) base_plinth_binding_2d();",
+" } else {",
 " translate([0, 0, wing_tip_h - 0.5]) linear_extrude(height = 0.5 + eps, convexity = 10) difference() {",
 " offset(r = 0.8) fiddle_plinth_2d(101.4, 85.4, 95.4, -140.5, 90.5);",
 " fiddle_plinth_2d(101.4, 85.4, 95.4, -140.5, 90.5);",
 " translate([-(inner_span/2 + 4.5), 60.0]) square([inner_span + 9.0, 36.0]);",
+" }",
 " }",
 "",
 " // Carved / AMS-Inlaid Compass Rose, Wing Stars, Custom Apron Nameplate/Medallion & Double Luthier Purfling",
@@ -1329,6 +1409,10 @@ function generateOpenSCAD(k){
 " if (enable_base_purfling) {",
 " translate([0, 0, wing_tip_h - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) base_wing_purfling_2d();",
 " translate([0, 0, base_h - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) base_purfling_2d();",
+" }",
+" if (enable_base_window_accents) {",
+" translate([0, 0, base_h - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) base_window_arch_accent_2d();",
+" translate([0, 0, base_h - catenary_dip - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) base_apron_bow_accent_2d();",
 " }",
 "",
 " // Symmetric L/R Forward-Slide (+Y, 24.6 mm stroke) blunt-land 45-deg side-frame pockets + drop-in windows",
@@ -1413,6 +1497,22 @@ function generateOpenSCAD(k){
 " translate([0, 0, 0.20 - eps]) linear_extrude(height = inlay_depth - 0.20 + eps, convexity = 10) offset(delta = b_off) base_purfling_2d();",
 " } else { linear_extrude(height = inlay_depth, convexity = 10) base_purfling_2d(); }",
 " }",
+" if (enable_plinth_binding) {",
+" translate([0, 0, z_wing]) if (inlay_fit_mode == \"press_fit\") {",
+" linear_extrude(height = 0.20, convexity = 10) offset(delta = b_off - 0.12) base_plinth_binding_2d();",
+" translate([0, 0, 0.20 - eps]) linear_extrude(height = inlay_depth - 0.20 + eps, convexity = 10) offset(delta = b_off) base_plinth_binding_2d();",
+" } else { linear_extrude(height = inlay_depth, convexity = 10) base_plinth_binding_2d(); }",
+" }",
+" if (enable_base_window_accents) {",
+" translate([0, 0, z_plinth]) if (inlay_fit_mode == \"press_fit\") {",
+" linear_extrude(height = 0.20, convexity = 10) offset(delta = b_off - 0.12) base_window_arch_accent_2d();",
+" translate([0, 0, 0.20 - eps]) linear_extrude(height = inlay_depth - 0.20 + eps, convexity = 10) offset(delta = b_off) base_window_arch_accent_2d();",
+" } else { linear_extrude(height = inlay_depth, convexity = 10) base_window_arch_accent_2d(); }",
+" translate([0, 0, z_apron]) if (inlay_fit_mode == \"press_fit\") {",
+" linear_extrude(height = 0.20, convexity = 10) offset(delta = b_off - 0.12) base_apron_bow_accent_2d();",
+" translate([0, 0, 0.20 - eps]) linear_extrude(height = inlay_depth - 0.20 + eps, convexity = 10) offset(delta = b_off) base_apron_bow_accent_2d();",
+" } else { linear_extrude(height = inlay_depth, convexity = 10) base_apron_bow_accent_2d(); }",
+" }",
 " }",
 "}",
 "",
@@ -1448,10 +1548,17 @@ function generateOpenSCAD(k){
 " offset(r = -3.2) side_outer_2d();",
 " offset(r = -5.0) side_outer_2d();",
 " if (side_motif != \"minimalist\")",
-" translate([x_motif_c, y_motif_c]) offset(r = 3.0) scale([side_motif_scale, side_motif_scale]) motif_2d();",
+" translate([x_motif_c, y_motif_c]) offset(r = (motif_style == \"cutout_rim\") ? 4.6 : 3.0) scale([side_motif_scale, side_motif_scale]) motif_2d();",
 " }",
 "}",
 "",
+"module side_saddle_clip_3d(skin=0.4) {",
+" // Protects a >=0.4 mm brown saddle skin & prevents purfling breakthrough at steep 68-72 deg angles with 1.0-1.2 mm inlay depth",
+" saddle_face_w = frame_thick / cos(saddle_chamfer_angle);",
+" translate([x_origin, cradle_y, 0]) rotate([0, 0, lean_angle])",
+" translate([0, h_bevel - skin, 0]) rotate([saddle_chamfer_angle, 0, 0])",
+" translate([-eps, 0, -2.0]) cube([slot_width + 2*eps, h_bevel + 24.0, saddle_face_w + 6.0]);",
+"}",
 "module side_frame_core() {",
 " saddle_face_w = frame_thick / cos(saddle_chamfer_angle);",
 " saddle_cork_w = min(10.4, saddle_face_w - 3.0);",
@@ -1465,12 +1572,16 @@ function generateOpenSCAD(k){
 " translate([44.0, base_h - foot_h, 0]) beveled_foot_rail_3d(24.0);",
 " translate([-70.0, base_h - foot_h, 0]) beveled_foot_rail_3d(18.0);",
 " }",
-" if (motif_style == \"blank_hole\" && side_motif != \"minimalist\")",
+" if ((motif_style == \"blank_hole\" || motif_style == \"cutout_rim\") && side_motif != \"minimalist\")",
 " translate([x_motif_c, y_motif_c, -eps]) linear_extrude(height = frame_thick + 2*eps, convexity = 10) scale([side_motif_scale, side_motif_scale]) motif_2d();",
 " if (motif_style == \"colored_inlay\" && side_motif != \"minimalist\")",
 " translate([x_motif_c, y_motif_c, -eps]) linear_extrude(height = inlay_depth + eps, convexity = 10) scale([side_motif_scale, side_motif_scale]) motif_2d();",
-" if (enable_purfling)",
+" if (motif_style == \"cutout_rim\" && side_motif != \"minimalist\")",
+" translate([x_motif_c, y_motif_c, -eps]) linear_extrude(height = inlay_depth + eps, convexity = 10) difference() { offset(r = 1.8) scale([side_motif_scale, side_motif_scale]) motif_2d(); scale([side_motif_scale, side_motif_scale]) motif_2d(); }",
+" if (enable_purfling) difference() {",
 " translate([0, 0, -eps]) linear_extrude(height = inlay_depth + eps, convexity = 10) side_purfling_2d();",
+" side_saddle_clip_3d(0.4);",
+" }",
 " translate([x_origin, cradle_y, 0]) rotate([0, 0, lean_angle]) {",
 " // Steep Parametric V-Cradle Saddle Bevel (0-deg overhang: profile shrinks upward from Z=0 to Z=12!)",
 " translate([0, h_bevel, 0]) rotate([saddle_chamfer_angle, 0, 0]) {",
@@ -1502,13 +1613,24 @@ function generateOpenSCAD(k){
 " linear_extrude(height = inlay_depth, convexity = 10) offset(delta = inlay_off) scale([side_motif_scale, side_motif_scale]) motif_2d();",
 " }",
 " }",
-" if (enable_purfling) {",
+" if (motif_style == \"cutout_rim\" && side_motif != \"minimalist\") translate([x_motif_c, y_motif_c, 0]) union() {",
+" if (inlay_fit_mode == \"press_fit\") {",
+" linear_extrude(height = 0.20, convexity = 10) difference() { offset(r = 1.8 + purf_off - 0.12) scale([side_motif_scale, side_motif_scale]) motif_2d(); scale([side_motif_scale, side_motif_scale]) motif_2d(); }",
+" translate([0, 0, 0.20 - eps]) linear_extrude(height = inlay_depth - 0.20 + eps, convexity = 10) difference() { offset(r = 1.8 + purf_off) scale([side_motif_scale, side_motif_scale]) motif_2d(); scale([side_motif_scale, side_motif_scale]) motif_2d(); }",
+" } else {",
+" linear_extrude(height = inlay_depth, convexity = 10) difference() { offset(r = 1.8) scale([side_motif_scale, side_motif_scale]) motif_2d(); scale([side_motif_scale, side_motif_scale]) motif_2d(); }",
+" }",
+" }",
+" if (enable_purfling) difference() {",
+" union() {",
 " if (inlay_fit_mode == \"press_fit\") {",
 " linear_extrude(height = 0.20, convexity = 10) offset(delta = purf_off - 0.12) side_purfling_2d();",
 " translate([0, 0, 0.20 - eps]) linear_extrude(height = inlay_depth - 0.20 + eps, convexity = 10) offset(delta = purf_off) side_purfling_2d();",
 " } else {",
 " linear_extrude(height = inlay_depth, convexity = 10) side_purfling_2d();",
 " }",
+" }",
+" side_saddle_clip_3d(0.4);",
 " }",
 " }",
 "}",
@@ -1520,6 +1642,11 @@ function generateOpenSCAD(k){
 "",
 "module carry_grip_2d(w, h) {",
 " rounded_rect_2d(w, h, h * 0.48);",
+"}",
+"module spine_grip_accent_2d() {",
+" // Matching 1.6 mm contrasting rear outline around the rounded carry-grip finger cutout (+0.2 mm outside 1.2 mm chamfer)",
+" grip_w = min(30.0, inner_span - 20.0);",
+" if (spine_has_grip && grip_w >= 18.0) difference() { offset(r = 3.0) carry_grip_2d(grip_w, 14.0); offset(r = 1.4) carry_grip_2d(grip_w, 14.0); }",
 "}",
 "",
 "module back_spine() {",
@@ -1560,15 +1687,19 @@ function generateOpenSCAD(k){
 " // Enlarged Centered Sound-Hole Cutout + Double-Sided Smooth Frustum Chamfers + Optional Accent Framing",
 " translate([cx, y_sh_c, -eps]) linear_extrude(height = col_t + 2*eps, convexity = 10) spine_soundhole_2d();",
 " if (side_motif == \"f_hole\" && spine_paired_fholes) {",
-" translate([cx - spine_fhole_dx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.06, convexity = 10) scale([spine_fhole_sc, spine_fhole_sc]) motif_2d();",
-" translate([cx + spine_fhole_dx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.06, convexity = 10) mirror([1, 0]) scale([spine_fhole_sc, spine_fhole_sc]) motif_2d();",
+" translate([cx - spine_fhole_dx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.02, convexity = 10) scale([spine_fhole_sc, spine_fhole_sc]) motif_2d();",
+" translate([cx + spine_fhole_dx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.02, convexity = 10) mirror([1, 0]) scale([spine_fhole_sc, spine_fhole_sc]) motif_2d();",
 " translate([cx - spine_fhole_dx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.015, convexity = 10) scale([spine_fhole_sc * 1.015, spine_fhole_sc * 1.015]) motif_2d();",
 " translate([cx + spine_fhole_dx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.015, convexity = 10) mirror([1, 0]) scale([spine_fhole_sc * 1.015, spine_fhole_sc * 1.015]) motif_2d();",
 " } else {",
-" translate([cx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.06, convexity = 10) spine_soundhole_2d();",
+" translate([cx, y_sh_c, col_t - 0.8]) linear_extrude(height = 0.8 + eps, scale = 1.02, convexity = 10) spine_soundhole_2d();",
 " translate([cx, y_sh_c, -eps]) linear_extrude(height = 0.8 + eps, scale = 1/1.015, convexity = 10) scale([1.015, 1.015]) spine_soundhole_2d();",
 " }",
-" if (enable_column_accents) translate([cx, y_sh_c, col_t - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) difference() { offset(r = 3.2) spine_soundhole_2d(); offset(r = 1.4) spine_soundhole_2d(); }",
+" if (enable_column_accents) {",
+" translate([cx, y_sh_c, col_t - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) difference() { offset(r = 3.2) spine_soundhole_2d(); offset(r = 1.4) spine_soundhole_2d(); }",
+" if (inlay_fit_mode == \"ams_flush\") translate([cx, y_sh_c, -eps]) linear_extrude(height = inlay_depth + eps, convexity = 10) difference() { offset(r = 3.2) spine_soundhole_2d(); offset(r = 1.4) spine_soundhole_2d(); }",
+" translate([cx, y_grip_c, col_t - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) spine_grip_accent_2d();",
+" }",
 " // Ergonomic Double-Beveled Rear Carry-Grip Finger Cutout (exact 45-deg comfort chamfers on both faces!)",
 " if (has_grip && grip_w >= 18.0) translate([cx, y_grip_c, 0]) {",
 " translate([0, 0, -eps]) linear_extrude(height = col_t + 2*eps, convexity = 10) carry_grip_2d(grip_w, 14.0);",
@@ -1620,6 +1751,9 @@ function generateOpenSCAD(k){
 " }",
 "}",
 "",
+"module riser_filigree_accent_2d() {",
+" if (riser_h >= 82.0) difference() { offset(r = 2.9) riser_filigree_2d(); offset(r = 1.2) riser_filigree_2d(); }",
+"}",
 "module waist_riser() {",
 " color(\""+pal.frame+"\") difference() {",
 " union() {",
@@ -1631,6 +1765,10 @@ function generateOpenSCAD(k){
 " translate([0, 0, -eps]) linear_extrude(height = col_t + 2*eps, convexity = 10) riser_filigree_2d();",
 " hull() { translate([0, 0, -eps]) linear_extrude(height = eps, convexity = 10) offset(r = 0.8) riser_filigree_2d(); translate([0, 0, 0.8]) linear_extrude(height = eps, convexity = 10) riser_filigree_2d(); }",
 " hull() { translate([0, 0, col_t - 0.8]) linear_extrude(height = eps, convexity = 10) riser_filigree_2d(); translate([0, 0, col_t + eps]) linear_extrude(height = eps, convexity = 10) offset(r = 0.8) riser_filigree_2d(); }",
+" if (enable_column_accents) {",
+" translate([0, 0, col_t - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) riser_filigree_accent_2d();",
+" if (inlay_fit_mode == \"ams_flush\") translate([0, 0, -eps]) linear_extrude(height = inlay_depth + eps, convexity = 10) riser_filigree_accent_2d();",
+" }",
 " splice_pocket_cut_3d(tolerance_mm, true);",
 " translate([0, riser_h, 0]) mirror([0, 1, 0]) splice_pocket_cut_3d(tolerance_mm, true);",
 " }",
@@ -1659,11 +1797,18 @@ function generateOpenSCAD(k){
 "module yoke_heart_accent_2d() {",
 " if (yoke_h >= 72.0)",
 " translate([0, yoke_h - 32.0]) difference() {",
-" offset(r = 2.6) scale([yoke_h < 84.0 ? 0.48 : 0.60, yoke_h < 84.0 ? 0.48 : 0.60]) polygon("+spineHeartPoly+");",
-" offset(r = 0.8) scale([yoke_h < 84.0 ? 0.48 : 0.60, yoke_h < 84.0 ? 0.48 : 0.60]) polygon("+spineHeartPoly+");",
+" offset(r = 2.8) scale([yoke_h < 84.0 ? 0.48 : 0.60, yoke_h < 84.0 ? 0.48 : 0.60]) polygon("+spineHeartPoly+");",
+" offset(r = 1.0) scale([yoke_h < 84.0 ? 0.48 : 0.60, yoke_h < 84.0 ? 0.48 : 0.60]) polygon("+spineHeartPoly+");",
 " }",
 "}",
 "",
+"module yoke_crown_accent_2d() {",
+" // Sweeping 1.6 mm contrasting purfling arch tracing the Swan-Neck Yoke crown (visible above the dulcimer waist!)",
+" intersection() {",
+" difference() { offset(r = -2.0) polygon(waist_yoke_pts()); offset(r = -3.6) polygon(waist_yoke_pts()); }",
+" translate([-(waist_inner_span/2 - 2.5), yoke_h - 1.5]) square([waist_inner_span - 5.0, 14.0]);",
+" }",
+"}",
 "module waist_cradle() {",
 " cheek_d = max(16.0, body_depth - 20.0);",
 " half_w = waist_inner_span / 2;",
@@ -1700,8 +1845,12 @@ function generateOpenSCAD(k){
 " translate([0, yoke_h - 32.0, -eps]) scale([yk_hsc, yk_hsc, 1.0]) linear_extrude(height = col_t + 2*eps, convexity = 10) polygon("+spineHeartPoly+");",
 " translate([0, yoke_h - 32.0, -eps]) scale([yk_hsc * 1.06, yk_hsc * 1.06, 1.0]) linear_extrude(height = 0.8 + eps, scale = 1/1.06, convexity = 10) polygon("+spineHeartPoly+");",
 " translate([0, yoke_h - 32.0, col_t - 0.8]) scale([yk_hsc, yk_hsc, 1.0]) linear_extrude(height = 0.8 + eps, scale = 1.06, convexity = 10) polygon("+spineHeartPoly+");",
-" if (enable_column_accents) translate([0, 0, col_t - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) yoke_heart_accent_2d();",
+" if (enable_column_accents) {",
+" translate([0, 0, col_t - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) yoke_heart_accent_2d();",
+" if (inlay_fit_mode == \"ams_flush\") translate([0, 0, -eps]) linear_extrude(height = inlay_depth + eps, convexity = 10) yoke_heart_accent_2d();",
 " }",
+" }",
+" if (enable_column_accents) translate([0, 0, col_t - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) yoke_crown_accent_2d();",
 " // Closed-bezel 0.8 mm cork pad recesses + Subtle 2 mm Outer Retention-Band Grooves (45-deg zero-support!)",
 " for (sx = [-1, 1])",
 " translate([sx * half_w, yoke_h - 20.0, 0])",
@@ -1715,15 +1864,33 @@ function generateOpenSCAD(k){
 "module spine_accent_inlay() {",
 " cx = inner_span / 2;",
 " y_sh_c = spine_y_sh_c;",
+" y_grip_c = spine_y_grip_c;",
 " c_off = (inlay_fit_mode == \"press_fit\") ? -0.15 : 0.0;",
 " z_c = (inlay_fit_mode == \"press_fit\" && view_mode != \"assembled_preview\") ? 0.0 : (col_t - inlay_depth);",
-" if (enable_column_accents) color(\""+state.inlayColor+"\") translate([cx, y_sh_c, z_c]) linear_extrude(height = inlay_depth, convexity = 10) offset(delta = c_off) difference() { offset(r = 3.2) spine_soundhole_2d(); offset(r = 1.4) spine_soundhole_2d(); }",
+" if (enable_column_accents) color(\""+state.inlayColor+"\") union() {",
+" translate([cx, y_sh_c, z_c]) linear_extrude(height = inlay_depth, convexity = 10) offset(delta = c_off) difference() { offset(r = 3.2) spine_soundhole_2d(); offset(r = 1.4) spine_soundhole_2d(); }",
+" if (inlay_fit_mode == \"ams_flush\") translate([cx, y_sh_c, 0.0]) linear_extrude(height = inlay_depth, convexity = 10) difference() { offset(r = 3.2) spine_soundhole_2d(); offset(r = 1.4) spine_soundhole_2d(); }",
+" translate([cx, y_grip_c, z_c]) linear_extrude(height = inlay_depth, convexity = 10) offset(delta = c_off) spine_grip_accent_2d();",
+" }",
+"}",
+"",
+"module riser_accent_inlay() {",
+" c_off = (inlay_fit_mode == \"press_fit\") ? -0.15 : 0.0;",
+" z_c = (inlay_fit_mode == \"press_fit\" && view_mode != \"assembled_preview\") ? 0.0 : (col_t - inlay_depth);",
+" if (enable_column_accents) color(\""+state.inlayColor+"\") union() {",
+" translate([0, 0, z_c]) linear_extrude(height = inlay_depth, convexity = 10) offset(delta = c_off) riser_filigree_accent_2d();",
+" if (inlay_fit_mode == \"ams_flush\") translate([0, 0, 0.0]) linear_extrude(height = inlay_depth, convexity = 10) riser_filigree_accent_2d();",
+" }",
 "}",
 "",
 "module yoke_accent_inlay() {",
 " c_off = (inlay_fit_mode == \"press_fit\") ? -0.15 : 0.0;",
 " z_c = (inlay_fit_mode == \"press_fit\" && view_mode != \"assembled_preview\") ? 0.0 : (col_t - inlay_depth);",
-" if (enable_column_accents) color(\""+state.inlayColor+"\") translate([0, 0, z_c]) linear_extrude(height = inlay_depth, convexity = 10) offset(delta = c_off) yoke_heart_accent_2d();",
+" if (enable_column_accents) color(\""+state.inlayColor+"\") union() {",
+" translate([0, 0, z_c]) linear_extrude(height = inlay_depth, convexity = 10) offset(delta = c_off) yoke_heart_accent_2d();",
+" translate([0, 0, z_c]) linear_extrude(height = inlay_depth, convexity = 10) offset(delta = c_off) yoke_crown_accent_2d();",
+" if (inlay_fit_mode == \"ams_flush\") translate([0, 0, 0.0]) linear_extrude(height = inlay_depth, convexity = 10) yoke_heart_accent_2d();",
+" }",
 "}",
 "",
 "// ============================================================================",
@@ -1898,7 +2065,7 @@ function generateOpenSCAD(k){
 " translate([0, -9.3, 2.0 / cos(lean_angle) - 1.5 * tan(lean_angle)]) rotate([-90, 0, 0]) m3_shcs_preview_3d();",
 " if (enable_waist_cradle) {",
 " if (split_waist_riser) {",
-" translate([inner_span/2, spine_total_h, 0.0]) waist_riser();",
+" translate([inner_span/2, spine_total_h, 0.0]) { waist_riser(); riser_accent_inlay(); }",
 " translate([inner_span/2, spine_total_h, col_t - 0.2]) rotate([0, 180, 0]) rear_splice_plate_3d();",
 " for (sx = [-1, 1]) for (sy = [-1, 1]) translate([inner_span/2 + sx * m3_hole_sx, spine_total_h + sy * m3_hole_sy, col_t - 0.2]) rotate([0, 180, 0]) m3_shcs_preview_3d();",
 " translate([inner_span/2, spine_total_h + riser_h, col_t]) rotate([0, 180, 0]) { waist_cradle(); yoke_accent_inlay(); }",
@@ -1914,13 +2081,13 @@ function generateOpenSCAD(k){
 "} else if (view_mode == \"plate_base_only\") {",
 " // Plate 1: 1-Piece Sculpted Violin-Bout Base symmetrically centered (X=6..250, Y=5..251)",
 " translate([128.0, 153.0, 0]) base_frame();",
-" if (enable_base_marquetry || enable_base_purfling || len(apron_text) > 0) ams_alignment_pins();",
+" if (enable_base_marquetry || enable_base_purfling || enable_plinth_binding || enable_base_window_accents || len(apron_text) > 0) ams_alignment_pins();",
 "} else if (view_mode == \"plate_base_inlays\") {",
-" if (!enable_base_marquetry && !enable_base_purfling && len(apron_text) == 0) {",
+" if (!enable_base_marquetry && !enable_base_purfling && !enable_plinth_binding && !enable_base_window_accents && len(apron_text) == 0) {",
 " if ($preview) {",
 " color(\"#8b261d\") translate([128, 128, 0]) linear_extrude(height = 2.0, convexity = 10) text(\"NO BASE INLAYS ENABLED - SKIP THIS PLATE\", size=7.2, halign=\"center\", valign=\"center\");",
 " } else {",
-" assert(false, \"Both base marquetry and base purfling are disabled. Skip plate_base_inlays!\");",
+" assert(false, \"No base inlays, binding, or nameplate enabled. Skip plate_base_inlays!\");",
 " }",
 " } else {",
 " translate([128.0, 153.0, 0]) base_marquetry_inlay();",
@@ -1966,15 +2133,16 @@ function generateOpenSCAD(k){
 " color(\"#8b261d\") translate([128, 128, 0]) linear_extrude(height = 2.0, convexity = 10) text(\"YOKE ACCENTS DISABLED - SKIP THIS PLATE\", size=6.8, halign=\"center\", valign=\"center\");",
 " } else { assert(false, \"Column accents or waist cradle disabled. Skip plate_yoke_inlays!\"); }",
 " } else {",
+" if (split_waist_riser) translate([128.0 - riser_h / 2.0, p3_riser_yc, 0]) rotate([0, 0, -90]) riser_accent_inlay();",
 " translate([128.0, p3_yoke_y0, 0]) yoke_accent_inlay();",
 " ams_alignment_pins();",
 " }",
 "} else if (view_mode == \"plate_side_left\") {",
 " // Plate 4: Left Harp Side Frame ALONE, centered face-down (~10 mm L/R, ~41 mm F/R margin)",
 " translate([side_tx_x, side_tx_yl, 0]) rotate([0, 0, 90]) side_frame_core();",
-" if ((motif_style == \"colored_inlay\" && side_motif != \"minimalist\") || enable_purfling) ams_alignment_pins();",
+" if (((motif_style == \"colored_inlay\" || motif_style == \"cutout_rim\") && side_motif != \"minimalist\") || enable_purfling) ams_alignment_pins();",
 "} else if (view_mode == \"plate_inlay_left\") {",
-" has_side_inlays_l = (motif_style == \"colored_inlay\" && side_motif != \"minimalist\") || enable_purfling;",
+" has_side_inlays_l = ((motif_style == \"colored_inlay\" || motif_style == \"cutout_rim\") && side_motif != \"minimalist\") || enable_purfling;",
 " if (!has_side_inlays_l) {",
 " if ($preview) {",
 " color(\"#8b261d\") translate([128, 128, 0]) linear_extrude(height = 2.0, convexity = 10) text(\"NO SIDE INLAYS ENABLED - SKIP THIS PLATE\", size=6.8, halign=\"center\", valign=\"center\");",
@@ -1986,9 +2154,9 @@ function generateOpenSCAD(k){
 "} else if (view_mode == \"plate_side_right\") {",
 " // Plate 5: Right Mirrored Harp Side Frame ALONE, centered face-down (~10 mm L/R, ~41 mm F/R margin)",
 " translate([side_tx_x, side_tx_yr, 0]) rotate([0, 0, 90]) mirror([1, 0, 0]) side_frame_core();",
-" if ((motif_style == \"colored_inlay\" && side_motif != \"minimalist\") || enable_purfling) ams_alignment_pins();",
+" if (((motif_style == \"colored_inlay\" || motif_style == \"cutout_rim\") && side_motif != \"minimalist\") || enable_purfling) ams_alignment_pins();",
 "} else if (view_mode == \"plate_inlay_right\") {",
-" has_side_inlays_r = (motif_style == \"colored_inlay\" && side_motif != \"minimalist\") || enable_purfling;",
+" has_side_inlays_r = ((motif_style == \"colored_inlay\" || motif_style == \"cutout_rim\") && side_motif != \"minimalist\") || enable_purfling;",
 " if (!has_side_inlays_r) {",
 " if ($preview) {",
 " color(\"#8b261d\") translate([128, 128, 0]) linear_extrude(height = 2.0, convexity = 10) text(\"NO SIDE INLAYS ENABLED - SKIP THIS PLATE\", size=6.8, halign=\"center\", valign=\"center\");",
@@ -2339,11 +2507,15 @@ function flipRingY(pts){
  return out;
 }
 
-function buildArchedFolkWindowPts(w,h,steps){
+function buildArchedFolkWindowPts(w,h,steps,flatFront){
  var n=steps||8, hw=w/2, hh=h/2;
  var arch=Math.min(7.5,h*0.18), rc=Math.min(8.0,w*0.16,Math.max(0.5,(h-2.0*arch)*0.28));
  var wst=(h>=32.0)?Math.min(3.2,w*0.045):0.0;
- var r=[[0,-hh]].concat(
+ var r=flatFront?[[0,-hh]].concat(
+ sampleBez3([0,-hh],[hw*0.55,-hh],[hw,-hh+arch*0.35],[hw,-hh+arch+rc],n),
+ sampleBez3([hw,-hh+arch+rc],[hw-wst,-hh*0.25],[hw-wst,hh*0.25],[hw,hh],n),
+ [[0,hh]]
+ ):[[0,-hh]].concat(
  sampleBez3([0,-hh],[hw*0.55,-hh],[hw,-hh+arch*0.35],[hw,-hh+arch+rc],n),
  sampleBez3([hw,-hh+arch+rc],[hw-wst,-hh*0.25],[hw-wst,hh*0.25],[hw,hh-arch-rc],n),
  sampleBez3([hw,hh-arch-rc],[hw,hh-arch*0.35],[hw*0.55,hh],[0,hh],n)
@@ -2580,7 +2752,7 @@ function buildExactViolinBaseMesh(k,flipY){
  var bridgeMin=k.zSpineAtDeck-k.bridgeDepth/2, bridgeMax=k.zSpineAtDeck+k.bridgeDepth/2;
  var rearLen=Math.max(10,bridgeMin-(-115)), frontLen=Math.max(10,62-bridgeMax);
  var wRear=buildArchedFolkWindowPts(k.innerSpan,rearLen,8).map(function(p){return [p[0],p[1]+(-115+rearLen/2)];});
- var wFront=buildArchedFolkWindowPts(k.innerSpan,frontLen,8).map(function(p){return [p[0],p[1]+(bridgeMax+frontLen/2)];});
+ var wFront=buildArchedFolkWindowPts(k.innerSpan,frontLen,8,true).map(function(p){return [p[0],p[1]+(bridgeMax+frontLen/2)];});
  function fy(pts){return flipY?flipRingY(pts):pts;}
  // Exact r=9.5 mm arched-swoop front apron half-width at height z in [6.0..14.0]
  function apronHW(z){
@@ -2870,24 +3042,25 @@ function renderDimOverlay(V,P,cssW,cssH){
 var gl=null,prog=null,sceneItems=[],texMap={},use2DFallback=false,dirty=true;
 var cam={yaw:0.65,pitch:0.30,dist:680,tx:0,ty:235,tz:-25};
 
-function makeApronTextTex(txt,bgHex,fgHex,szMm,quadW,quadD,innerSpan){
+function makeApronTextTex(txt,bgHex,fgHex,szMm,quadW,quadD,innerSpan,fontKey){
  var c=document.createElement("canvas");c.width=1024;c.height=512;
  var ctx=c.getContext("2d");
  ctx.fillStyle=bgHex||"#3b2618";ctx.fillRect(0,0,1024,512);
  var s=String(txt||"").trim();
  if(s.length>0){
-  var qw=quadW||58, qd=quadD||28, isp=innerSpan||71;
-  var effSz=Math.min(szMm||7.0,(isp-14.0)/Math.max(1.0,s.length*0.68));
+  var fDef=APRON_FONTS[fontKey]||APRON_FONTS.serif_bold;
+  var qw=quadW||58, qd=quadD||28, isp=innerSpan||71, wf=fDef.wFac;
+  var effSz=Math.min(szMm||7.0,(isp-14.0)/Math.max(1.0,s.length*wf));
   var pxY=512.0/qd, pxX=1024.0/qw, fontPx=Math.max(24,(effSz/0.71)*pxY);
   ctx.save();
   ctx.translate(512,256);
   ctx.scale(pxX/pxY,1.0);
   ctx.fillStyle=fgHex||"#dfc294";
-  ctx.font="bold "+fontPx.toFixed(1)+"px Georgia,serif";
+  ctx.font=fDef.css.replace("{PX}",fontPx.toFixed(1));
   ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.fillText(s,0,-fontPx*0.03);
-  var dxF=Math.min(isp/2.0-9.5,Math.max(16.0,s.length*effSz*0.38+6.5));
-  if(dxF>s.length*effSz*0.34+3.0){
+  var dxF=Math.min(isp/2.0-9.5,Math.max(16.0,s.length*effSz*(wf*0.56)+6.5));
+  if(dxF>s.length*effSz*(wf*0.50)+3.0){
    for(var sx=-1;sx<=1;sx+=2){
     var cx=sx*dxF*pxY, rx=3.2*pxY, ry=2.0*pxY;
     ctx.beginPath();ctx.moveTo(cx,-ry);ctx.lineTo(cx+rx,0);ctx.lineTo(cx,ry);ctx.lineTo(cx-rx,0);ctx.closePath();ctx.fill();
@@ -3012,7 +3185,7 @@ function buildPlateGeometryList(k,sv){
  }
  add("bed",buildBoxMesh(18,0.10,28),mCutter,bedT(9,14,-0.05));
 
- var plateHasInlay=(sv==="p_base"&&(state.enableBaseInlay||state.enableBasePurfling||String(state.apronText||"").trim().length>0))||((sv==="p_spine"||sv==="p_waist")&&state.enableColumnAccents)||((sv==="p_sideL"||sv==="p_sideR")&&((state.motifStyle==="colored_inlay"&&state.sideMotif!=="minimalist")||state.enablePurfling));
+ var plateHasInlay=(sv==="p_base"&&(state.enableBaseInlay||state.enableBasePurfling||state.enablePlinthBinding||state.enableBaseWindowAccents||String(state.apronText||"").trim().length>0))||((sv==="p_spine"||sv==="p_waist")&&state.enableColumnAccents)||((sv==="p_sideL"||sv==="p_sideR")&&(((state.motifStyle==="colored_inlay"||state.motifStyle==="cutout_rim")&&state.sideMotif!=="minimalist")||state.enablePurfling));
  if(state.showAmsPins&&state.inlayFit==="ams_flush"&&plateHasInlay){
  add("part",buildCylMesh(1.5,1.5,0.6,12),mInlay,bedT(12,244,0.3),{inlay:true});
  add("part",buildCylMesh(1.5,1.5,0.6,12),mInlay,bedT(244,244,0.3),{inlay:true});
@@ -3039,10 +3212,11 @@ function buildPlateGeometryList(k,sv){
  shHoles.push(getMotifShapes(mk)[0].outer.map(function(p){return [k.halfInner+p[0]*scS,yShC+p[1]*scS];}));
  }
  spHoles=shHoles.slice();
- var gripW=Math.min(30.0,k.innerSpan-20.0);
+ var gripW=Math.min(30.0,k.innerSpan-20.0), gripHoleP=null;
  if(hasGrip&&gripW>=18.0){
  var yGC=state.enableWaist?(k.spineTotalH-64.0):(k.spineTotalH-28.0);
- spHoles.push(buildRoundedRectPts(gripW,14.0,6.6,4).map(function(p){return [k.halfInner+p[0],yGC+p[1]];}));
+ gripHoleP=buildRoundedRectPts(gripW,14.0,6.6,4).map(function(p){return [k.halfInner+p[0],yGC+p[1]];});
+ spHoles.push(gripHoleP);
  }
  var spM=M4.mul(bedT(xSp,ySp,0),M4.rotX(-Math.PI/2));
  var spMask=function(x,y){return (y<=spStartY-1.0||(state.enableWaist&&y>=k.spineTotalH-0.5))?0.0:1.0;};
@@ -3055,20 +3229,24 @@ function buildPlateGeometryList(k,sv){
  add("part",buildTaperedRibMesh(k.innerSpan-4.2,spStartY+6,rY1,13.9,18.0,4.4,2.4),mFrame,spM);
  }
  if(state.enableColumnAccents){
- for(var hi=0;hi<shHoles.length;hi++)add("part",buildClippedPurflingMesh(shHoles[hi],-2.3,1.8,0.6,null),mInlay,M4.mul(bedT(xSp,ySp,13.8),M4.rotX(-Math.PI/2)),{inlay:true});
+ for(var hi=0;hi<shHoles.length;hi++){
+ add("part",buildClippedPurflingMesh(shHoles[hi],-2.3,1.8,k.inlayDepth,null),mInlay,M4.mul(bedT(xSp,ySp,14.0-k.inlayDepth/2+0.05),M4.rotX(-Math.PI/2)),{inlay:true});
+ if(state.inlayFit==="ams_flush")add("part",buildClippedPurflingMesh(shHoles[hi],-2.3,1.8,k.inlayDepth,null),mInlay,M4.mul(bedT(xSp,ySp,k.inlayDepth/2-0.05),M4.rotX(-Math.PI/2)),{inlay:true});
+ }
+ if(gripHoleP)add("part",buildClippedPurflingMesh(gripHoleP,-2.2,1.6,k.inlayDepth,null),mInlay,M4.mul(bedT(xSp,ySp,14.0-k.inlayDepth/2+0.05),M4.rotX(-Math.PI/2)),{inlay:true});
  }
  }
  function makeWaistParts(){
  var chD=Math.max(16,k.bd-20), hw=k.waistInner/2, sh=Math.tan(15*Math.PI/180);
  var cheekR=state.enableBandNotch?[[0,0],[12,0],[12,13.5],[9.8,14+chD*0.55],[8.3,chD+6.4],[6.2,chD+8.4],[6.2,chD+10.4],[7.3,chD+11.4],[6.2,chD+13.2],[4.2,chD+14],[2.2,chD+14],[0,chD+11.8]]:[[0,0],[12,0],[12,13.5],[9.8,14+chD*0.55],[7.6,chD+10.8],[6.2,chD+13.2],[4.2,chD+14],[2.2,chD+14],[0,chD+11.8]];
  var cheekL=cheekR.map(function(p){return [-p[0],p[1]];});
- var ykHoles=buildYokeHeartHole(k.yokeH), ykMask=function(x,y){return (y<=1.5)?0.0:1.0;};
- var ykMesh=buildChamferedPartMesh(buildSwanYokePts(hw,k.yokeH),ykHoles,0.0,14.0,1.0,0.0,ykMask);
+ var ykPts=buildSwanYokePts(hw,k.yokeH), ykHoles=buildYokeHeartHole(k.yokeH), ykMask=function(x,y){return (y<=1.5)?0.0:1.0;};
+ var ykMesh=buildChamferedPartMesh(ykPts,ykHoles,0.0,14.0,1.0,0.0,ykMask);
  var pilW=Math.min(56.0,(hw+17.5*sh-6.0)*2.0);
  var pilMesh=buildLoftBandMesh(buildArchedPillowPts(pilW,13.6,2.6),buildArchedPillowPts(pilW,13.6,2.6),[],[],13.6,17.5,false,true);
- var rMask=function(x,y){return (y<=1.5||y>=k.riserH-1.5)?0.0:1.0;};
- var rMesh=k.splitRiser?buildChamferedPartMesh(buildRiserPts(k.riserH),buildRiserFiligree(k.riserH),0.0,14.0,1.8,0.8,rMask):null;
- return {chD:chD,hw:hw,sh:sh,cheekR:cheekR,cheekL:cheekL,ykHoles:ykHoles,ykMesh:ykMesh,pilMesh:pilMesh,rMesh:rMesh};
+ var rMask=function(x,y){return (y<=1.5||y>=k.riserH-1.5)?0.0:1.0;}, rHoles=k.splitRiser?buildRiserFiligree(k.riserH):[];
+ var rMesh=k.splitRiser?buildChamferedPartMesh(buildRiserPts(k.riserH),rHoles,0.0,14.0,1.8,0.8,rMask):null;
+ return {chD:chD,hw:hw,sh:sh,cheekR:cheekR,cheekL:cheekL,ykPts:ykPts,ykHoles:ykHoles,ykMesh:ykMesh,pilMesh:pilMesh,rHoles:rHoles,rMesh:rMesh};
  }
 
  if(sv==="p_base"){
@@ -3082,7 +3260,7 @@ function buildPlateGeometryList(k,sv){
  var apMed=mergeMeshes([buildExtrudeMesh([[0,5.4],[10.5,0],[0,-5.4],[-10.5,0]],[],0.6), buildExtrudeMesh(starPoly(5.2,1.6),[],0.6)]);
  add("part",st8,mInlay,M4.mul(bedT(128,153-125.5,14.06),M4.rotX(-Math.PI/2)),{inlay:true});
  var aTxtP=String(state.apronText||"").trim();
- if(aTxtP.length>0&&gl&&!use2DFallback){var npW=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(aTxtP,pal.base,state.inlayColor,k.apronTextSize,npW,28,k.innerSpan);add("part",buildNameplateQuadMesh(npW,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.mul(bedT(128,153+77.5,6.22),M4.rotY(Math.PI)),{inlay:true});}else{add("part",apMed,mInlay,M4.mul(bedT(128,153+77.5,6.22),M4.rotX(-Math.PI/2)),{inlay:true});}
+ if(aTxtP.length>0&&gl&&!use2DFallback){var npW=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(aTxtP,pal.base,state.inlayColor,k.apronTextSize,npW,28,k.innerSpan,k.apronFont);add("part",buildNameplateQuadMesh(npW,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.mul(bedT(128,153+77.5,6.22),M4.rotY(Math.PI)),{inlay:true});}else{add("part",apMed,mInlay,M4.mul(bedT(128,153+77.5,6.22),M4.rotX(-Math.PI/2)),{inlay:true});}
  for(var ds=-1;ds<=1;ds+=2){
  add("part",buildExtrudeMesh([[0,3.6],[6.4,0],[0,-3.6],[-6.4,0]],[],0.6),mInlay,M4.mul(bedT(128+ds*k.innerSpan*0.36,153-125.0,14.02),M4.rotX(-Math.PI/2)),{inlay:true});
  if(k.innerSpan<=86.0){var wxS=Math.min(67.5,k.halfInner+k.frameThick+12.5);
@@ -3091,11 +3269,22 @@ function buildPlateGeometryList(k,sv){
  if(k.innerSpan<=108.0)add("part",buildExtrudeMesh(starPoly(6.2,1.7),[],0.6),mInlay,M4.mul(bedT(128+ds*(k.halfInner+12.0),153+64.5,14.02),M4.rotX(-Math.PI/2)),{inlay:true});
  }
  }
- if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){var npW2=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor,k.apronTextSize,npW2,28,k.innerSpan);add("part",buildNameplateQuadMesh(npW2,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.mul(bedT(128,153+77.5,6.22),M4.rotY(Math.PI)),{inlay:true});}
- if(state.enableBasePurfling){
+ if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){var npW2=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor,k.apronTextSize,npW2,28,k.innerSpan,k.apronFont);add("part",buildNameplateQuadMesh(npW2,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.mul(bedT(128,153+77.5,6.22),M4.rotY(Math.PI)),{inlay:true});}
  var apronClip=function(x,y){return Math.abs(x)<k.halfInner+5.5&&y>59.0;};
- add("part",buildClippedPurflingMesh(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null),3.5,1.8,0.6,apronClip),mInlay,M4.mul(bedT(128,153,10.04),M4.rotX(-Math.PI/2)),{inlay:true});
- add("part",buildClippedPurflingMesh(buildFiddlePlinthPts(96.0,80.0,90.0,-138.5,88.5,null,null),3.1,1.8,0.6,apronClip),mInlay,M4.mul(bedT(128,153,14.04),M4.rotX(-Math.PI/2)),{inlay:true});
+ var zWingI=10.0-k.inlayDepth/2+0.06, zPlinI=14.0-k.inlayDepth/2+0.06, zAprI=6.0-k.inlayDepth/2+0.06;
+ if(state.enableBasePurfling){
+ add("part",buildClippedPurflingMesh(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null),3.5,1.8,k.inlayDepth,apronClip),mInlay,M4.mul(bedT(128,153,zWingI),M4.rotX(-Math.PI/2)),{inlay:true});
+ add("part",buildClippedPurflingMesh(buildFiddlePlinthPts(96.0,80.0,90.0,-138.5,88.5,null,null),3.1,1.8,k.inlayDepth,apronClip),mInlay,M4.mul(bedT(128,153,zPlinI),M4.rotX(-Math.PI/2)),{inlay:true});
+ }
+ if(state.enablePlinthBinding){
+ add("part",buildClippedPurflingMesh(buildFiddlePlinthPts(101.4,85.4,95.4,-140.5,90.5,null,null),-0.6,1.2,k.inlayDepth,apronClip),mInlay,M4.mul(bedT(128,153,zWingI),M4.rotX(-Math.PI/2)),{inlay:true});
+ }
+ if(state.enableBaseWindowAccents){
+ var byMaxP=k.zSpineAtDeck+k.bridgeDepth/2, fLenP=Math.max(10.0,62.0-byMaxP);
+ var wfPtsP=buildArchedFolkWindowPts(k.innerSpan,fLenP,10,true).map(function(p){return [p[0],p[1]+(byMaxP+fLenP/2)];});
+ var wfArchClip=function(x,y){return Math.abs(x)>k.halfInner-4.0||y>byMaxP+8.0;}; var bowClip=function(x,y){return Math.abs(x)>k.halfInner-8.0||y<84.0;};
+ add("part",buildClippedPurflingMesh(wfPtsP,-2.4,1.6,k.inlayDepth,wfArchClip),mInlay,M4.mul(bedT(128,153,zPlinI),M4.rotX(-Math.PI/2)),{inlay:true});
+ add("part",buildClippedPurflingMesh(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null),3.4,1.6,k.inlayDepth,bowClip),mInlay,M4.mul(bedT(128,153,zAprI),M4.rotX(-Math.PI/2)),{inlay:true});
  }
  }else if(sv==="p_spine"){
  var spYMid=(k.baseH/k.cosL-5.5+k.spineTotalH)/2.0;
@@ -3118,10 +3307,21 @@ function buildPlateGeometryList(k,sv){
  var p3YBot=(256.0-p3Stack)/2.0, p3RiserYC=p3YBot+24.0, p3YokeY0=k.splitRiser?(p3YBot+48.0+p3Gap):p3YBot;
  if(k.splitRiser){
  add("part",wp.rMesh,mFrame,M4.mul(M4.mul(bedT(128-k.riserH/2,p3RiserYC,0),M4.rotY(-Math.PI/2)),M4.rotX(-Math.PI/2)));
+ if(state.enableColumnAccents&&wp.rHoles.length){
+ add("part",buildClippedPurflingMesh(wp.rHoles[0],-2.05,1.7,k.inlayDepth,null),mInlay,M4.mul(M4.mul(bedT(128-k.riserH/2,p3RiserYC,14.0-k.inlayDepth/2+0.05),M4.rotY(-Math.PI/2)),M4.rotX(-Math.PI/2)),{inlay:true});
+ if(state.inlayFit==="ams_flush")add("part",buildClippedPurflingMesh(wp.rHoles[0],-2.05,1.7,k.inlayDepth,null),mInlay,M4.mul(M4.mul(bedT(128-k.riserH/2,p3RiserYC,k.inlayDepth/2-0.05),M4.rotY(-Math.PI/2)),M4.rotX(-Math.PI/2)),{inlay:true});
+ }
  }
  add("part",wp.ykMesh,mFrame,M4.mul(bedT(128,p3YokeY0,0),M4.rotX(-Math.PI/2)));
  add("part",wp.pilMesh,mFrame,M4.mul(bedT(128,p3YokeY0+k.yokeH-10.2,0),M4.rotX(-Math.PI/2)));
- if(state.enableColumnAccents&&wp.ykHoles.length){add("part",buildClippedPurflingMesh(wp.ykHoles[0],-1.7,1.8,0.6,null),mInlay,M4.mul(bedT(128,p3YokeY0,13.8),M4.rotX(-Math.PI/2)),{inlay:true});}
+ if(state.enableColumnAccents){
+ if(wp.ykHoles.length){
+ add("part",buildClippedPurflingMesh(wp.ykHoles[0],-1.9,1.8,k.inlayDepth,null),mInlay,M4.mul(bedT(128,p3YokeY0,14.0-k.inlayDepth/2+0.05),M4.rotX(-Math.PI/2)),{inlay:true});
+ if(state.inlayFit==="ams_flush")add("part",buildClippedPurflingMesh(wp.ykHoles[0],-1.9,1.8,k.inlayDepth,null),mInlay,M4.mul(bedT(128,p3YokeY0,k.inlayDepth/2-0.05),M4.rotX(-Math.PI/2)),{inlay:true});
+ }
+ var crClipP=function(x,y){return Math.abs(x)>wp.hw-2.5||y<k.yokeH-1.5;};
+ add("part",buildClippedPurflingMesh(wp.ykPts,2.8,1.6,k.inlayDepth,crClipP),mInlay,M4.mul(bedT(128,p3YokeY0,14.0-k.inlayDepth/2+0.05),M4.rotX(-Math.PI/2)),{inlay:true});
+ }
  for(var wx=-1;wx<=1;wx+=2){var sm=M4.id();sm[4]=wx*wp.sh;add("part",buildExtrudeMesh(wx>0?wp.cheekR:wp.cheekL,[],22),mFrame,M4.mul(bedT(128+wx*wp.hw,p3YokeY0+k.yokeH-11,0),sm));}
  }
  }else if(sv==="p_sideL"||sv==="p_sideR"){
@@ -3131,10 +3331,11 @@ function buildPlateGeometryList(k,sv){
  var xGrvTop=k.xOrigin-11.5/k.cosL-(my+42-k.cradleY)*k.tanL;
  var mx=(-104+Math.min(xGrvMid,xGrvTop+6)-4)/2;
  var mHwRef=(state.sideMotif==="quatrefoil")?23.0:((state.sideMotif==="heart"||state.sideMotif==="teardrops")?20.2:18.8);
- var mSc=Math.min(1.48,Math.max(0.45,Math.min(Math.min((xGrvTop-3.5)-mx,mx+102)/mHwRef,Math.min(my-24,k.backrestH*0.72-my)/38.0)));
+ var rimPadP=(state.motifStyle==="cutout_rim")?1.8:0.0;
+ var mSc=Math.min(1.48,Math.max(0.45,Math.min(Math.min((xGrvTop-3.5-rimPadP)-mx,mx+102-rimPadP)/mHwRef,Math.min(my-24-rimPadP,k.backrestH*0.72-my-rimPadP)/38.0)));
  var mShapes=getMotifShapes(state.sideMotif);
  function mir(pts){return isR?pts.map(function(p){return [-p[0],p[1]];}).reverse():pts;}
- var holes=(state.motifStyle==="blank_hole"&&mShapes.length)?mShapes.map(function(sh){return mir(sh.outer.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];}));}):[];
+ var holes=((state.motifStyle==="blank_hole"||state.motifStyle==="cutout_rim")&&mShapes.length)?mShapes.map(function(sh){return mir(sh.outer.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];}));}):[];
  var backLen=(k.backrestH-k.cradleY)/k.cosL;
  var sideXMaxEst=Math.max(58.0,(k.xOrigin+(k.slotWidth+15.5)*k.cosL-10.0*k.sinL)+2.5);
  var sideYMaxEst=Math.max(k.cradleY+backLen*k.cosL+2.0,k.cradleY+(k.slotWidth+6.5)*k.sinL+(k.frontBarH+6.0)*k.cosL);
@@ -3147,11 +3348,17 @@ function buildPlateGeometryList(k,sv){
  if(state.motifStyle==="colored_inlay"&&mShapes.length){
  for(var i=0;i<mShapes.length;i++){
  var mo=mir(mShapes[i].outer.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];}));
- add("part",buildExtrudeMesh(mo,[],0.64),mInlay,M4.mul(sideBaseM,M4.mul(M4.translate(0,0.29,0),M4.rotX(-Math.PI/2))),{inlay:true});
+ add("part",buildExtrudeMesh(mo,[],k.inlayDepth),mInlay,M4.mul(sideBaseM,M4.mul(M4.translate(0,k.inlayDepth/2-0.02,0),M4.rotX(-Math.PI/2))),{inlay:true});
+ }
+ }
+ if(state.motifStyle==="cutout_rim"&&mShapes.length){
+ for(var ir=0;ir<mShapes.length;ir++){
+ var mor=mir(mShapes[ir].outer.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];}));
+ add("part",buildClippedPurflingMesh(mor,-0.9,1.8,k.inlayDepth,null),mInlay,M4.mul(sideBaseM,M4.mul(M4.translate(0,k.inlayDepth/2-0.02,0),M4.rotX(-Math.PI/2))),{inlay:true});
  }
  }
  if(state.enablePurfling){
- add("part",buildPurflingRibbonMesh(mir(sc.purfPath),4.1,1.8,0.64),mInlay,M4.mul(sideBaseM,M4.mul(M4.translate(0,0.29,0),M4.rotX(-Math.PI/2))),{inlay:true});
+ add("part",buildPurflingRibbonMesh(mir(sc.purfPath),4.1,1.8,k.inlayDepth),mInlay,M4.mul(sideBaseM,M4.mul(M4.translate(0,k.inlayDepth/2-0.02,0),M4.rotX(-Math.PI/2))),{inlay:true});
  }
  }else if(sv==="p_cork"){
  add("part",buildCorkStencilMesh(k),mInlay,M4.mul(bedT(128,128,0),M4.rotX(-Math.PI/2)));
@@ -3172,10 +3379,10 @@ function buildPlateGeometryList(k,sv){
 }
 
 function plateSupportsInlayView(sv){
- if(sv==="p_base")return state.enableBaseInlay||state.enableBasePurfling||String(state.apronText||"").trim().length>0;
+ if(sv==="p_base")return state.enableBaseInlay||state.enableBasePurfling||state.enablePlinthBinding||state.enableBaseWindowAccents||String(state.apronText||"").trim().length>0;
  if(sv==="p_spine")return state.enableColumnAccents;
  if(sv==="p_waist")return state.enableWaist&&state.enableColumnAccents;
- if(sv==="p_sideL"||sv==="p_sideR")return (state.motifStyle==="colored_inlay"&&state.sideMotif!=="minimalist")||state.enablePurfling;
+ if(sv==="p_sideL"||sv==="p_sideR")return ((state.motifStyle==="colored_inlay"||state.motifStyle==="cutout_rim")&&state.sideMotif!=="minimalist")||state.enablePurfling;
  return false;
 }
 
@@ -3239,7 +3446,7 @@ function buildScene(k){
  ]);
  add("base",bigStar8,mInlay,M4.mul(M4.translate(0,14.04,-125.5),M4.rotX(-Math.PI/2)));
  var aTxt=String(state.apronText||"").trim();
- if(aTxt.length>0&&gl&&!use2DFallback){var npWA=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(aTxt,pal.base,state.inlayColor,k.apronTextSize,npWA,28,k.innerSpan);add("base",buildNameplateQuadMesh(npWA,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.translate(0,6.22,77.5));}else{add("base",apMed,mInlay,M4.mul(M4.translate(0,6.10,77.5),M4.rotX(-Math.PI/2)));}
+ if(aTxt.length>0&&gl&&!use2DFallback){var npWA=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(aTxt,pal.base,state.inlayColor,k.apronTextSize,npWA,28,k.innerSpan,k.apronFont);add("base",buildNameplateQuadMesh(npWA,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.translate(0,6.22,77.5));}else{add("base",apMed,mInlay,M4.mul(M4.translate(0,6.10,77.5),M4.rotX(-Math.PI/2)));}
  for(var ds=-1;ds<=1;ds+=2){
  add("base",diam,mInlay,M4.mul(M4.translate(ds*(k.innerSpan*0.36),14.04,-125.0),M4.rotX(-Math.PI/2)));
  if(k.innerSpan<=86.0){var wxSA=Math.min(67.5,k.halfInner+k.frameThick+12.5);
@@ -3248,12 +3455,22 @@ function buildScene(k){
  if(k.innerSpan<=108.0)add("base",smStar,mInlay,M4.mul(M4.translate(ds*(k.halfInner+12.0),14.04,64.5),M4.rotX(-Math.PI/2)));
  }
  }
- if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){var npWA2=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor,k.apronTextSize,npWA2,28,k.innerSpan);add("base",buildNameplateQuadMesh(npWA2,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.translate(0,6.22,77.5));}
+ if(!state.enableBaseInlay&&String(state.apronText||"").trim().length>0&&gl&&!use2DFallback){var npWA2=Math.max(24,k.innerSpan-13);texMap.apron=makeApronTextTex(String(state.apronText).trim(),pal.base,state.inlayColor,k.apronTextSize,npWA2,28,k.innerSpan,k.apronFont);add("base",buildNameplateQuadMesh(npWA2,28),{col:[1,1,1],rough:0.35,alpha:1,tex:"apron"},M4.translate(0,6.22,77.5));}
  // Double Violin-Bout Purfling Ribbons (clipped cleanly at the curved front apron opening!)
- if(state.enableBasePurfling){
  var apronClipFlip=function(x,y){return Math.abs(x)<k.halfInner+5.5&&y<-59.0;};
+ if(state.enableBasePurfling){
  add("base",buildClippedPurflingMesh(flipRingY(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null)),3.5,1.8,0.5,apronClipFlip),mInlay,M4.mul(M4.translate(0,10.04,0),M4.rotX(-Math.PI/2)));
  add("base",buildClippedPurflingMesh(flipRingY(buildFiddlePlinthPts(96.0,80.0,90.0,-138.5,88.5,null,null)),3.1,1.8,0.5,apronClipFlip),mInlay,M4.mul(M4.translate(0,14.04,0),M4.rotX(-Math.PI/2)));
+ }
+ if(state.enablePlinthBinding){
+ add("base",buildClippedPurflingMesh(flipRingY(buildFiddlePlinthPts(101.4,85.4,95.4,-140.5,90.5,null,null)),-0.6,1.2,0.5,apronClipFlip),mInlay,M4.mul(M4.translate(0,10.04,0),M4.rotX(-Math.PI/2)));
+ }
+ if(state.enableBaseWindowAccents){
+ var byMaxA=k.zSpineAtDeck+k.bridgeDepth/2, fLenA=Math.max(10.0,62.0-byMaxA);
+ var wfPtsA=flipRingY(buildArchedFolkWindowPts(k.innerSpan,fLenA,10,true).map(function(p){return [p[0],p[1]+(byMaxA+fLenA/2)];}));
+ var wfArchClipF=function(x,y){return Math.abs(x)>k.halfInner-4.0||y<-(byMaxA+8.0);}; var bowClipF=function(x,y){return Math.abs(x)>k.halfInner-8.0||y>-84.0;};
+ add("base",buildClippedPurflingMesh(wfPtsA,-2.4,1.6,0.5,wfArchClipF),mInlay,M4.mul(M4.translate(0,14.04,0),M4.rotX(-Math.PI/2)));
+ add("base",buildClippedPurflingMesh(flipRingY(buildFiddleBasePts(k.baseWidth/2,-148.0,98.0,null,null)),3.4,1.6,0.5,bowClipF),mInlay,M4.mul(M4.translate(0,6.04,0),M4.rotX(-Math.PI/2)));
  }
  // 5x Parametric Underside Silicone Grip Pads (clears 2.2 mm floating shadow undercut!)
  if(k.silPadOD>=4.0){var sR=k.silPadOD/2;[[-75.5,-96],[75.5,-96],[-73,36],[73,36],[0,-130.5]].forEach(function(pt){add("base",buildCylMesh(sR,sR,Math.max(0.6,k.silPadDepth),16),mRubber,M4.translate(pt[0],Math.max(0.3,k.silPadDepth/2),pt[1]));});}
@@ -3266,10 +3483,11 @@ function buildScene(k){
  var xGrvTop=k.xOrigin-11.5/k.cosL-(my+42-k.cradleY)*k.tanL;
  var mx=(-104+Math.min(xGrvMid,xGrvTop+6)-4)/2;
  var mHwRef=(state.sideMotif==="quatrefoil")?23.0:((state.sideMotif==="heart"||state.sideMotif==="teardrops")?20.2:18.8);
- var mSc=Math.min(1.48,Math.max(0.65,Math.min(Math.min((xGrvTop-3.5)-mx,mx+102)/mHwRef,Math.min(my-24,k.backrestH*0.72-my)/38.0)));
+ var rimPadA=(state.motifStyle==="cutout_rim")?1.8:0.0;
+ var mSc=Math.min(1.48,Math.max(0.45,Math.min(Math.min((xGrvTop-3.5-rimPadA)-mx,mx+102-rimPadA)/mHwRef,Math.min(my-24-rimPadA,k.backrestH*0.72-my-rimPadA)/38.0)));
  var mShapes=getMotifShapes(state.sideMotif);
  var holes=[];
- if(state.motifStyle==="blank_hole"&&mShapes.length){
+ if((state.motifStyle==="blank_hole"||state.motifStyle==="cutout_rim")&&mShapes.length){
  for(var i=0;i<mShapes.length;i++){
  holes.push(mShapes[i].outer.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];}));
  }
@@ -3287,6 +3505,12 @@ function buildScene(k){
  var mo=mShapes[i].outer.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];});
  var mh=(mShapes[i].holes||[]).map(function(h){return h.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];});});
  inlayMeshes.push(buildExtrudeMesh(mo,mh,0.9));
+ }
+ }
+ if(state.motifStyle==="cutout_rim"&&mShapes.length){
+ for(var ira=0;ira<mShapes.length;ira++){
+ var mora=mShapes[ira].outer.map(function(p){return [p[0]*mSc+mx,p[1]*mSc+my];});
+ inlayMeshes.push(buildClippedPurflingMesh(mora,-0.9,1.8,0.8,null));
  }
  }
  var purfMesh=state.enablePurfling?buildPurflingRibbonMesh(sc.purfPath,4.1,1.8,0.8):null;
@@ -3341,10 +3565,11 @@ function buildScene(k){
  shHolesA.push(getMotifShapes(spMotifKey)[0].outer.map(function(p){return [p[0]*spScale,p[1]*spScale+shYCA];}));
  }
  spHoles=shHolesA.slice();
- var gripWA=Math.min(30.0,k.innerSpan-20.0);
+ var gripWA=Math.min(30.0,k.innerSpan-20.0), gripHoleA=null;
  if(hasGripA&&gripWA>=18.0){
  var yGCA=state.enableWaist?(spLen-64.0):(spLen-28.0);
- spHoles.push(buildRoundedRectPts(gripWA,14.0,6.6,4).map(function(p){return [p[0],yGCA+p[1]];}));
+ gripHoleA=buildRoundedRectPts(gripWA,14.0,6.6,4).map(function(p){return [p[0],yGCA+p[1]];});
+ spHoles.push(gripHoleA);
  }
  // Spine local +Z faces REAR (in assembled view: back_spine Z=0 is FRONT, Z=10 is REAR!)
  // So apply rotY(Math.PI) so local +Z points REAR (-Z world) and local +Y stays UP!
@@ -3363,7 +3588,11 @@ function buildScene(k){
  add("spine",buildTaperedRibMesh(k.halfInner-4.2,6.0,srY1,13.9,18.0,4.4,2.4),mFrame,spBaseM);
  }
  if(state.enableColumnAccents){
- for(var hi=0;hi<shHolesA.length;hi++)add("spine",buildClippedPurflingMesh(shHolesA[hi],-2.3,1.8,0.6,null),mInlay,M4.mul(spBaseM,M4.translate(0,0,13.85)));
+ for(var hi=0;hi<shHolesA.length;hi++){
+ add("spine",buildClippedPurflingMesh(shHolesA[hi],-2.3,1.8,0.6,null),mInlay,M4.mul(spBaseM,M4.translate(0,0,13.85)));
+ if(state.inlayFit==="ams_flush")add("spine",buildClippedPurflingMesh(shHolesA[hi],-2.3,1.8,0.6,null),mInlay,M4.mul(spBaseM,M4.translate(0,0,0.15)));
+ }
+ if(gripHoleA)add("spine",buildClippedPurflingMesh(gripHoleA,-2.2,1.6,0.6,null),mInlay,M4.mul(spBaseM,M4.translate(0,0,13.85)));
  }
 
  if(state.enableWaist){
@@ -3382,21 +3611,30 @@ function buildScene(k){
  }
  }
  if(k.splitRiser){
- var rMask=function(x,y){return (y<=1.5||y>=k.riserH-1.5)?0.0:1.0;};
- var riserMesh=buildChamferedPartMesh(buildRiserPts(k.riserH),buildRiserFiligree(k.riserH),0.0,14.0,1.8,0.8,rMask);
- add("riser",riserMesh,mFrame,colM(hSpineTop));
+ var rMask=function(x,y){return (y<=1.5||y>=k.riserH-1.5)?0.0:1.0;}, rHolesA=buildRiserFiligree(k.riserH);
+ var riserMesh=buildChamferedPartMesh(buildRiserPts(k.riserH),rHolesA,0.0,14.0,1.8,0.8,rMask), rM=colM(hSpineTop);
+ add("riser",riserMesh,mFrame,rM);
  addSeamLock("riser",hSpineTop);
+ if(state.enableColumnAccents&&rHolesA.length){
+ add("riser",buildClippedPurflingMesh(rHolesA[0],-2.05,1.7,0.6,null),mInlay,M4.mul(rM,M4.translate(0,0,0.15)));
+ if(state.inlayFit==="ams_flush")add("riser",buildClippedPurflingMesh(rHolesA[0],-2.05,1.7,0.6,null),mInlay,M4.mul(rM,M4.translate(0,0,13.85)));
+ }
  }
  var hYokeBase=hSpineTop+k.riserH;
  var halfW=k.waistInner/2;
- var ykHoles=buildYokeHeartHole(k.yokeH);
+ var ykPtsA=buildSwanYokePts(halfW,k.yokeH), ykHoles=buildYokeHeartHole(k.yokeH);
  var ykMask=function(x,y){return (y<=1.5)?0.0:1.0;};
- var yokeMesh=buildChamferedPartMesh(buildSwanYokePts(halfW,k.yokeH),ykHoles,0.0,14.0,1.0,0.0,ykMask);
+ var yokeMesh=buildChamferedPartMesh(ykPtsA,ykHoles,0.0,14.0,1.0,0.0,ykMask);
  var yM=colM(hYokeBase);
  add("waist",yokeMesh,mFrame,yM);
  addSeamLock("waist",hYokeBase);
- if(state.enableColumnAccents&&ykHoles.length){
- add("waist",buildClippedPurflingMesh(ykHoles[0],-1.7,1.8,0.6,null),mInlay,M4.mul(yM,M4.translate(0,0,13.85)));
+ if(state.enableColumnAccents){
+ if(ykHoles.length){
+ add("waist",buildClippedPurflingMesh(ykHoles[0],-1.9,1.8,0.6,null),mInlay,M4.mul(yM,M4.translate(0,0,13.85)));
+ if(state.inlayFit==="ams_flush")add("waist",buildClippedPurflingMesh(ykHoles[0],-1.9,1.8,0.6,null),mInlay,M4.mul(yM,M4.translate(0,0,0.15)));
+ }
+ var crClipA=function(x,y){return Math.abs(x)>halfW-2.5||y<k.yokeH-1.5;};
+ add("waist",buildClippedPurflingMesh(ykPtsA,2.8,1.6,0.6,crClipA),mInlay,M4.mul(yM,M4.translate(0,0,13.85)));
  }
  // Arched Backrest Cushion Bezel (Z=13.6..17.5, flush with lower backrest cork plane!) + Arched Cork Pad
  var sh15=Math.tan(15.0*Math.PI/180);
@@ -3567,9 +3805,15 @@ function renderSlicerTable(k){
  var upInf=state.bottomHeavy?"15% gyroid":"25% gyroid";
  var colInf=state.bottomHeavy?"20% gyroid":"25% gyroid";
  var baseInfF=baseInfPct/100.0, upInfF=state.bottomHeavy?0.15:0.25, colInfF=state.bottomHeavy?0.20:0.25;
- var sideHasInlay=((state.motifStyle==="colored_inlay"&&state.sideMotif!=="minimalist")||state.enablePurfling);
- var inlayModeTxt=(state.inlayFit==="ams_flush")?"0.6 mm AMS flush":"0.6 mm press-fit";
- var sideInlayDesc=((state.motifStyle==="colored_inlay"&&state.sideMotif!=="minimalist")||state.enablePurfling)?(" + "+inlayModeTxt+((state.motifStyle==="colored_inlay"&&state.sideMotif!=="minimalist")?" motif":"")+(state.enablePurfling?((state.motifStyle==="colored_inlay"&&state.sideMotif!=="minimalist")?" &amp; purfling":" purfling"):"")):((state.motifStyle==="blank_hole"&&state.sideMotif!=="minimalist")?" (through-cutout motif)":" (solid woodgrain)");
+ var sideMotifHasInlay=((state.motifStyle==="colored_inlay"||state.motifStyle==="cutout_rim")&&state.sideMotif!=="minimalist");
+ var sideHasInlay=(sideMotifHasInlay||state.enablePurfling);
+ var inlaySwaps=Math.max(2,Math.round(k.inlayDepth/0.2));
+ var colSwaps=(state.enableColumnAccents?(state.inlayFit==="ams_flush"?2*inlaySwaps:inlaySwaps):0);
+ var baseDecks=((state.enableBaseInlay||state.enableBaseWindowAccents||String(state.apronText||"").trim().length>0)?1:0)+((state.enableBasePurfling||state.enablePlinthBinding)?1:0)+((state.enableBaseInlay||state.enableBasePurfling||state.enableBaseWindowAccents)?1:0);
+ var baseSwaps=baseDecks*inlaySwaps;
+ var inlayModeTxt=(state.inlayFit==="ams_flush")?(k.inlayDepth.toFixed(1)+" mm AMS flush"):(k.inlayDepth.toFixed(1)+" mm press-fit");
+ var sideMotifTxt=(state.motifStyle==="cutout_rim")?" cutout + rim":" motif";
+ var sideInlayDesc=sideHasInlay?(" + "+inlayModeTxt+(sideMotifHasInlay?sideMotifTxt:"")+(state.enablePurfling?(sideMotifHasInlay?" &amp; purfling":" purfling"):"")):((state.motifStyle==="blank_hole"&&state.sideMotif!=="minimalist")?" (through-cutout motif)":" (solid woodgrain)");
 
  var aud=auditAllPlates(k);
  function fmtAud(a){
@@ -3589,20 +3833,20 @@ function renderSlicerTable(k){
  var rows=[
  '<tr><td><strong>Test: <code>rail_and_latch_test</code></strong><br>(or ~15-min <code>rail_only_test</code>)</td><td>6-in-1 fit test (~75 g PLA, ~1h 35m): base foot slot + rubber foot + cork strip, 14 mm side rail, <strong>3-step M3 insert sizing gauge</strong>, base locking lug + M3 screw, and labeled <strong>UP / DN</strong> 14 mm splice blocks</td><td><code>X 64.0..192.0</code><br><code>Y 58.0..200.0</code><br><span class="clear-badge ok">2D CLEAR PASS &bull; 128&times;142 mm &bull; Edge 56.0 mm</span></td><td>'+fmtVol("p_test",0.25,0,"0.20 mm, 4 walls, 25% gyroid, 0 supports.")+'</td></tr>',
  '<tr><td><strong>Tool: <code>cork_cut_template</code></strong></td><td>Printable <strong>1.0 mm Razor-Trace Cork-Cutting Stencil</strong> (exact -0.3 mm windows for saddle, backrest, front, arched pillow &amp; cheeks)</td><td>'+fmtAud(aud.pCork)+'</td><td>'+fmtVol("p_cork",1.0,0,"0.20 mm, 100% solid (5 layers), 0 supports.")+'</td></tr>',
- '<tr><td><strong>Plate 1: <code>plate_base_only</code></strong>'+((state.enableBaseInlay||state.enableBasePurfling||String(state.apronText||"").trim().length>0)?'<br>(+ <code>plate_base_inlays</code>)':'')+'</td><td>1-Piece Solid Sculpted Violin-Bout Base (centered; 5&times; underside silicone pockets, smooth-loft 45&deg; chamfers, 0.8 mm foot lead-ins'+(state.enableBaseInlay?(' + '+inlayModeTxt+' compass rose, C-bout stars &amp; apron medallion'):'')+(state.enableBasePurfling?' + double 1.8 mm purfling':'')+')</td><td>'+fmtAud(aud.p1)+'</td><td>'+fmtVol("p_base",baseInfF,(state.enableBaseInlay||state.enableBasePurfling||String(state.apronText||"").trim().length>0)?3:0,"0.20 mm, 4 walls, <strong>"+baseInf+"</strong>, top ironing, 0 supports.")+'</td></tr>',
- '<tr><td><strong>Plate 2: <code>plate_spine_and_hardware</code></strong>'+(state.enableColumnAccents?'<br>(+ <code>plate_spine_inlays</code>)':'')+'</td><td>Appalachian Folk Back Spine centered'+hwDesc+' (4 walls prints the 5.4 mm splice plates sturdy and stiff)</td><td>'+fmtAud(aud.p2)+'</td><td>'+fmtVol("p_spine",colInfF,state.enableColumnAccents?3:0,"0.20 mm, 4 walls, <strong>"+colInf+"</strong>, top ironing, 0 supports.")+'</td></tr>'
+ '<tr><td><strong>Plate 1: <code>plate_base_only</code></strong>'+((state.enableBaseInlay||state.enableBasePurfling||state.enablePlinthBinding||state.enableBaseWindowAccents||String(state.apronText||"").trim().length>0)?'<br>(+ <code>plate_base_inlays</code>)':'')+'</td><td>1-Piece Solid Sculpted Violin-Bout Base (centered; 5&times; underside silicone pockets, smooth-loft 45&deg; chamfers, 0.8 mm foot lead-ins'+(state.enableBaseInlay?(' + '+inlayModeTxt+' compass rose, C-bout stars &amp; apron medallion'):'')+(state.enableBasePurfling?' + double 1.8 mm purfling':'')+(state.enablePlinthBinding?' + 1.2 mm plinth binding':'')+(state.enableBaseWindowAccents?' + window arch &amp; bow pinstripes':'')+')</td><td>'+fmtAud(aud.p1)+'</td><td>'+fmtVol("p_base",baseInfF,baseSwaps,"0.20 mm, 4 walls, <strong>"+baseInf+"</strong>, top ironing, 0 supports.")+'</td></tr>',
+ '<tr><td><strong>Plate 2: <code>plate_spine_and_hardware</code></strong>'+(state.enableColumnAccents?'<br>(+ <code>plate_spine_inlays</code>)':'')+'</td><td>Appalachian Folk Back Spine centered'+hwDesc+' (4 walls prints the 5.4 mm splice plates sturdy and stiff)</td><td>'+fmtAud(aud.p2)+'</td><td>'+fmtVol("p_spine",colInfF,colSwaps,"0.20 mm, 4 walls, <strong>"+colInf+"</strong>, top ironing, 0 supports.")+'</td></tr>'
  ];
- var v1=getV("p_base",baseInfF,(state.enableBaseInlay||state.enableBasePurfling||String(state.apronText||"").trim().length>0)?3:0);
- var v2=getV("p_spine",colInfF,state.enableColumnAccents?3:0);
+ var v1=getV("p_base",baseInfF,baseSwaps);
+ var v2=getV("p_spine",colInfF,colSwaps);
  var v3={totG:0,inlayG:0,min:0};
  if(state.enableWaist){
- v3=getV("p_waist",colInfF,state.enableColumnAccents?3:0);
- rows.push('<tr><td><strong>Plate 3: <code>plate_waist_column</code></strong>'+(state.enableColumnAccents?'<br>(+ <code>plate_yoke_inlays</code>)':'')+'</td><td>'+(k.splitRiser?('Fluted Harp Riser ('+k.riserH.toFixed(1)+' mm) + '):'')+'Swan-Neck Waist Yoke ('+k.waistCorkSpan.toFixed(1)+' mm cork span) &mdash; spaciously centered (&ge;20 mm margins)</td><td>'+fmtAud(aud.p3)+'</td><td>'+fmtVol("p_waist",colInfF,state.enableColumnAccents?3:0,"0.20 mm, 4 walls, <strong>"+colInf+"</strong>, top ironing, 0 supports.")+'</td></tr>');
+ v3=getV("p_waist",colInfF,colSwaps);
+ rows.push('<tr><td><strong>Plate 3: <code>plate_waist_column</code></strong>'+(state.enableColumnAccents?'<br>(+ <code>plate_yoke_inlays</code>)':'')+'</td><td>'+(k.splitRiser?('Fluted Harp Riser ('+k.riserH.toFixed(1)+' mm) + '):'')+'Swan-Neck Waist Yoke ('+k.waistCorkSpan.toFixed(1)+' mm cork span) &mdash; spaciously centered (&ge;20 mm margins)</td><td>'+fmtAud(aud.p3)+'</td><td>'+fmtVol("p_waist",colInfF,colSwaps,"0.20 mm, 4 walls, <strong>"+colInf+"</strong>, top ironing, 0 supports.")+'</td></tr>');
  }
- var v4=getV("p_sideL",upInfF,sideHasInlay?3:0);
- var v5=getV("p_sideR",upInfF,sideHasInlay?3:0);
- rows.push('<tr><td><strong>Plate 4: <code>plate_side_left</code></strong>'+(sideHasInlay?'<br>(+ <code>plate_inlay_left</code>)':'')+'</td><td>Left B&eacute;zier Harp Side Frame <strong>alone &amp; centered</strong> (smooth '+k.saddleAngle.toFixed(0)+'&deg; V-cradle, 90&deg; face-down)'+sideInlayDesc+'</td><td>'+fmtAud(aud.p4)+'</td><td>'+fmtVol("p_sideL",upInfF,sideHasInlay?3:0,"0.20 mm, 4 walls, <strong>"+upInf+"</strong>, 0 supports, textured PEI.")+'</td></tr>');
- rows.push('<tr><td><strong>Plate 5: <code>plate_side_right</code></strong>'+(sideHasInlay?'<br>(+ <code>plate_inlay_right</code>)':'')+'</td><td>Right Mirrored Harp Side Frame <strong>alone &amp; centered</strong> (smooth '+k.saddleAngle.toFixed(0)+'&deg; V-cradle, 90&deg; face-down)'+sideInlayDesc+'</td><td>'+fmtAud(aud.p5)+'</td><td>'+fmtVol("p_sideR",upInfF,sideHasInlay?3:0,"0.20 mm, 4 walls, <strong>"+upInf+"</strong>, 0 supports, textured PEI.")+'</td></tr>');
+ var v4=getV("p_sideL",upInfF,sideHasInlay?inlaySwaps:0);
+ var v5=getV("p_sideR",upInfF,sideHasInlay?inlaySwaps:0);
+ rows.push('<tr><td><strong>Plate 4: <code>plate_side_left</code></strong>'+(sideHasInlay?'<br>(+ <code>plate_inlay_left</code>)':'')+'</td><td>Left B&eacute;zier Harp Side Frame <strong>alone &amp; centered</strong> (smooth '+k.saddleAngle.toFixed(0)+'&deg; V-cradle, 90&deg; face-down)'+sideInlayDesc+'</td><td>'+fmtAud(aud.p4)+'</td><td>'+fmtVol("p_sideL",upInfF,sideHasInlay?inlaySwaps:0,"0.20 mm, 4 walls, <strong>"+upInf+"</strong>, 0 supports, textured PEI.")+'</td></tr>');
+ rows.push('<tr><td><strong>Plate 5: <code>plate_side_right</code></strong>'+(sideHasInlay?'<br>(+ <code>plate_inlay_right</code>)':'')+'</td><td>Right Mirrored Harp Side Frame <strong>alone &amp; centered</strong> (smooth '+k.saddleAngle.toFixed(0)+'&deg; V-cradle, 90&deg; face-down)'+sideInlayDesc+'</td><td>'+fmtAud(aud.p5)+'</td><td>'+fmtVol("p_sideR",upInfF,sideHasInlay?inlaySwaps:0,"0.20 mm, 4 walls, <strong>"+upInf+"</strong>, 0 supports, textured PEI.")+'</td></tr>');
  document.getElementById("slicerBody").innerHTML=rows.join("");
 
  var grandG=v1.totG+v2.totG+v3.totG+v4.totG+v5.totG;
@@ -3746,10 +3990,12 @@ function renderMotifSwatch(){
  sw.innerHTML='<svg viewBox="-40 -40 80 80"><text x="0" y="4" text-anchor="middle" font-size="11" fill="'+state.inlayColor+'" font-weight="700">SOLID</text></svg>';
  return;
  }
- var fillCol=(state.motifStyle==="blank_hole")?"#1a120c":state.inlayColor;
+ var fillCol=(state.motifStyle==="blank_hole"||state.motifStyle==="cutout_rim")?"#1a120c":state.inlayColor;
+ var strokeCol=(state.motifStyle==="cutout_rim")?state.inlayColor:pal.base;
+ var strokeW=(state.motifStyle==="cutout_rim")?"2.6":"0.8";
  var polys=shapes.map(function(sh){
  var pts=sh.outer.map(function(p){return p[0]+","+(-p[1]);}).join(" ");
- return '<polygon points="'+pts+'" fill="'+fillCol+'" stroke="'+pal.base+'" stroke-width="0.8"/>';
+ return '<polygon points="'+pts+'" fill="'+fillCol+'" stroke="'+strokeCol+'" stroke-width="'+strokeW+'"/>';
  }).join("");
  sw.innerHTML='<svg viewBox="-40 -42 80 84" xmlns="http://www.w3.org/2000/svg">'+polys+'</svg>';
 }
@@ -3797,12 +4043,16 @@ function applyStateToDOM(){
  document.getElementById("silPadDepth").value=state.silPadDepth;
  document.getElementById("apronText").value=state.apronText||"";
  document.getElementById("apronTextSize").value=state.apronTextSize;
+ document.getElementById("apronFont").value=APRON_FONTS[state.apronFont]?state.apronFont:"serif_bold";
  document.getElementById("bottomHeavy").checked=state.bottomHeavy;
  document.getElementById("sideMotif").value=state.sideMotif;
  document.getElementById("inlayFit").value=state.inlayFit;
+ document.getElementById("inlayDepth").value=safeNum(state.inlayDepth,0.6,0.4,1.2).toFixed(1);
  document.getElementById("enablePurfling").checked=state.enablePurfling;
  document.getElementById("enableBaseInlay").checked=state.enableBaseInlay;
  document.getElementById("enableBasePurfling").checked=state.enableBasePurfling;
+ document.getElementById("enablePlinthBinding").checked=state.enablePlinthBinding;
+ document.getElementById("enableBaseWindowAccents").checked=state.enableBaseWindowAccents;
  document.getElementById("enableColumnAccents").checked=state.enableColumnAccents;
  document.getElementById("spinePairedFholes").checked=state.spinePairedFholes;
  document.getElementById("showAmsPins").checked=state.showAmsPins;
@@ -3811,10 +4061,10 @@ function applyStateToDOM(){
  document.querySelectorAll("#accentDots .dot").forEach(function(d){d.classList.toggle("active",d.getAttribute("data-col")===state.inlayColor);});
 }
 
-var CFG_ALLOW={boutShape:1,lowerBout:1,bodyDepth:1,waistWidth:1,waistHeight:1,backrestH:1,totalLength:1,stringPinSpan:1,corkThick:1,leanAngle:1,saddleAngle:1,hasMount:1,mountProt:1,tolMM:1,insertHoleD:1,baseInfill:1,enableWaist:1,enableStiffener:1,enableBandNotch:1,enableCarryGrip:1,silPadOD:1,silPadDepth:1,apronText:1,apronTextSize:1,bottomHeavy:1,sideMotif:1,motifStyle:1,inlayFit:1,enablePurfling:1,enableBaseInlay:1,enableBasePurfling:1,enableColumnAccents:1,spinePairedFholes:1,showAmsPins:1,palette:1,inlayColor:1,unitMode:1};
+var CFG_ALLOW={boutShape:1,lowerBout:1,bodyDepth:1,waistWidth:1,waistHeight:1,backrestH:1,totalLength:1,stringPinSpan:1,corkThick:1,leanAngle:1,saddleAngle:1,hasMount:1,mountProt:1,tolMM:1,insertHoleD:1,baseInfill:1,enableWaist:1,enableStiffener:1,enableBandNotch:1,enableCarryGrip:1,silPadOD:1,silPadDepth:1,apronText:1,apronTextSize:1,apronFont:1,bottomHeavy:1,sideMotif:1,motifStyle:1,inlayFit:1,inlayDepth:1,enablePurfling:1,enableBaseInlay:1,enableBasePurfling:1,enablePlinthBinding:1,enableBaseWindowAccents:1,enableColumnAccents:1,spinePairedFholes:1,showAmsPins:1,palette:1,inlayColor:1,unitMode:1};
 
 var VALID_MOTIFS={f_hole:1,heart:1,laurel:1,quatrefoil:1,teardrops:1,scroll:1,eighth:1,minimalist:1};
-var BOOL_CFG={hasMount:1,enableWaist:1,enableStiffener:1,enableBandNotch:1,enableCarryGrip:1,bottomHeavy:1,enablePurfling:1,enableBaseInlay:1,enableBasePurfling:1,enableColumnAccents:1,spinePairedFholes:1,showAmsPins:1};
+var BOOL_CFG={hasMount:1,enableWaist:1,enableStiffener:1,enableBandNotch:1,enableCarryGrip:1,bottomHeavy:1,enablePurfling:1,enableBaseInlay:1,enableBasePurfling:1,enablePlinthBinding:1,enableBaseWindowAccents:1,enableColumnAccents:1,spinePairedFholes:1,showAmsPins:1};
 
 function loadHashConfig(){
  try{
@@ -3829,11 +4079,12 @@ function loadHashConfig(){
  if(k==="palette"){if(PALETTES[obj[k]])state[k]=obj[k];return;}
  if(k==="baseInfill"){var bi=parseInt(obj[k],10);if(BASE_INFILL_MASS[bi])state.baseInfill=bi;return;}
  if(k==="sideMotif"){if(VALID_MOTIFS[obj[k]])state[k]=obj[k];return;}
- if(k==="motifStyle"){if(obj[k]==="colored_inlay"||obj[k]==="blank_hole")state[k]=obj[k];return;}
+ if(k==="motifStyle"){if(obj[k]==="colored_inlay"||obj[k]==="cutout_rim"||obj[k]==="blank_hole")state[k]=obj[k];return;}
  if(k==="inlayFit"){if(obj[k]==="ams_flush"||obj[k]==="press_fit")state[k]=obj[k];return;}
  if(k==="boutShape"){if(obj[k]==="hourglass"||obj[k]==="teardrop"||obj[k]==="elliptical"||obj[k]==="flat_bottom")state[k]=obj[k];return;}
  if(k==="unitMode"){if(obj[k]==="mm"||obj[k]==="in")state[k]=obj[k];return;}
  if(k==="apronText"){if(typeof obj[k]==="string")state.apronText=obj[k].replace(/["\\\r\n]/g,"").slice(0,14);return;}
+ if(k==="apronFont"){if(APRON_FONTS[obj[k]])state.apronFont=obj[k];return;}
  var numV=parseFloat(obj[k]);
  if(isFinite(numV))state[k]=numV;
  });
@@ -3853,6 +4104,8 @@ function loadHashConfig(){
  state.silPadOD=safeNum(state.silPadOD,20.0,0,24);
  state.silPadDepth=safeNum(state.silPadDepth,0.6,0,2.0);
  state.apronTextSize=safeNum(state.apronTextSize,7.0,4.5,14.0);
+ if(!APRON_FONTS[state.apronFont])state.apronFont="serif_bold";
+ state.inlayDepth=safeNum(state.inlayDepth,0.6,0.4,1.2);
  if(!PALETTES[state.palette])state.palette="appalachian";
  if(!/^#[0-9a-fA-F]{6}$/.test(state.inlayColor))state.inlayColor=PALETTES[state.palette].inlay;
  document.querySelectorAll("#unitToggle button").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-unit")===state.unitMode);});
@@ -3875,8 +4128,8 @@ function updateAll(){
  renderMotifSwatch();
 
  document.getElementById("mountFields").style.display=state.hasMount?"flex":"none";
- var anyInlay=((state.motifStyle==="colored_inlay"&&state.sideMotif!=="minimalist")||state.enablePurfling||state.enableBaseInlay||state.enableBasePurfling||state.enableColumnAccents||String(state.apronText||"").trim().length>0);
- document.getElementById("inlayFitRow").style.display=anyInlay?"flex":"none";
+ var anyInlay=(((state.motifStyle==="colored_inlay"||state.motifStyle==="cutout_rim")&&state.sideMotif!=="minimalist")||state.enablePurfling||state.enableBaseInlay||state.enableBasePurfling||state.enablePlinthBinding||state.enableBaseWindowAccents||state.enableColumnAccents||String(state.apronText||"").trim().length>0);
+ document.getElementById("inlayFitRow").style.display=anyInlay?"grid":"none";
  document.getElementById("pairedFholesRow").style.display=(state.sideMotif==="f_hole")?"flex":"none";
  document.getElementById("amsPinsRow").style.display=(anyInlay&&state.inlayFit==="ams_flush")?"flex":"none";
  document.getElementById("btnPlate2").textContent=state.enableWaist?"Plate 2: Spine+Hardware":"Plate 2: Spine Only";
@@ -4034,7 +4287,7 @@ function bindEvents(){
  if(!name||!name.trim())return;
  name=name.trim();
  var k=computeKinematics(), saved=getSavedPresets();
- saved[name]={boutShape:state.boutShape,enableStiffener:state.enableStiffener,enableBandNotch:state.enableBandNotch,enableCarryGrip:state.enableCarryGrip,silPadOD:k.silPadOD,silPadDepth:k.silPadDepth,apronText:state.apronText,apronTextSize:k.apronTextSize,lowerBout:k.lb,bodyDepth:k.bd,waistWidth:k.waistWidth,waistHeight:k.waistHeight,backrestH:k.backrestH,totalLength:k.tl,stringPinSpan:k.pins,corkThick:k.cork,leanAngle:k.lean,saddleAngle:k.saddleAngle,hasMount:state.hasMount,mountProt:k.mount,tolMM:k.tol,insertHoleD:k.insertHoleD,baseInfill:state.baseInfill,enableWaist:state.enableWaist,bottomHeavy:state.bottomHeavy,sideMotif:state.sideMotif,motifStyle:state.motifStyle,inlayFit:state.inlayFit,enablePurfling:state.enablePurfling,enableBaseInlay:state.enableBaseInlay,enableBasePurfling:state.enableBasePurfling,enableColumnAccents:state.enableColumnAccents,spinePairedFholes:state.spinePairedFholes,showAmsPins:state.showAmsPins,palette:state.palette,inlayColor:state.inlayColor,unitMode:state.unitMode};
+ saved[name]={boutShape:state.boutShape,enableStiffener:state.enableStiffener,enableBandNotch:state.enableBandNotch,enableCarryGrip:state.enableCarryGrip,silPadOD:k.silPadOD,silPadDepth:k.silPadDepth,apronText:state.apronText,apronTextSize:k.apronTextSize,apronFont:k.apronFont,lowerBout:k.lb,bodyDepth:k.bd,waistWidth:k.waistWidth,waistHeight:k.waistHeight,backrestH:k.backrestH,totalLength:k.tl,stringPinSpan:k.pins,corkThick:k.cork,leanAngle:k.lean,saddleAngle:k.saddleAngle,hasMount:state.hasMount,mountProt:k.mount,tolMM:k.tol,insertHoleD:k.insertHoleD,baseInfill:state.baseInfill,enableWaist:state.enableWaist,bottomHeavy:state.bottomHeavy,sideMotif:state.sideMotif,motifStyle:state.motifStyle,inlayFit:state.inlayFit,inlayDepth:k.inlayDepth,enablePurfling:state.enablePurfling,enableBaseInlay:state.enableBaseInlay,enableBasePurfling:state.enableBasePurfling,enablePlinthBinding:state.enablePlinthBinding,enableBaseWindowAccents:state.enableBaseWindowAccents,enableColumnAccents:state.enableColumnAccents,spinePairedFholes:state.spinePairedFholes,showAmsPins:state.showAmsPins,palette:state.palette,inlayColor:state.inlayColor,unitMode:state.unitMode};
  setSavedPresets(saved);
  state.preset="saved:"+name;
  refreshSavedPresetsUI();
@@ -4054,7 +4307,7 @@ function bindEvents(){
 
  document.getElementById("btnShareLink").addEventListener("click",function(){
  var k=computeKinematics();
- var shareObj={boutShape:state.boutShape,enableStiffener:state.enableStiffener,enableBandNotch:state.enableBandNotch,enableCarryGrip:state.enableCarryGrip,silPadOD:k.silPadOD,silPadDepth:k.silPadDepth,apronText:state.apronText,apronTextSize:k.apronTextSize,lowerBout:k.lb,bodyDepth:k.bd,waistWidth:k.waistWidth,waistHeight:k.waistHeight,backrestH:k.backrestH,totalLength:k.tl,stringPinSpan:k.pins,corkThick:k.cork,leanAngle:k.lean,saddleAngle:k.saddleAngle,hasMount:state.hasMount,mountProt:k.mount,tolMM:k.tol,insertHoleD:k.insertHoleD,baseInfill:state.baseInfill,enableWaist:state.enableWaist,bottomHeavy:state.bottomHeavy,sideMotif:state.sideMotif,motifStyle:state.motifStyle,inlayFit:state.inlayFit,enablePurfling:state.enablePurfling,enableBaseInlay:state.enableBaseInlay,enableBasePurfling:state.enableBasePurfling,enableColumnAccents:state.enableColumnAccents,spinePairedFholes:state.spinePairedFholes,showAmsPins:state.showAmsPins,palette:state.palette,inlayColor:state.inlayColor,unitMode:state.unitMode};
+ var shareObj={boutShape:state.boutShape,enableStiffener:state.enableStiffener,enableBandNotch:state.enableBandNotch,enableCarryGrip:state.enableCarryGrip,silPadOD:k.silPadOD,silPadDepth:k.silPadDepth,apronText:state.apronText,apronTextSize:k.apronTextSize,apronFont:k.apronFont,lowerBout:k.lb,bodyDepth:k.bd,waistWidth:k.waistWidth,waistHeight:k.waistHeight,backrestH:k.backrestH,totalLength:k.tl,stringPinSpan:k.pins,corkThick:k.cork,leanAngle:k.lean,saddleAngle:k.saddleAngle,hasMount:state.hasMount,mountProt:k.mount,tolMM:k.tol,insertHoleD:k.insertHoleD,baseInfill:state.baseInfill,enableWaist:state.enableWaist,bottomHeavy:state.bottomHeavy,sideMotif:state.sideMotif,motifStyle:state.motifStyle,inlayFit:state.inlayFit,inlayDepth:k.inlayDepth,enablePurfling:state.enablePurfling,enableBaseInlay:state.enableBaseInlay,enableBasePurfling:state.enableBasePurfling,enablePlinthBinding:state.enablePlinthBinding,enableBaseWindowAccents:state.enableBaseWindowAccents,enableColumnAccents:state.enableColumnAccents,spinePairedFholes:state.spinePairedFholes,showAmsPins:state.showAmsPins,palette:state.palette,inlayColor:state.inlayColor,unitMode:state.unitMode};
  var url=location.href.split("#")[0]+"#cfg="+encodeURIComponent(JSON.stringify(shareObj));
  try{history.replaceState(null,"",url);}catch(e){}
  if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -4090,6 +4343,7 @@ function bindEvents(){
  if(typeof p.silPadDepth==="number")state.silPadDepth=p.silPadDepth;
  if(typeof p.apronText==="string")state.apronText=p.apronText;
  if(typeof p.apronTextSize==="number")state.apronTextSize=p.apronTextSize;
+ if(p.apronFont&&APRON_FONTS[p.apronFont])state.apronFont=p.apronFont;
  if(typeof p.tolMM==="number"&&isFinite(p.tolMM))state.tolMM=p.tolMM;
  if(typeof p.insertHoleD==="number"&&isFinite(p.insertHoleD))state.insertHoleD=p.insertHoleD;
  if(typeof p.bottomHeavy==="boolean")state.bottomHeavy=p.bottomHeavy;
@@ -4097,6 +4351,9 @@ function bindEvents(){
  if(typeof p.enablePurfling==="boolean")state.enablePurfling=p.enablePurfling;
  if(typeof p.enableBaseInlay==="boolean")state.enableBaseInlay=p.enableBaseInlay;
  if(typeof p.enableBasePurfling==="boolean")state.enableBasePurfling=p.enableBasePurfling;
+ if(typeof p.enablePlinthBinding==="boolean")state.enablePlinthBinding=p.enablePlinthBinding;
+ if(typeof p.enableBaseWindowAccents==="boolean")state.enableBaseWindowAccents=p.enableBaseWindowAccents;
+ if(typeof p.inlayDepth==="number"&&isFinite(p.inlayDepth))state.inlayDepth=safeNum(p.inlayDepth,0.6,0.4,1.2);
  if(typeof p.enableColumnAccents==="boolean")state.enableColumnAccents=p.enableColumnAccents;
  if(typeof p.spinePairedFholes==="boolean")state.spinePairedFholes=p.spinePairedFholes;
  if(typeof p.showAmsPins==="boolean")state.showAmsPins=p.showAmsPins;
@@ -4126,7 +4383,7 @@ function bindEvents(){
  el.addEventListener("blur",function(){state.highlightKey="";renderSVGs(computeKinematics());});
  });
 
- [["hasMount","hasMount"],["enableWaist","enableWaist"],["enableStiffener","enableStiffener"],["enableBandNotch","enableBandNotch"],["enableCarryGrip","enableCarryGrip"],["bottomHeavy","bottomHeavy"],["showCG","showCG"],["showDims","showDims"],["enablePurfling","enablePurfling"],["enableBaseInlay","enableBaseInlay"],["enableBasePurfling","enableBasePurfling"],["enableColumnAccents","enableColumnAccents"],["spinePairedFholes","spinePairedFholes"],["showAmsPins","showAmsPins"]].forEach(function(pair){
+ [["hasMount","hasMount"],["enableWaist","enableWaist"],["enableStiffener","enableStiffener"],["enableBandNotch","enableBandNotch"],["enableCarryGrip","enableCarryGrip"],["bottomHeavy","bottomHeavy"],["showCG","showCG"],["showDims","showDims"],["enablePurfling","enablePurfling"],["enableBaseInlay","enableBaseInlay"],["enableBasePurfling","enableBasePurfling"],["enablePlinthBinding","enablePlinthBinding"],["enableBaseWindowAccents","enableBaseWindowAccents"],["enableColumnAccents","enableColumnAccents"],["spinePairedFholes","spinePairedFholes"],["showAmsPins","showAmsPins"]].forEach(function(pair){
  document.getElementById(pair[0]).addEventListener("change",function(){state[pair[1]]=this.checked;if(pair[0]==="showCG"&&this.checked&&state.studioView!=="assembled"){state.studioView="assembled";document.querySelectorAll("#studioViewStrip .chip").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-sv")==="assembled");});setCamPreset("hero");}updateAll();});
  });
 
@@ -4143,10 +4400,11 @@ function bindEvents(){
  updateAll();
  });
  });
- [["sideMotif","sideMotif"],["inlayFit","inlayFit"]].forEach(function(pair){
+ [["sideMotif","sideMotif"],["inlayFit","inlayFit"],["apronFont","apronFont"]].forEach(function(pair){
  document.getElementById(pair[0]).addEventListener("change",function(){state[pair[1]]=this.value;updateAll();});
  });
  document.getElementById("baseInfill").addEventListener("change",function(){state.baseInfill=parseInt(this.value,10)||80;updateAll();});
+ document.getElementById("inlayDepth").addEventListener("change",function(){state.inlayDepth=safeNum(this.value,0.6,0.4,1.2);updateAll();});
  [["silPadOD","silPadOD"],["silPadDepth","silPadDepth"],["apronTextSize","apronTextSize"]].forEach(function(pair){var el=document.getElementById(pair[0]);el.addEventListener("wheel",function(e){e.preventDefault();el.blur();},{passive:false});function syncF(){var v=parseFloat(el.value);if(isFinite(v))state[pair[1]]=v;updateAll();}el.addEventListener("input",syncF);el.addEventListener("change",syncF);});
  document.getElementById("apronText").addEventListener("input",function(){state.apronText=this.value.replace(/["\\\r\n]/g,"").slice(0,14);updateAll();});
  document.querySelectorAll("#silQuickRow button").forEach(function(b){b.addEventListener("click",function(){var pts=b.getAttribute("data-sil").split(",");state.silPadOD=parseFloat(pts[0]);state.silPadDepth=parseFloat(pts[1]);document.getElementById("silPadOD").value=state.silPadOD;document.getElementById("silPadDepth").value=state.silPadDepth;updateAll();});});
