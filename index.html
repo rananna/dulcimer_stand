@@ -257,6 +257,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <label class="check-row"><input type="checkbox" id="enableStiffener"> Optional Extra Rear Spine Ribs (14 mm column is already 2.7&times; stiffer)</label>
  <label class="check-row"><input type="checkbox" id="enableBandNotch" checked> Subtle 2 mm Retention-Band Grooves on Upper Waist Arms</label>
  <label class="check-row"><input type="checkbox" id="enableCarryGrip" checked> Ergonomic Rear Finger-Hook Carry Cutout on Back Spine</label>
+ <label class="check-row"><input type="checkbox" id="enableRearPerch" checked> Vaulted-Arch Capo &amp; Clip-On Tuner Perch (Plate 6, Rear M3)</label>
  <div class="grid2" style="margin-top:6px">
  <div class="field"><label for="silPadOD">Silicone Pad &Oslash; (mm)</label><input type="number" id="silPadOD" value="20.0" min="0" max="24" step="0.1"></div>
  <div class="field"><label for="silPadDepth">Pad Depth (mm)</label><input type="number" id="silPadDepth" value="0.6" min="0" max="2.0" step="0.1"></div>
@@ -387,6 +388,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <button type="button" class="chip" id="btnPlate3" data-sv="p_waist">Plate 3: Riser+Yoke</button>
  <button type="button" class="chip" data-sv="p_sideL">Plate 4: Side L</button>
  <button type="button" class="chip" data-sv="p_sideR">Plate 5: Side R</button>
+ <button type="button" class="chip" id="btnPlate6" data-sv="p_perch">Plate 6: Capo/Tuner Perch</button>
  <button type="button" class="chip" data-sv="p_cork">Cork Stencil (1 mm)</button>
  <button type="button" class="chip" data-sv="p_test">Fit Test (6-in-1)</button>
  </div>
@@ -461,7 +463,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <div class="svg-card"><h3 id="fig2Title">Figure 2 &mdash; Bottom Clearance &amp; Upper Waist Fit</h3><div id="svgFig2"></div></div>
  <div class="svg-card"><h3>Figure 3 &mdash; Curved Base Layout &amp; Balance Point</h3><div id="svgFig3"></div></div>
  <div class="svg-card"><h3>Figure 4 &mdash; How the Parts Connect (No Glue, No Supports)</h3><div id="svgFig4"></div></div>
- <div class="svg-card"><h3>Figure 5 &mdash; 5-Plate Print Bed Layout (256&times;256 mm)</h3><div id="svgFig5"></div></div>
+ <div class="svg-card"><h3 id="fig5Title">Figure 5 &mdash; 6-Plate Print Bed Layout (256&times;256 mm)</h3><div id="svgFig5"></div></div>
  </div>
  </div>
  </section>
@@ -480,7 +482,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <li><strong>Export Your STLs:</strong> Double-click <code>EXPORT_STLS_WINDOWS.bat</code> (or open your <code>.scad</code> in OpenSCAD 2021.01+, set <code>render_quality = &quot;export&quot;</code>, pick each plate in <code>view_mode</code>, press <strong>F6</strong>, and export STL).</li>
  <li><strong>Multi-Color with AMS (<code>ams_flush</code>):</strong> Ctrl+Select a main plate STL and its matching inlay STL together (for example, <code>plate_side_left</code> + <code>plate_inlay_left</code>) and click <strong>Yes</strong> to load them as one multi-part object. Do <strong>not</strong> click Auto-Arrange. Assign Slot 1 (main color) and Slot 2 (accent color). On Plate 1, move the prime tower into an open corner outside the curved base or flush into infill.</li>
  <li><strong>Accent Rear Splice Plates (Optional):</strong> On Plate 2, you can assign the flush rectangular splice plates to your accent filament (Slot 2) for a clean two-tone rear detail.</li>
- <li><strong>Finish Tips:</strong> Use <strong>0.20 mm Standard layers</strong> (required so all 1-layer printable bridges and the 5.4 mm splice plate align cleanly) with 4 walls and zero supports. Slice <strong>Plate 1</strong> at <strong>80% Gyroid</strong> so the base is heavy and flat; turn on <strong>Top-Surface Ironing</strong> (All top surfaces, 30 mm/s, 10% flow) for <strong>Plates 1, 2 &amp; 3</strong> and print Plates 4 &amp; 5 face-down on Textured PEI.</li>
+ <li><strong>Finish Tips:</strong> Use <strong>0.20 mm Standard layers</strong> (required so all 1-layer printable bridges and the 5.4 mm splice plate align cleanly) with 4 walls and zero supports. Slice <strong>Plate 1</strong> at <strong>80% Gyroid</strong> so the base is heavy and flat; turn on <strong>Top-Surface Ironing</strong> (All top surfaces, 30 mm/s, 10% flow) for <strong>Plates 1, 2, 3 &amp; 6</strong> and print Plates 4 &amp; 5 face-down on Textured PEI.</li>
  </ol>
 
  <h2>Shopping List</h2>
@@ -499,7 +501,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <ol style="font-size:.83rem;padding-left:18px;margin:6px 0">
  <li><strong>Press In the Brass Inserts:</strong> Using a soldering iron set around 190&ndash;210&deg;C, press M3&times;5&times;4 mm brass inserts straight into the chamfered holes in the back-column pockets, the bottom locking tab of the spine, and (optionally) the 2 low-mounted rear accessory insert holes (24 mm spacing, ~10.4 mm above the base deck so accessories stay low and stable). On the upper waist cradle, the iron melts cleanly right through the single 0.20 mm bridge layer covering the holes (seat ~0.1 mm below flush or trim any tiny melted burr with a craft knife so the splice plate bolts flat, and poke open the thin 1-layer skin over the center alignment dimple).</li>
  <li><strong>Add Feet &amp; Cork Pads:</strong> Press the 5 rubber feet onto the bottom of the base. Print the cork guide (<code>cork_cut_template</code>, ~35 g PLA, ~40 min), trace all 9 cork pads, and press them into their pockets.</li>
- <li><strong>Bolt the Back Column Together:</strong> Place each flush rear splice plate into its pocket (the two molded nubs line up the front seam automatically) and tighten <strong>4&times; M3&times;8 mm socket-head screws</strong> snugly. Poke the screws cleanly through the thin 1-layer screw-hole bridges first.</li>
+ <li><strong>Bolt the Back Column Together:</strong> Place each flush rear splice plate into its pocket (the two molded nubs line up the front seam automatically) and tighten <strong>4&times; M3&times;8 mm socket-head screws</strong> snugly. Poke the screws cleanly through the thin 1-layer screw-hole bridges first. If printing Plate 6, slide your 2.5 mm hex driver straight through the twin gothic vaulted arches to bolt the Perch to the two lower rear M3 holes with <strong>2&times; M3&times;8 mm screws</strong> (star crest &amp; 32 mm level fretboard up).</li>
  <li><strong>Assemble Base, Side Walls &amp; Bottom Lock Screw:</strong> Drop Left and Right side walls into the base slots and slide them <strong>forward</strong>. Slide the bolted back column down between the side walls until its bottom tab drops into the base bridge, flip carefully, and drive <strong>1&times; M3&times;8 mm screw</strong> from underneath through the base bridge to lock everything rock-solid.</li>
  </ol>
  </div>
@@ -510,7 +512,7 @@ footer.foot{text-align:center;font-size:.75rem;color:var(--muted);margin-top:16p
  <div class="studio-head">
  <div>
  <div class="studio-title" id="codeTitle">Generated OpenSCAD File (v12.0 &mdash; 14 mm Column + M3 Inserts)</div>
- <div class="studio-sub">5 Centered Print Plates &bull; No Supports &bull; No Glue &bull; Smooth Front Column with Rear M3 Splice Plates</div>
+ <div class="studio-sub" id="scadSub">6 Centered Print Plates &bull; No Supports &bull; No Glue &bull; Smooth Front Column with Rear M3 Splice Plates</div>
  </div>
  <div style="display:flex;gap:6px;flex-wrap:wrap">
  <button type="button" class="btn primary" id="btnCopyCode2">Copy Code</button>
@@ -580,7 +582,7 @@ var state={
  lowerBout:165,bodyDepth:52,totalLength:940,stringPinSpan:44,corkThick:2.0,leanAngle:9.0,
  waistWidth:101.6,waistHeight:431.8,backrestH:240.0,
  boutShape:"hourglass",saddleAngle:68.0,hasMount:true,mountProt:15,tolMM:0.20,insertHoleD:4.2,
- baseInfill:80,enableWaist:true,enableStiffener:false,enableBandNotch:true,enableCarryGrip:true,silPadOD:20.0,silPadDepth:0.6,apronText:"",apronTextSize:7.0,apronFont:"serif_bold",bottomHeavy:true,
+ baseInfill:80,enableWaist:true,enableStiffener:false,enableBandNotch:true,enableCarryGrip:true,enableRearPerch:true,silPadOD:20.0,silPadDepth:0.6,apronText:"",apronTextSize:7.0,apronFont:"serif_bold",bottomHeavy:true,
  sideMotif:"f_hole",motifStyle:"colored_inlay",inlayFit:"ams_flush",inlayDepth:0.6,
  enablePurfling:true,enableBaseInlay:true,enableBasePurfling:true,enablePlinthBinding:true,enableBaseWindowAccents:false,enableColumnAccents:false,
  spinePairedFholes:true,showAmsPins:false,
@@ -912,7 +914,7 @@ function generateOpenSCAD(k){
 "// ============================================================================",
 "",
 "/* [View + Quality + Print Plates (256x256 mm Verified)] */",
-"view_mode = \"assembled_preview\"; // [assembled_preview:Assembled 3D Preview, plate_base_only:Plate 1 - Violin-Bout Base (75-80% Gyroid), plate_base_inlays:Plate 1 Inlay - Base Star Marquetry & Purfling, plate_spine_and_hardware:Plate 2 - Back Spine + Rear M3 Splice Plates, plate_spine_inlays:Plate 2 Inlay - Optional Spine Sound-Hole Accent, plate_waist_column:Plate 3 - Fluted Riser + Swan-Neck Yoke (Spacious), plate_yoke_inlays:Plate 3 Inlay - Optional Yoke Heart Accent, plate_side_left:Plate 4 - Side Left Alone (Centered Face-Down), plate_inlay_left:Plate 4 Inlay - Side Left Motif & Purfling, plate_side_right:Plate 5 - Side Right Alone (Centered Face-Down), plate_inlay_right:Plate 5 Inlay - Side Right Motif & Purfling, rail_and_latch_test:Test - Complete 6-in-1 Fit & Insert Coupon (~75 g PLA / ~1h 35m), cork_cut_template:Tool - 1 mm Printable Cork-Cutting Stencil (~35 g PLA / ~40 min), rail_only_test:Test - Foot Rail Only (~15 min)]",
+"view_mode = \"assembled_preview\"; // [assembled_preview:Assembled 3D Preview, plate_base_only:Plate 1 - Violin-Bout Base (75-80% Gyroid), plate_base_inlays:Plate 1 Inlay - Base Star Marquetry & Purfling, plate_spine_and_hardware:Plate 2 - Back Spine + Rear M3 Splice Plates, plate_spine_inlays:Plate 2 Inlay - Optional Spine Sound-Hole Accent, plate_waist_column:Plate 3 - Fluted Riser + Swan-Neck Yoke (Spacious), plate_yoke_inlays:Plate 3 Inlay - Optional Yoke Heart Accent, plate_side_left:Plate 4 - Side Left Alone (Centered Face-Down), plate_inlay_left:Plate 4 Inlay - Side Left Motif & Purfling, plate_side_right:Plate 5 - Side Right Alone (Centered Face-Down), plate_inlay_right:Plate 5 Inlay - Side Right Motif & Purfling, plate_rear_perch:Plate 6 - Vaulted-Arch Capo & Clip-On Tuner Perch (Optional), plate_perch_inlays:Plate 6 Inlay - Perch Star & Wing-Vein AMS Inlay, rail_and_latch_test:Test - Complete 6-in-1 Fit & Insert Coupon (~75 g PLA / ~1h 35m), cork_cut_template:Tool - 1 mm Printable Cork-Cutting Stencil (~35 g PLA / ~40 min), rail_only_test:Test - Foot Rail Only (~15 min)]",
 "render_quality = \"preview\"; // [preview:Preview (Fast), export:Export STL (High-Res)]",
 "",
 "/* [Instrument Dimensions (mm)] */",
@@ -938,6 +940,7 @@ function generateOpenSCAD(k){
 "enable_column_stiffener = "+(state.enableStiffener?"true":"false")+"; // Optional extra 4 mm rear ribs (14 mm column is already 2.7x stiffer)",
 "enable_retention_notches = "+(state.enableBandNotch?"true":"false")+"; // Subtle 2 mm cord/band grooves on outer waist caliper tips",
 "enable_carry_grip = "+(state.enableCarryGrip?"true":"false")+"; // Ergonomic double-beveled rear finger-hook carry cutout on Back Spine",
+"enable_rear_perch = "+(state.enableRearPerch?"true":"false")+"; // Vaulted-Arch Capo & Clip-On Tuner Perch (Plate 6, twin straight-driver arches + 32 mm fretboard)",
 "silicone_pad_od = "+k.silPadOD.toFixed(1)+"; // [0:0.1:24]",
 "silicone_pad_depth = "+k.silPadDepth.toFixed(1)+"; // [0:0.1:2.0]",
 "",
@@ -1028,7 +1031,7 @@ function generateOpenSCAD(k){
 "side_tx_x = 128.0 + ((base_h - foot_h) + side_y_max_est) / 2.0;",
 "side_tx_yl = 128.0 - (-115.0 + side_x_max_est) / 2.0;",
 "side_tx_yr = 128.0 + (-115.0 + side_x_max_est) / 2.0;",
-"echo(\">>> PRINT PLAN (5-PLATE 14MM COLUMN + M3 INSERTS): Export Plate 1 (Base @ 80% Gyroid), Plate 2 (Spine + Rear Splice Plates), Plate 3 (Riser+Yoke), Plate 4 (Side L), Plate 5 (Side R). Zero supports, zero epoxy!\");",
+"echo(\">>> PRINT PLAN (14MM COLUMN + M3 INSERTS): Export Plate 1 (Base @ 80% Gyroid), Plate 2 (Spine + Rear Splice Plates), Plate 3 (Riser+Yoke), Plate 4 (Side L), Plate 5 (Side R), + optional Plate 6 (Vaulted-Arch Capo/Tuner Perch). Zero supports, zero epoxy!\");",
 "",
 "function cz(f, h) = [x_origin + f * cos(lean_angle) - h * sin(lean_angle), cradle_y + f * sin(lean_angle) + h * cos(lean_angle)];",
 "function bez3(p0, p1, p2, p3, t) = let(mt = 1 - t) mt*mt*mt*p0 + 3*mt*mt*t*p1 + 3*mt*t*t*p2 + t*t*t*p3;",
@@ -1894,6 +1897,184 @@ function generateOpenSCAD(k){
 "}",
 "",
 "// ============================================================================",
+"// 5B. HEIRLOOM VAULTED-ARCH CAPO & CLIP-ON TUNER PERCH (Plate 6)",
+"// Bolts to the two lower rear M3x5x4 brass inserts (24 mm spacing) using 2x M3x8 mm screws.",
+"// Twin 45-deg Gothic Vaulted Pass-Through Arches (9.0 mm wide x 9.8 mm peak, 2.2 mm keystone bridge,",
+"//   5.2 mm solid arch crown above) give unobstructed straight-in access for screwdrivers up to 8.9 mm OD!",
+"// Right side (from rear): Elevated level-top 32 mm Miniature Dulcimer Fretboard Pedestal (+lean_angle tilt,",
+"//   5 miniature fret-crown V-grooves, pierced 45-deg gothic lancet sound-hole) so side-clamping capos up to",
+"//   40 mm throat clamp dead-horizontal (+10.3 mm above rear plinth, +4.9 mm clear of Back Spine).",
+"// Left side (from rear): Swept violin-scroll Clip-On Tuner Wing (6.0 mm blade, curled anti-slip tip)",
+"//   with balanced top-surface 8-point star, stem diamond, wing feather-vein & right arch-crown AMS inlays!",
+"// ============================================================================",
+"perch_h = 15.0;",
+"function rear_perch_pts() =",
+" let(",
+" hw_l = min(42.0, max(20.5, inner_span / 2.0 - 4.2)),",
+" fl_hw = min(17.5, inner_span / 2.0 - 7.4),",
+" fl_t = 3.8,",
+" x_mid_l = 6.8 + (hw_l - 6.8) * 0.50,",
+" x_tip_l = hw_l - 3.4,",
+" yp_fb = 18.0 + 28.0 * tan(lean_angle),",
+" x_capo_c = min(24.0, max(14.5, inner_span / 2.0 - 11.5)),",
+" y_arm_f = yp_fb + 3.0,",
+" y_arm_r = yp_fb + 17.5,",
+" x_end = x_capo_c - 2.5,",
+" x_b1 = 5.8 + (x_end - 5.8) * 0.45,",
+" x_b2 = x_end * 0.62,",
+" n_s = max(8, floor(bez_steps / 2))",
+" ) concat(",
+" [[0.0, 0.0], [fl_hw, 0.0]],",
+" bez_arc([fl_hw, 0.0], [fl_hw + 1.2, 0.0], [fl_hw + 1.2, fl_t], [fl_hw - 0.8, fl_t], 6),",
+" [[8.4, fl_t]],",
+" bez_arc([8.4, fl_t], [6.0, fl_t + 0.4], [5.2, 10.5], [5.8, 17.0], n_s),",
+" bez_arc([5.8, 17.0], [6.2, y_arm_f - 1.2], [x_b1, y_arm_f], [x_end, y_arm_f], 6),",
+" [[x_capo_c, y_arm_f], [x_capo_c, y_arm_r], [x_end, y_arm_r]],",
+" bez_arc([x_end, y_arm_r], [x_b2, y_arm_r], [6.4, 32.2], [0.0, 32.4], 6),",
+" bez_arc([0.0, 32.4], [-10.0, 31.2], [-(x_mid_l - 4.8), 27.0], [-x_mid_l, 27.3], bez_steps),",
+" bez_arc([-x_mid_l, 27.3], [-(x_mid_l + (hw_l - x_mid_l) * 0.45), 27.6], [-(hw_l - 6.0), 32.8], [-x_tip_l, 32.8], bez_steps),",
+" bez_arc([-x_tip_l, 32.8], [-(hw_l - 1.4), 32.8], [-(hw_l + 0.5), 29.6], [-hw_l, 26.2], n_s),",
+" bez_arc([-hw_l, 26.2], [-(hw_l - 1.5), 23.4], [-(x_mid_l + (hw_l - x_mid_l) * 0.55), 21.8], [-x_mid_l, 21.4], bez_steps),",
+" bez_arc([-x_mid_l, 21.4], [-(x_mid_l - 5.0), 21.0], [-6.4, 19.6], [-5.8, 15.2], bez_steps),",
+" bez_arc([-5.8, 15.2], [-5.2, 9.8], [-6.0, fl_t + 0.4], [-8.4, fl_t], n_s),",
+" [[-(fl_hw - 0.8), fl_t]],",
+" bez_arc([-(fl_hw - 0.8), fl_t], [-(fl_hw + 1.2), fl_t], [-(fl_hw + 1.2), 0.0], [-fl_hw, 0.0], 6)",
+" );",
+"",
+"function rear_perch_pedestal_yz_pts(ins=0.0) =",
+" let(",
+" cL = cos(lean_angle),",
+" sL = sin(lean_angle),",
+" tL = tan(lean_angle),",
+" yp_ft = 18.0 + ins * cL + ins * sL,",
+" zp_ft = 28.0 + ins * sL - ins * cL,",
+" clen = 32.0 - 2.0 * ins,",
+" yp_rt = yp_ft + clen * cL,",
+" zp_rt = zp_ft + clen * sL,",
+" yp_fb = yp_ft + zp_ft * tL,",
+" yp_rb = yp_rt + zp_rt * tL,",
+" ch = max(0.3, 1.0 - ins * 0.4)",
+" ) [",
+" [yp_fb, 0.0],",
+" [yp_rb, 0.0],",
+" [yp_rt + ch * sL, zp_rt - ch * cL],",
+" [yp_rt - ch * cL, zp_rt - ch * sL],",
+" [yp_ft + ch * cL, zp_ft + ch * sL],",
+" [yp_ft + ch * sL, zp_ft - ch * cL]",
+" ];",
+"",
+"module rear_perch_pedestal_3d() {",
+" x_capo_c = min(24.0, max(14.5, inner_span / 2.0 - 11.5));",
+" ped_w = 14.0;",
+" ped_pts = rear_perch_pedestal_yz_pts(0.0);",
+" ped_end = rear_perch_pedestal_yz_pts(0.8);",
+" cL = cos(lean_angle);",
+" sL = sin(lean_angle);",
+" tL = tan(lean_angle);",
+" y_lan_c = 18.0 + 16.0 * cL + (28.0 + 16.0 * sL - 20.0) * tL;",
+" difference() {",
+" translate([x_capo_c - ped_w / 2.0, 0, 0]) rotate([90, 0, 90]) union() {",
+" smooth_loft_poly(ped_end, ped_pts, 0.8 + eps);",
+" translate([0, 0, 0.8]) linear_extrude(height = ped_w - 1.6 + eps, convexity = 10) polygon(ped_pts);",
+" translate([0, 0, ped_w - 0.8]) smooth_loft_poly(ped_pts, ped_end, 0.8);",
+" }",
+" // Pierced 45-deg Gothic Lancet Sound-Hole (Z = 15.5..24.5 mm -> strictly above 15 mm deck, 0 supports, double-chamfered!)",
+" translate([x_capo_c - ped_w / 2.0 - eps, y_lan_c, 20.0]) rotate([90, 0, 90]) {",
+" linear_extrude(height = ped_w + 2*eps, convexity = 10) polygon([[0, -4.5], [4.5, 0], [0, 4.5], [-4.5, 0]]);",
+" linear_extrude(height = 0.8 + eps, scale = 0.86, convexity = 10) polygon([[0, -5.2], [5.2, 0], [0, 5.2], [-5.2, 0]]);",
+" translate([0, 0, ped_w - 0.8 + eps]) linear_extrude(height = 0.8 + eps, scale = 1.16, convexity = 10) polygon([[0, -4.5], [4.5, 0], [0, 4.5], [-4.5, 0]]);",
+" }",
+" // 5 subtle 0.6 mm miniature dulcimer fret-crown V-grooves along the level top face (luthier detail + tactile grip!)",
+" for (df = [5.5, 11.0, 16.0, 21.0, 26.5])",
+" translate([x_capo_c, 18.0 + df * cL, 28.0 + df * sL])",
+" rotate([lean_angle, 0, 0]) rotate([0, 90, 0])",
+" translate([0, 0, -(ped_w / 2.0 + eps)])",
+" linear_extrude(height = ped_w + 2*eps, convexity = 10)",
+" polygon([[-0.8, -0.55], [-0.8, 0.55], [0.5, 0.0]]);",
+" }",
+"}",
+"",
+"module rear_perch_inlay_2d() {",
+" hw_l = min(42.0, max(20.5, inner_span / 2.0 - 4.2));",
+" x_mid_l = 6.8 + (hw_l - 6.8) * 0.50;",
+" p0 = [-6.6, 25.3];",
+" p1 = [-x_mid_l, 24.4];",
+" p2 = [-(hw_l - 3.6), min(28.0, 26.2 + max(0.0, hw_l - 20.5) * 0.14)];",
+" v_pts = concat(",
+" [p0],",
+" bez_arc(p0, [-(x_mid_l - (x_mid_l - 6.6) * 0.45), 24.4], [-(x_mid_l - 1.0), 24.4], p1, 10),",
+" bez_arc(p1, [-(x_mid_l + (abs(p2[0]) - x_mid_l) * 0.50), 24.6], [-(x_mid_l + (abs(p2[0]) - x_mid_l) * 0.84), 24.6 + (p2[1] - 24.6) * 0.65], p2, 10)",
+" );",
+" x_capo_in = min(24.0, max(14.5, inner_span / 2.0 - 11.5)) - 7.0;",
+" y_arm_mid = 18.0 + 28.0 * tan(lean_angle) + 10.2;",
+" rp0 = [6.6, 26.8];",
+" rp1 = [x_capo_in - 2.6, y_arm_mid];",
+" rv_pts = concat([rp0], bez_arc(rp0, [6.6 + (rp1[0] - 6.6) * 0.42, 26.8 + (y_arm_mid - 26.8) * 0.62], [6.6 + (rp1[0] - 6.6) * 0.76, y_arm_mid], rp1, 10));",
+" intersection() {",
+" offset(r = -1.6) polygon(rear_perch_pts());",
+" difference() {",
+" union() {",
+" // Center 8-Point Appalachian Compass Star Medallion on swept crest",
+" translate([0, 25.3]) union() { folk_star_2d(4.2, 1.3); rotate([0, 0, 45]) folk_star_2d(2.8, 0.9); }",
+" // Slender Appalachian Folk Diamond on fluted center stem",
+" translate([0, 11.8]) folk_diamond_2d(1.6, 3.8);",
+" // Sweeping 1.6 mm Clip-On Tuner Wing Feather-Vein + Scrolled Tip Volute Dot",
+" for (i = [0 : len(v_pts) - 2]) hull() {",
+" translate(v_pts[i]) circle(r = 0.80);",
+" translate(v_pts[i + 1]) circle(r = 0.80);",
+" }",
+" translate(p2) circle(r = 1.25);",
+" // Balanced Right Vault-Crown Flourish Arch leading cleanly to the miniature fretboard foot",
+" if (x_capo_in >= 12.0) for (i = [0 : len(rv_pts) - 2]) hull() {",
+" translate(rv_pts[i]) circle(r = 0.70);",
+" translate(rv_pts[i + 1]) circle(r = 0.70);",
+" }",
+" }",
+" translate([x_capo_in - 1.0, 0]) square([40.0, 80.0]);",
+" }",
+" }",
+"}",
+"",
+"module rear_perch() {",
+" p_pts = rear_perch_pts();",
+" p_bot = offset_poly_2d(p_pts, -ef_c, 0.5, 1e9);",
+" p_top = offset_poly_2d(p_pts, -1.0, 0.5, 1e9);",
+" has_p_inlay = enable_base_marquetry || enable_purfling || enable_column_accents;",
+" color(\""+pal.frame+"\") difference() {",
+" union() {",
+" smooth_loft_poly(p_bot, p_pts, ef_c);",
+" translate([0, 0, ef_c - eps]) linear_extrude(height = perch_h - ef_c - 1.0 + 2*eps, convexity = 10) polygon(p_pts);",
+" translate([0, 0, perch_h - 1.0]) smooth_loft_poly(p_pts, p_top, 1.0);",
+" rear_perch_pedestal_3d();",
+" }",
+" // 2x Support-Free Teardrop-Topped Horizontal M3 Clearance Bores (X = +-12 mm, Z = 4.0 mm, 3.8 mm bar -> 4.2 mm M3x8 engagement!)",
+" for (sx = [-1, 1]) translate([sx * 12.0, -eps, 4.0]) rotate([-90, 0, 0]) linear_extrude(height = 3.8 + 2*eps, convexity = 10) union() {",
+" circle(d = m3_clear_d);",
+" polygon([[-m3_clear_d * 0.3536, -m3_clear_d * 0.3536], [m3_clear_d * 0.3536, -m3_clear_d * 0.3536], [0, -m3_clear_d * 0.7071]]);",
+" }",
+" // 2x Sculpted 45-deg Gothic Vaulted Screwdriver Pass-Through Arch Tunnels (9.0 mm wide x 9.8 mm peak, 2.2 mm bridge -> fits drivers up to 8.9 mm OD!)",
+" for (sx = [-1, 1]) translate([sx * 12.0, 3.8 - eps, 0]) rotate([-90, 0, 0]) linear_extrude(height = 72.0, convexity = 10)",
+" polygon([[-4.5, eps], [4.5, eps], [4.5, -6.4], [1.1, -9.8], [-1.1, -9.8], [-4.5, -6.4]]);",
+" if (has_p_inlay) translate([0, 0, perch_h - inlay_depth]) linear_extrude(height = inlay_depth + eps, convexity = 10) rear_perch_inlay_2d();",
+" }",
+"}",
+"",
+"module rear_perch_inlay() {",
+" has_p_inlay = enable_base_marquetry || enable_purfling || enable_column_accents;",
+" p_off = (inlay_fit_mode == \"press_fit\") ? -0.15 : 0.0;",
+" pf_drop = (inlay_fit_mode == \"press_fit\" && view_mode != \"assembled_preview\");",
+" z_p = pf_drop ? 0.0 : (perch_h - inlay_depth);",
+" if (enable_rear_perch && has_p_inlay) color(\""+state.inlayColor+"\") translate([0, 0, z_p]) {",
+" if (inlay_fit_mode == \"press_fit\") {",
+" linear_extrude(height = 0.20, convexity = 10) offset(delta = p_off - 0.12) rear_perch_inlay_2d();",
+" translate([0, 0, 0.20 - eps]) linear_extrude(height = inlay_depth - 0.20 + eps, convexity = 10) offset(delta = p_off) rear_perch_inlay_2d();",
+" } else {",
+" linear_extrude(height = inlay_depth, convexity = 10) rear_perch_inlay_2d();",
+" }",
+" }",
+"}",
+"",
+"// ============================================================================",
 "// 6. COMPLETE 6-IN-1 FIT & INSERT TEST COUPON (~75 g PLA, ~1h 35m)",
 "// Tests: 1) Base Foot Slot (+ 0.8 mm lead-in, rubber foot pocket, 20 mm cork strip),",
 "//        2) 14 mm Spine Rail (+ 0.06 mm alignment rib, 1.2 mm entry chamfer),",
@@ -2060,6 +2241,10 @@ function generateOpenSCAD(k){
 " translate([-inner_span/2, z_spine_at_deck, base_h]) rotate([90 + lean_angle, 0, 0]) translate([0, -base_h / cos(lean_angle), -5.0]) {",
 " back_spine();",
 " spine_accent_inlay();",
+" if (enable_rear_perch) {",
+" translate([inner_span/2, spine_y_acc_hole - 4.0, col_t]) rotate([0, 0, 180]) rotate([90, 0, 0]) { rear_perch(); rear_perch_inlay(); }",
+" for (sx = [-1, 1]) translate([inner_span/2 + sx * 12.0, spine_y_acc_hole, col_t + 6.7]) rotate([0, 180, 0]) m3_shcs_preview_3d();",
+" }",
 " // Underside Base-to-Spine M3x8 SHCS lock screw preview",
 " translate([inner_span/2, base_h / cos(lean_angle), 5.0]) rotate([-lean_angle, 0, 0])",
 " translate([0, -9.3, 2.0 / cos(lean_angle) - 1.5 * tan(lean_angle)]) rotate([-90, 0, 0]) m3_shcs_preview_3d();",
@@ -2163,6 +2348,25 @@ function generateOpenSCAD(k){
 " } else { assert(false, \"No side motif or purfling enabled. Skip plate_inlay_right!\"); }",
 " } else {",
 " translate([side_tx_x, side_tx_yr, 0]) rotate([0, 0, 90]) mirror([1, 0, 0]) side_inlay_core();",
+" ams_alignment_pins();",
+" }",
+"} else if (view_mode == \"plate_rear_perch\") {",
+" if (!enable_rear_perch) {",
+" if ($preview) {",
+" color(\"#8b261d\") translate([128, 128, 0]) linear_extrude(height = 2.0, convexity = 10) text(\"REAR PERCH DISABLED - SKIP PLATE 6\", size=7.2, halign=\"center\", valign=\"center\");",
+" } else { assert(false, \"Rear Capo & Tuner Perch is disabled (enable_rear_perch = false). Skip plate_rear_perch!\"); }",
+" } else {",
+" translate([128.0, 102.0, 0]) rear_perch();",
+" if (enable_base_marquetry || enable_purfling || enable_column_accents) ams_alignment_pins();",
+" }",
+"} else if (view_mode == \"plate_perch_inlays\") {",
+" has_perch_inlays = enable_rear_perch && (enable_base_marquetry || enable_purfling || enable_column_accents);",
+" if (!has_perch_inlays) {",
+" if ($preview) {",
+" color(\"#8b261d\") translate([128, 128, 0]) linear_extrude(height = 2.0, convexity = 10) text(\"PERCH INLAYS DISABLED - SKIP THIS PLATE\", size=6.6, halign=\"center\", valign=\"center\");",
+" } else { assert(false, \"Rear perch or inlays disabled. Skip plate_perch_inlays!\"); }",
+" } else {",
+" translate([128.0, 102.0, 0]) rear_perch_inlay();",
 " ams_alignment_pins();",
 " }",
 "} else if (view_mode == \"rail_and_latch_test\") {",
@@ -2707,6 +2911,159 @@ function buildApronBowMesh(k,depth,flipY){
  if(flipY)cl=cl.map(function(p){return [p[0],-p[1],p[2],-p[3]];});
  return buildOpenRibbonStripMesh(cl,1.6,depth);
 }
+function buildRearPerchPts(isp,leanDeg){
+ var Lr=(leanDeg!=null?leanDeg:9.0)*Math.PI/180, tanL=Math.tan(Lr);
+ var hwL=Math.min(42.0,Math.max(20.5,isp/2.0-4.2)), flHw=Math.min(17.5,isp/2.0-7.4), flT=3.8;
+ var xMidL=6.8+(hwL-6.8)*0.50, xTipL=hwL-3.4;
+ var ypFb=18.0+28.0*tanL, xCapoC=Math.min(24.0,Math.max(14.5,isp/2.0-11.5));
+ var yArmF=ypFb+3.0, yArmR=ypFb+17.5, xEnd=xCapoC-2.5, xB1=5.8+(xEnd-5.8)*0.45, xB2=xEnd*0.62;
+ return [[0.0,0.0],[flHw,0.0]].concat(
+ sampleBez3([flHw,0.0],[flHw+1.2,0.0],[flHw+1.2,flT],[flHw-0.8,flT],6),
+ [[8.4,flT]],
+ sampleBez3([8.4,flT],[6.0,flT+0.4],[5.2,10.5],[5.8,17.0],8),
+ sampleBez3([5.8,17.0],[6.2,yArmF-1.2],[xB1,yArmF],[xEnd,yArmF],6),
+ [[xCapoC,yArmF],[xCapoC,yArmR],[xEnd,yArmR]],
+ sampleBez3([xEnd,yArmR],[xB2,yArmR],[6.4,32.2],[0.0,32.4],6),
+ sampleBez3([0.0,32.4],[-10.0,31.2],[-(xMidL-4.8),27.0],[-xMidL,27.3],12),
+ sampleBez3([-xMidL,27.3],[-(xMidL+(hwL-xMidL)*0.45),27.6],[-(hwL-6.0),32.8],[-xTipL,32.8],12),
+ sampleBez3([-xTipL,32.8],[-(hwL-1.4),32.8],[-(hwL+0.5),29.6],[-hwL,26.2],8),
+ sampleBez3([-hwL,26.2],[-(hwL-1.5),23.4],[-(xMidL+(hwL-xMidL)*0.55),21.8],[-xMidL,21.4],12),
+ sampleBez3([-xMidL,21.4],[-(xMidL-5.0),21.0],[-6.4,19.6],[-5.8,15.2],12),
+ sampleBez3([-5.8,15.2],[-5.2,9.8],[-6.0,flT+0.4],[-8.4,flT],8),
+ [[-(flHw-0.8),flT]],
+ sampleBez3([-(flHw-0.8),flT],[-(flHw+1.2),flT],[-(flHw+1.2),0.0],[-flHw,0.0],6)
+ );
+}
+function buildRearPerchAuditBox(isp,leanDeg){
+ var Lr=(leanDeg!=null?leanDeg:9.0)*Math.PI/180, cL=Math.cos(Lr), sL=Math.sin(Lr), tL=Math.tan(Lr);
+ var hwL=Math.min(42.0,Math.max(20.5,isp/2.0-4.2)), xC=Math.min(24.0,Math.max(14.5,isp/2.0-11.5));
+ var ypRb=18.0+32.0*cL+(28.0+32.0*sL)*tL, xR=Math.max(Math.min(17.5,isp/2.0-7.4)+1.2,xC+7.0);
+ return [[-hwL,0.0],[xR,0.0],[xR,ypRb],[-hwL,ypRb]];
+}
+function clipPolyXRange(pts,xMin,xMax){
+ function clipSide(poly,fn,ix){
+ var out=[], n=poly.length;
+ for(var i=0;i<n;i++){
+ var a=poly[i], b=poly[(i+1)%n], ia=fn(a), ib=fn(b);
+ if(ia&&ib)out.push(b);
+ else if(ia&&!ib)out.push(ix(a,b));
+ else if(!ia&&ib){out.push(ix(a,b));out.push(b);}
+ }
+ return out;
+ }
+ var p=clipSide(pts,function(q){return q[0]>=xMin;},function(a,b){var t=(xMin-a[0])/((b[0]-a[0])||1e-9);return [xMin,a[1]+t*(b[1]-a[1])];});
+ if(p.length<3)return [];
+ p=clipSide(p,function(q){return q[0]<=xMax;},function(a,b){var t=(xMax-a[0])/((b[0]-a[0])||1e-9);return [xMax,a[1]+t*(b[1]-a[1])];});
+ return p.length>=3?p:[];
+}
+function clipPolyYRange(pts,yMin,yMax){
+ function clipSide(poly,fn,ix){
+ var out=[], n=poly.length;
+ for(var i=0;i<n;i++){
+ var a=poly[i], b=poly[(i+1)%n], ia=fn(a), ib=fn(b);
+ if(ia&&ib)out.push(b);
+ else if(ia&&!ib)out.push(ix(a,b));
+ else if(!ia&&ib){out.push(ix(a,b));out.push(b);}
+ }
+ return out;
+ }
+ var p=clipSide(pts,function(q){return q[1]>=yMin;},function(a,b){var t=(yMin-a[1])/((b[1]-a[1])||1e-9);return [a[0]+t*(b[0]-a[0]),yMin];});
+ if(p.length<3)return [];
+ p=clipSide(p,function(q){return q[1]<=yMax;},function(a,b){var t=(yMax-a[1])/((b[1]-a[1])||1e-9);return [a[0]+t*(b[0]-a[0]),yMax];});
+ return p.length>=3?p:[];
+}
+function buildRearPerchMesh(k){
+ var pts=buildRearPerchPts(k.innerSpan,k.lean), pH=15.0;
+ var mask=function(x,y){return (y<=0.5)?0.0:1.0;};
+ var pTop=offsetPoly2D(pts,-1.0,mask);
+ var cL=Math.cos(k.rad), sL=Math.sin(k.rad), tL=Math.tan(k.rad);
+ function pedYZFn(ins){
+ var ypFt=18.0+ins*cL+ins*sL, zpFt=28.0+ins*sL-ins*cL, clen=32.0-2.0*ins;
+ var ypRt=ypFt+clen*cL, zpRt=zpFt+clen*sL, ypFb=ypFt+zpFt*tL, ypRb=ypRt+zpRt*tL, ch=Math.max(0.3,1.0-ins*0.4);
+ return [[ypFb,0.0],[ypRb,0.0],[ypRt+ch*sL,zpRt-ch*cL],[ypRt-ch*cL,zpRt-ch*sL],[ypFt+ch*cL,zpFt+ch*sL],[ypFt+ch*sL,zpFt-ch*cL]];
+ }
+ var pedYZ=pedYZFn(0.0), pedEnd=pedYZFn(0.8);
+ var yLanC=18.0+16.0*cL+(28.0+16.0*sL-20.0)*tL;
+ var lanH=[[yLanC,15.5],[yLanC+4.5,20.0],[yLanC,24.5],[yLanC-4.5,20.0]];
+ var pedRaw=mergeMeshes([
+ buildLoftBandMesh(pedEnd,pedYZ,[lanH],[lanH],0.0,0.8,true,false),
+ buildLoftBandMesh(pedYZ,pedYZ,[lanH],[lanH],0.8,13.2,false,false),
+ buildLoftBandMesh(pedYZ,pedEnd,[lanH],[lanH],13.2,14.0,false,true)
+ ]);
+ var xC=Math.min(24.0,Math.max(14.5,k.innerSpan/2.0-11.5)), x0=xC-7.0;
+ var pPos=new Float32Array(pedRaw.pos.length), pNor=new Float32Array(pedRaw.nor.length);
+ for(var i=0;i<pedRaw.pos.length;i+=3){
+ pPos[i]=pedRaw.pos[i+2]+x0; pPos[i+1]=pedRaw.pos[i]; pPos[i+2]=pedRaw.pos[i+1];
+ pNor[i]=pedRaw.nor[i+2]; pNor[i+1]=pedRaw.nor[i]; pNor[i+2]=pedRaw.nor[i+1];
+ }
+ var parts=[
+ // Continuous vaulted upper deck crown (Z = 9.8..15.0 mm) over the twin gothic screwdriver arches!
+ buildLoftBandMesh(pts,pts,[],[],9.8,pH-1.0,true,false),
+ buildLoftBandMesh(pts,pTop,[],[],pH-1.0,pH,false,true),
+ {pos:pPos,nor:pNor,uv:pedRaw.uv,cnt:pedRaw.cnt}
+ ];
+ // Lower mounting bar (Y = 0..3.8, Z = 0..9.8) + solid piers outside the twin 9.0 mm vaulted tunnels (|X-12|>4.5)!
+ var flStrip=clipPolyYRange(pts,0.0,3.82);
+ if(flStrip.length>=3)parts.push(buildLoftBandMesh(flStrip,flStrip,[],[],0.0,9.8,true,false));
+ var rearPts=clipPolyYRange(pts,3.78,80.0);
+ var midPier=clipPolyXRange(rearPts,-7.5,7.5);
+ if(midPier.length>=3)parts.push(buildLoftBandMesh(midPier,midPier,[],[],0.0,9.8,true,false));
+ var leftPier=clipPolyXRange(rearPts,-60.0,-16.5);
+ if(leftPier.length>=3)parts.push(buildLoftBandMesh(leftPier,leftPier,[],[],0.0,9.8,true,false));
+ var rightPier=clipPolyXRange(rearPts,16.5,60.0);
+ if(rightPier.length>=3)parts.push(buildLoftBandMesh(rightPier,rightPier,[],[],0.0,9.8,true,false));
+ // 45-deg vaulted gothic arch haunches (Z = 6.4..9.8 mm, 4 non-degenerate tiers tracing the pointed gothic shoulder!)
+ var hZs=[[6.4,7.5,16.5],[7.25,8.35,15.65],[8.1,9.2,14.8],[8.95,10.05,13.95],[9.8,10.9,13.1]];
+ for(var hi=0;hi<4;hi++){
+ var zBotH=hZs[hi][0], xi0=hZs[hi][1], xi1=hZs[hi+1][1], xo0=hZs[hi][2], xo1=hZs[hi+1][2];
+ for(var sx=-1;sx<=1;sx+=2){
+ var ha=clipPolyXRange(rearPts,sx<0?-xi1:xi0,sx<0?-xi0:xi1);
+ if(ha.length>=3)parts.push(buildLoftBandMesh(ha,ha,[],[],zBotH,9.8,true,false));
+ var hb=clipPolyXRange(rearPts,sx<0?-xo0:xo1,sx<0?-xo1:xo0);
+ if(hb.length>=3)parts.push(buildLoftBandMesh(hb,hb,[],[],zBotH,9.8,true,false));
+ }
+ }
+ var mesh=mergeMeshes(parts);
+ var aDeck=Math.abs(polyArea(pts)), aPed=Math.abs(polyArea(pedYZ));
+ mesh.volMM3=aDeck*11.2+aPed*12.2;
+ return mesh;
+}
+function buildRearPerchInlayMesh(k,depth){
+ var hwL=Math.min(42.0,Math.max(20.5,k.innerSpan/2.0-4.2)), xMidL=6.8+(hwL-6.8)*0.50;
+ var p0=[-6.6,25.3], p1=[-xMidL,24.4], p2=[-(hwL-3.6),Math.min(28.0,26.2+Math.max(0.0,hwL-20.5)*0.14)];
+ var vL=[p0].concat(
+ sampleBez3(p0,[-(xMidL-(xMidL-6.6)*0.45),24.4],[-(xMidL-1.0),24.4],p1,10),
+ sampleBez3(p1,[-(xMidL+(Math.abs(p2[0])-xMidL)*0.50),24.6],[-(xMidL+(Math.abs(p2[0])-xMidL)*0.84),24.6+(p2[1]-24.6)*0.65],p2,10)
+ );
+ var parts=[
+ buildExtrudeMesh(starPoly(4.2,1.3).map(function(p){return [p[0],p[1]+25.3];}),[],depth),
+ buildExtrudeMesh(starPoly(2.8,0.9).map(function(p){var c=Math.SQRT1_2;return [p[0]*c-p[1]*c,p[0]*c+p[1]*c+25.3];}),[],depth),
+ buildExtrudeMesh([[0,11.8+3.8],[1.6,11.8],[0,11.8-3.8],[-1.6,11.8]],[],depth)
+ ];
+ var cPts=[];
+ for(var i=0;i<vL.length;i++){
+ var a=vL[Math.max(0,i-1)], b=vL[Math.min(vL.length-1,i+1)];
+ var dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy)||1;
+ cPts.push([vL[i][0],vL[i][1],-dy/l,dx/l]);
+ }
+ parts.push(buildOpenRibbonStripMesh(cPts,1.6,depth));
+ var dotPts=[];
+ for(var di=0;di<14;di++){var ang=di*2*Math.PI/14;dotPts.push([p2[0]+1.25*Math.cos(ang),p2[1]+1.25*Math.sin(ang)]);}
+ parts.push(buildExtrudeMesh(dotPts,[],depth));
+ var xCapoIn=Math.min(24.0,Math.max(14.5,k.innerSpan/2.0-11.5))-7.0;
+ if(xCapoIn>=12.0){
+ var yArmM=18.0+28.0*Math.tan(k.rad)+10.2, rp0=[6.6,26.8], rp1=[xCapoIn-2.6,yArmM];
+ var vR=[rp0].concat(sampleBez3(rp0,[6.6+(rp1[0]-6.6)*0.42,26.8+(yArmM-26.8)*0.62],[6.6+(rp1[0]-6.6)*0.76,yArmM],rp1,10));
+ var rPts=[];
+ for(var ri=0;ri<vR.length;ri++){
+ var ra=vR[Math.max(0,ri-1)], rb=vR[Math.min(vR.length-1,ri+1)];
+ var rdx=rb[0]-ra[0], rdy=rb[1]-ra[1], rl=Math.hypot(rdx,rdy)||1;
+ rPts.push([vR[ri][0],vR[ri][1],-rdy/rl,rdx/rl]);
+ }
+ parts.push(buildOpenRibbonStripMesh(rPts,1.4,depth));
+ }
+ return mergeMeshes(parts);
+}
 function buildClippedPurflingMesh(pathPts,insetDist,width,depth,clipFn){
  var pts=ensureWinding(sanitizeRing(pathPts),true);
  var n=pts.length, hd=depth/2, hw=width/2;
@@ -3062,8 +3419,9 @@ function auditAllPlates(k){
  var sideTxYR=128.0+(-115.0+sideXMaxEst)/2.0;
  var p4=[xform2D(sPts,sideTxX,sideTxYL,90,false)];
  var p5=[xform2D(sPts,sideTxX,sideTxYR,90,true)];
+ var p6=[xform2D(buildRearPerchAuditBox(k.innerSpan,k.lean),128,102,0,false)];
  var pCork=[xform2D(buildRoundedRectPts(224,146,6,4),128,128,0,false)];
- return {p1:auditPlatePolys(p1),p2:auditPlatePolys(p2),p3:auditPlatePolys(p3),p4:auditPlatePolys(p4),p5:auditPlatePolys(p5),pCork:auditPlatePolys(pCork)};
+ return {p1:auditPlatePolys(p1),p2:auditPlatePolys(p2),p3:auditPlatePolys(p3),p4:auditPlatePolys(p4),p5:auditPlatePolys(p5),p6:auditPlatePolys(p6),pCork:auditPlatePolys(pCork)};
 }
 
 // 3D Viewport Dimension Callouts (projected through live WebGL View*Proj matrix!)
@@ -3253,7 +3611,8 @@ function buildPlateGeometryList(k,sv){
  }
  add("bed",buildBoxMesh(18,0.10,28),mCutter,bedT(9,14,-0.05));
 
- var plateHasInlay=(sv==="p_base"&&(state.enableBaseInlay||state.enableBasePurfling||state.enablePlinthBinding||state.enableBaseWindowAccents||String(state.apronText||"").trim().length>0))||((sv==="p_spine"||sv==="p_waist")&&state.enableColumnAccents)||((sv==="p_sideL"||sv==="p_sideR")&&(((state.motifStyle==="colored_inlay"||state.motifStyle==="cutout_rim")&&state.sideMotif!=="minimalist")||state.enablePurfling));
+ var perchHasInlay=state.enableRearPerch&&(state.enableBaseInlay||state.enablePurfling||state.enableColumnAccents);
+ var plateHasInlay=(sv==="p_base"&&(state.enableBaseInlay||state.enableBasePurfling||state.enablePlinthBinding||state.enableBaseWindowAccents||String(state.apronText||"").trim().length>0))||((sv==="p_spine"||sv==="p_waist")&&state.enableColumnAccents)||(sv==="p_perch"&&perchHasInlay)||((sv==="p_sideL"||sv==="p_sideR")&&(((state.motifStyle==="colored_inlay"||state.motifStyle==="cutout_rim")&&state.sideMotif!=="minimalist")||state.enablePurfling));
  if(state.showAmsPins&&state.inlayFit==="ams_flush"&&plateHasInlay){
  add("part",buildCylMesh(1.5,1.5,0.6,12),mInlay,bedT(12,244,0.3),{inlay:true});
  add("part",buildCylMesh(1.5,1.5,0.6,12),mInlay,bedT(244,244,0.3),{inlay:true});
@@ -3389,7 +3748,8 @@ function buildPlateGeometryList(k,sv){
  }
  for(var wx=-1;wx<=1;wx+=2){var sm=M4.id();sm[4]=wx*wp.sh;add("part",buildExtrudeMesh(wx>0?wp.cheekR:wp.cheekL,[],22),mFrame,M4.mul(bedT(128+wx*wp.hw,p3YokeY0+k.yokeH-11,0),sm));}
  }
- }else if(sv==="p_sideL"||sv==="p_sideR"){
+ }else if(sv==="p_perch")return state.enableRearPerch&&(state.enableBaseInlay||state.enablePurfling||state.enableColumnAccents);
+ if(sv==="p_sideL"||sv==="p_sideR"){
  var isR=(sv==="p_sideR"), sc=buildAppalachianSideContour(k,k.hBevel);
  var my=Math.min(92,k.backrestH*0.39);
  var xGrvMid=k.xOrigin-11.5/k.cosL-(my-k.cradleY)*k.tanL;
@@ -3424,6 +3784,11 @@ function buildPlateGeometryList(k,sv){
  }
  if(state.enablePurfling){
  add("part",buildPurflingRibbonMesh(mir(sc.purfPath),4.1,1.8,k.inlayDepth),mInlay,M4.mul(sideBaseM,M4.mul(M4.translate(0,k.inlayDepth/2-0.02,0),M4.rotX(-Math.PI/2))),{inlay:true});
+ }
+ }else if(sv==="p_perch"){
+ if(state.enableRearPerch){
+ add("part",buildRearPerchMesh(k),mFrame,M4.mul(bedT(128,102,0),M4.rotX(-Math.PI/2)));
+ if(perchHasInlay)add("part",buildRearPerchInlayMesh(k,k.inlayDepth),mInlay,M4.mul(bedT(128,102,15.0-k.inlayDepth/2+0.10),M4.rotX(-Math.PI/2)),{inlay:true});
  }
  }else if(sv==="p_cork"){
  add("part",buildCorkStencilMesh(k),mInlay,M4.mul(bedT(128,128,0),M4.rotX(-Math.PI/2)));
@@ -3644,6 +4009,13 @@ function buildScene(k){
  var accHoleMark=buildM3HeadMesh(4.6,0.12);
  var yAccOff=(spLen<200.0)?9.5:12.0;
  for(var bx=-1;bx<=1;bx+=2)add("spine",accHoleMark,mPocket,M4.mul(spBaseM,M4.translate(bx*12.0,yAccOff,13.94)));
+ if(state.enableRearPerch){
+ var perchM=M4.mul(spBaseM,M4.mul(M4.translate(0,yAccOff-4.0,14.0),M4.mul(M4.rotZ(Math.PI),M4.rotX(Math.PI/2))));
+ add("perch",buildRearPerchMesh(k),mFrame,perchM);
+ if(state.enableBaseInlay||state.enablePurfling||state.enableColumnAccents)add("perch",buildRearPerchInlayMesh(k,0.40),mInlay,M4.mul(perchM,M4.translate(0,0,14.96)));
+ var pBolt=buildM3HeadMesh(5.4,2.8);
+ for(var px=-1;px<=1;px+=2)add("perch",pBolt,mMetal,M4.mul(spBaseM,M4.translate(px*12.0,yAccOff,14.0+3.8)));
+ }
  if(state.enableStiffener){
  var srY1=Math.max(26,spLen-54);
  add("spine",buildTaperedRibMesh(-k.halfInner+4.2,6.0,srY1,13.9,18.0,4.4,2.4),mFrame,spBaseM);
@@ -3777,6 +4149,7 @@ function getExplodeOffset(grp){
  var s1=Math.min(1,e/0.35), s2=Math.max(0,Math.min(1,(e-0.35)/0.35)), s3=Math.max(0,Math.min(1,(e-0.70)/0.30));
  if(grp==="dulc")return [0,120*e,-18*e];
  if(grp==="spine")return [0,60*s1,-10*s1];
+ if(grp==="perch")return [0,60*s1,-10*s1-34*s2];
  if(grp==="riser")return [0,115*s1,-18*s1];
  if(grp==="waist")return [0,175*s1,-28*s1];
  if(grp==="sideL")return [-20*s2,65*s2,-24.6*Math.min(1,s2*2)];
@@ -3909,15 +4282,21 @@ function renderSlicerTable(k){
  var v5=getV("p_sideR",upInfF,sideHasInlay?inlaySwaps:0);
  rows.push('<tr><td><strong>Plate 4: <code>plate_side_left</code></strong>'+(sideHasInlay?'<br>(+ <code>plate_inlay_left</code>)':'')+'</td><td>Left B&eacute;zier Harp Side Frame <strong>alone &amp; centered</strong> (smooth '+k.saddleAngle.toFixed(0)+'&deg; V-cradle, 90&deg; face-down)'+sideInlayDesc+'</td><td>'+fmtAud(aud.p4)+'</td><td>'+fmtVol("p_sideL",upInfF,sideHasInlay?inlaySwaps:0,"0.20 mm, 4 walls, <strong>"+upInf+"</strong>, 0 supports, textured PEI.")+'</td></tr>');
  rows.push('<tr><td><strong>Plate 5: <code>plate_side_right</code></strong>'+(sideHasInlay?'<br>(+ <code>plate_inlay_right</code>)':'')+'</td><td>Right Mirrored Harp Side Frame <strong>alone &amp; centered</strong> (smooth '+k.saddleAngle.toFixed(0)+'&deg; V-cradle, 90&deg; face-down)'+sideInlayDesc+'</td><td>'+fmtAud(aud.p5)+'</td><td>'+fmtVol("p_sideR",upInfF,sideHasInlay?inlaySwaps:0,"0.20 mm, 4 walls, <strong>"+upInf+"</strong>, 0 supports, textured PEI.")+'</td></tr>');
+ var v6={totG:0,inlayG:0,min:0};
+ if(state.enableRearPerch){
+ var p6HasInl=(state.enableBaseInlay||state.enablePurfling||state.enableColumnAccents);
+ v6=getV("p_perch",0.25,p6HasInl?inlaySwaps:0);
+ rows.push('<tr><td><strong>Plate 6: <code>plate_rear_perch</code></strong>'+(p6HasInl?'<br>(+ <code>plate_perch_inlays</code>)':'')+'</td><td>Vaulted-Arch Capo &amp; Clip-On Tuner Perch (twin 9&times;9.8 mm straight-driver gothic arches, pierced-lancet 32 mm level fretboard for capos up to 40 mm throat + swept violin-scroll tuner wing; 2&times; M3&times;8 mm screws)'+(p6HasInl?(' + '+inlayModeTxt+' star &amp; wing veins'):'')+'</td><td>'+fmtAud(aud.p6)+'</td><td>'+fmtVol("p_perch",0.25,p6HasInl?inlaySwaps:0,"0.20 mm, 4 walls, <strong>25% gyroid</strong>, top ironing, 0 supports.")+'</td></tr>');
+ }
  document.getElementById("slicerBody").innerHTML=rows.join("");
 
- var grandG=v1.totG+v2.totG+v3.totG+v4.totG+v5.totG;
- var grandInlG=v1.inlayG+v2.inlayG+v3.inlayG+v4.inlayG+v5.inlayG;
- var grandMin=v1.min+v2.min+v3.min+v4.min+v5.min;
+ var grandG=v1.totG+v2.totG+v3.totG+v4.totG+v5.totG+v6.totG;
+ var grandInlG=v1.inlayG+v2.inlayG+v3.inlayG+v4.inlayG+v5.inlayG+v6.inlayG;
+ var grandMin=v1.min+v2.min+v3.min+v4.min+v5.min+v6.min;
  var grandCost=(grandG*0.020).toFixed(2), gH=Math.floor(grandMin/60), gM=grandMin%60;
  var bomEl=document.getElementById("bomFilament");
  if(bomEl)bomEl.textContent="Exact Mesh Volume Total: ~"+grandG+" g PLA ("+gH+"h "+gM+"m print, ~$"+grandCost+" USD @ $20/kg)"+(grandInlG>0?(" incl. ~"+grandInlG+" g accent inlay + AMS purge"):" (single-color PLA)");
- var allClear=aud.p1.pass&&aud.p2.pass&&(!state.enableWaist||aud.p3.pass)&&aud.p4.pass&&aud.p5.pass;
+ var allClear=aud.p1.pass&&aud.p2.pass&&(!state.enableWaist||aud.p3.pass)&&aud.p4.pass&&aud.p5.pass&&(!state.enableRearPerch||aud.p6.pass);
  var dPr=document.getElementById("dPrint");
  if(dPr&&k.cork>1.0){
  dPr.textContent=(allClear?"2D Edge-Safe Audit PASS across all spacious plates":"2D Plate Margin Warning — check Slicer Table!")+" • Est. ~"+grandG+" g ("+gH+"h "+gM+"m).";
@@ -4008,8 +4387,9 @@ function renderSVGs(k){
  '<g transform="translate(24,14)"><rect width="160" height="160" fill="#f7f2ea" stroke="#6b3618" stroke-width="1.5"/><rect x="0" y="142" width="11" height="18" fill="#e74c3c" opacity=".45"/><rect x="10" y="5" width="140" height="150" rx="18" fill="'+pal.base+'" opacity=".88"/>'+svgText(80,175,"Plate 1: Solid Base ("+k.baseInfillPct+"% Gyroid)","","middle",10)+'</g>'+
  '<g transform="translate(240,14)"><rect width="160" height="160" fill="#f7f2ea" stroke="#6b3618" stroke-width="1.5"/><rect x="0" y="142" width="11" height="18" fill="#e74c3c" opacity=".45"/><rect x="55" y="12" width="50" height="136" rx="3" fill="'+pal.frame+'"/>'+(state.enableWaist?(k.splitRiser?('<rect x="18" y="34" width="18" height="34" rx="4" fill="'+state.inlayColor+'" stroke="'+pal.base+'"/><rect x="18" y="88" width="18" height="34" rx="4" fill="'+state.inlayColor+'" stroke="'+pal.base+'"/>'):('<rect x="18" y="62" width="18" height="34" rx="4" fill="'+state.inlayColor+'" stroke="'+pal.base+'"/>')):'')+svgText(80,175,"Plate 2: 14 mm Spine + Splice Plates","","middle",10)+'</g>'+
  '<g transform="translate(456,14)"><rect width="160" height="160" fill="#f7f2ea" stroke="#6b3618" stroke-width="1.5"/><rect x="0" y="142" width="11" height="18" fill="#e74c3c" opacity=".45"/>'+(state.enableWaist?((k.splitRiser?'<rect x="22" y="114" width="116" height="28" rx="6" fill="'+pal.frame+'"/>':'')+'<path d="M 38,20 L 122,20 L 96,94 L 64,94 Z" fill="#6b3618"/>'):svgText(80,84,"SKIP (Disabled)","#8c4f00","middle",10))+svgText(80,175,"Plate 3: Riser + Yoke (>=27 mm)","","middle",10)+'</g>'+
- '<g transform="translate(132,198)"><rect width="160" height="160" fill="#f7f2ea" stroke="#6b3618" stroke-width="1.5"/><rect x="0" y="142" width="11" height="18" fill="#e74c3c" opacity=".45"/><path d="M 10,114 L 150,130 L 150,36 L 90,36 L 56,74 Z" fill="'+pal.frame+'" stroke="'+state.inlayColor+'" stroke-width="1.2"/>'+svgText(80,175,"Plate 4: Side Left Alone (41 mm Y)","","middle",10)+'</g>'+
- '<g transform="translate(348,198)"><rect width="160" height="160" fill="#f7f2ea" stroke="#6b3618" stroke-width="1.5"/><rect x="0" y="142" width="11" height="18" fill="#e74c3c" opacity=".45"/><path d="M 10,46 L 150,30 L 150,124 L 90,124 L 56,86 Z" fill="'+pal.frame+'" stroke="'+state.inlayColor+'" stroke-width="1.2"/>'+svgText(80,175,"Plate 5: Side Right Alone (41 mm Y)","","middle",10)+'</g>'+
+ '<g transform="translate('+(state.enableRearPerch?'24':'132')+',198)"><rect width="160" height="160" fill="#f7f2ea" stroke="#6b3618" stroke-width="1.5"/><rect x="0" y="142" width="11" height="18" fill="#e74c3c" opacity=".45"/><path d="M 10,114 L 150,130 L 150,36 L 90,36 L 56,74 Z" fill="'+pal.frame+'" stroke="'+state.inlayColor+'" stroke-width="1.2"/>'+svgText(80,175,"Plate 4: Side Left Alone (41 mm Y)","","middle",10)+'</g>'+
+ '<g transform="translate('+(state.enableRearPerch?'240':'348')+',198)"><rect width="160" height="160" fill="#f7f2ea" stroke="#6b3618" stroke-width="1.5"/><rect x="0" y="142" width="11" height="18" fill="#e74c3c" opacity=".45"/><path d="M 10,46 L 150,30 L 150,124 L 90,124 L 56,86 Z" fill="'+pal.frame+'" stroke="'+state.inlayColor+'" stroke-width="1.2"/>'+svgText(80,175,"Plate 5: Side Right Alone (41 mm Y)","","middle",10)+'</g>'+
+ (state.enableRearPerch?'<g transform="translate(456,198)"><rect width="160" height="160" fill="#f7f2ea" stroke="#6b3618" stroke-width="1.5"/><rect x="0" y="142" width="11" height="18" fill="#e74c3c" opacity=".45"/><path d="M 56,102 L 104,102 L 104,95 L 88,95 L 88,80 L 102,80 L 102,68 L 80,66 Q 62,68 46,60 Q 36,58 32,66 Q 48,78 72,80 L 72,95 L 56,95 Z" fill="'+pal.frame+'" stroke="'+state.inlayColor+'" stroke-width="1.2"/><rect x="96" y="48" width="18" height="36" rx="2" fill="#6b3618" stroke="'+state.inlayColor+'" stroke-width="1"/>'+svgText(80,175,"Plate 6: Capo &amp; Tuner Perch","","middle",10)+'</g>':'')+
  '</svg>';
  document.getElementById("svgFig5").innerHTML=f5;
 }
@@ -4101,6 +4481,7 @@ function applyStateToDOM(){
  document.getElementById("enableStiffener").checked=state.enableStiffener;
  document.getElementById("enableBandNotch").checked=state.enableBandNotch;
  document.getElementById("enableCarryGrip").checked=state.enableCarryGrip;
+ document.getElementById("enableRearPerch").checked=state.enableRearPerch;
  document.getElementById("silPadOD").value=state.silPadOD;
  document.getElementById("silPadDepth").value=state.silPadDepth;
  document.getElementById("apronText").value=state.apronText||"";
@@ -4123,10 +4504,10 @@ function applyStateToDOM(){
  document.querySelectorAll("#accentDots .dot").forEach(function(d){d.classList.toggle("active",d.getAttribute("data-col")===state.inlayColor);});
 }
 
-var CFG_ALLOW={boutShape:1,lowerBout:1,bodyDepth:1,waistWidth:1,waistHeight:1,backrestH:1,totalLength:1,stringPinSpan:1,corkThick:1,leanAngle:1,saddleAngle:1,hasMount:1,mountProt:1,tolMM:1,insertHoleD:1,baseInfill:1,enableWaist:1,enableStiffener:1,enableBandNotch:1,enableCarryGrip:1,silPadOD:1,silPadDepth:1,apronText:1,apronTextSize:1,apronFont:1,bottomHeavy:1,sideMotif:1,motifStyle:1,inlayFit:1,inlayDepth:1,enablePurfling:1,enableBaseInlay:1,enableBasePurfling:1,enablePlinthBinding:1,enableBaseWindowAccents:1,enableColumnAccents:1,spinePairedFholes:1,showAmsPins:1,palette:1,inlayColor:1,unitMode:1};
+var CFG_ALLOW={boutShape:1,lowerBout:1,bodyDepth:1,waistWidth:1,waistHeight:1,backrestH:1,totalLength:1,stringPinSpan:1,corkThick:1,leanAngle:1,saddleAngle:1,hasMount:1,mountProt:1,tolMM:1,insertHoleD:1,baseInfill:1,enableWaist:1,enableStiffener:1,enableBandNotch:1,enableCarryGrip:1,enableRearPerch:1,silPadOD:1,silPadDepth:1,apronText:1,apronTextSize:1,apronFont:1,bottomHeavy:1,sideMotif:1,motifStyle:1,inlayFit:1,inlayDepth:1,enablePurfling:1,enableBaseInlay:1,enableBasePurfling:1,enablePlinthBinding:1,enableBaseWindowAccents:1,enableColumnAccents:1,spinePairedFholes:1,showAmsPins:1,palette:1,inlayColor:1,unitMode:1};
 
 var VALID_MOTIFS={f_hole:1,heart:1,laurel:1,quatrefoil:1,teardrops:1,scroll:1,eighth:1,minimalist:1};
-var BOOL_CFG={hasMount:1,enableWaist:1,enableStiffener:1,enableBandNotch:1,enableCarryGrip:1,bottomHeavy:1,enablePurfling:1,enableBaseInlay:1,enableBasePurfling:1,enablePlinthBinding:1,enableBaseWindowAccents:1,enableColumnAccents:1,spinePairedFholes:1,showAmsPins:1};
+var BOOL_CFG={hasMount:1,enableWaist:1,enableStiffener:1,enableBandNotch:1,enableCarryGrip:1,enableRearPerch:1,bottomHeavy:1,enablePurfling:1,enableBaseInlay:1,enableBasePurfling:1,enablePlinthBinding:1,enableBaseWindowAccents:1,enableColumnAccents:1,spinePairedFholes:1,showAmsPins:1};
 
 function loadHashConfig(){
  try{
@@ -4217,7 +4598,10 @@ function updateAll(){
  document.getElementById("vStab").textContent="Min Tip "+k.minTip.toFixed(1)+"° ("+k.bumpForce+" g)";
  document.getElementById("dStab").textContent="Rear "+k.rearTip.toFixed(1)+"° • Side "+k.sideTip.toFixed(1)+"° • Front "+k.frontTip.toFixed(1)+"°";
 
- var platesCount=4+(state.enableWaist?1:0);
+ var platesCount=4+(state.enableWaist?1:0)+(state.enableRearPerch?1:0);
+ var bP6=document.getElementById("btnPlate6");if(bP6)bP6.style.display=state.enableRearPerch?"inline-block":"none";
+ var f5T=document.getElementById("fig5Title");if(f5T)f5T.textContent="Figure 5 — "+platesCount+"-Plate Print Bed Layout (256×256 mm)";
+ var sSub=document.getElementById("scadSub");if(sSub)sSub.textContent=platesCount+" Centered Print Plates • No Supports • No Glue • Smooth Front Column with Rear M3 Splice Plates";
  dPrint.className="diag-card"+(okP?"":" warn");
  document.getElementById("bPrint").textContent=okP?"PASS":"WARN";
  document.getElementById("vPrint").textContent="M3 Bolts (No Glue) • "+platesCount+" Centered Plates";
@@ -4231,10 +4615,11 @@ function updateAll(){
  var corkBuyCm=Math.ceil((corkNetCm+8.0)/5.0)*5;
  document.getElementById("bomCork").textContent="8 mm (5/16\") wide (or trim 10 mm / 3/8\" tape ~1 mm for side channels) × "+k.cork.toFixed(1)+" mm thick (~"+Math.ceil(corkNetCm)+" cm net; ~"+corkBuyCm+" cm w/ trim)";
  var bomSil=document.getElementById("bomSilicone");if(bomSil)bomSil.textContent=(k.silPadOD>=4.0&&k.silPadDepth>0)?("Ø"+k.silPadOD.toFixed(1)+" mm silicone dots ("+k.silPadDepth.toFixed(1)+" mm recessed pockets, Ø"+(k.silPadOD+0.4).toFixed(1)+" mm bore)"):"Flat underside (0 pockets — stick-on pads optional)";
- var m3Cnt=state.enableWaist?(k.splitRiser?9:5):1;
- var m3Mode=state.enableWaist?(k.splitRiser?"split column: 2×4 rear splice + 1 underside base lock":"single upper column: 4 rear splice + 1 underside base lock"):"lower cradle only: 1 underside base lock";
+ var m3Base=state.enableWaist?(k.splitRiser?9:5):1;
+ var m3Cnt=m3Base+(state.enableRearPerch?2:0);
+ var m3Mode=(state.enableWaist?(k.splitRiser?"2×4 rear splice + 1 base lock":"4 rear splice + 1 base lock"):"1 base lock")+(state.enableRearPerch?" + 2 rear capo/tuner perch":"");
  var bomSc=document.getElementById("bomScrews");if(bomSc)bomSc.textContent=m3Cnt+(m3Cnt===1?" screw (":" screws (")+m3Mode+") — standard M3×8 mm socket-head screws";
- var bomIn=document.getElementById("bomInserts");if(bomIn)bomIn.textContent=m3Cnt+(m3Cnt===1?" insert (":" inserts (")+"+ 2 optional for spare rear accessory insert holes = "+(m3Cnt+2)+" total; "+k.insertHoleD.toFixed(1)+" mm bore)";
+ var bomIn=document.getElementById("bomInserts");if(bomIn)bomIn.textContent=m3Cnt+(m3Cnt===1?" insert (":" inserts (")+(state.enableRearPerch?"includes 2 lower rear perch inserts":"plus 2 optional rear accessory holes = "+(m3Cnt+2)+" total")+"; "+k.insertHoleD.toFixed(1)+" mm bore)";
  // bomFilament is populated directly from signed-tetrahedron exact mesh volume in renderSlicerTable(k)
 
  if(!use2DFallback&&gl)document.getElementById("hudEngine").textContent="● Live 3D View (14 mm Column + M3 Bolts)";
@@ -4252,6 +4637,8 @@ function updateAll(){
  svHud.textContent=state.enableWaist?(k.splitRiser?"Plate 3: Fluted Riser + Swan-Neck Yoke (Spacious >=20 mm)":"Plate 3: Swan-Neck Yoke Centered Alone"):"Waist Cradle Disabled — Skip Plate 3";
  }else if(state.studioView==="p_sideL"||state.studioView==="p_sideR"){
  svHud.textContent=(state.studioView==="p_sideL"?"Plate 4: Side Left Alone":"Plate 5: Side Right Alone")+" — Centered Face-Down (~10 mm X, ~41 mm Y)";
+ }else if(state.studioView==="p_perch"){
+ svHud.textContent=state.enableRearPerch?"Plate 6: Vaulted-Arch Capo & Clip-On Tuner Perch (~22 g PLA, ~35 min)":"Rear Perch Disabled — Skip Plate 6";
  }else if(state.studioView==="p_cork"){
  svHud.textContent="Tool: 1.0 mm Printable Cork-Cutting Stencil (~35 g PLA, ~40 min)";
  }else if(state.studioView==="p_test"){
@@ -4349,7 +4736,7 @@ function bindEvents(){
  if(!name||!name.trim())return;
  name=name.trim();
  var k=computeKinematics(), saved=getSavedPresets();
- saved[name]={boutShape:state.boutShape,enableStiffener:state.enableStiffener,enableBandNotch:state.enableBandNotch,enableCarryGrip:state.enableCarryGrip,silPadOD:k.silPadOD,silPadDepth:k.silPadDepth,apronText:state.apronText,apronTextSize:k.apronTextSize,apronFont:k.apronFont,lowerBout:k.lb,bodyDepth:k.bd,waistWidth:k.waistWidth,waistHeight:k.waistHeight,backrestH:k.backrestH,totalLength:k.tl,stringPinSpan:k.pins,corkThick:k.cork,leanAngle:k.lean,saddleAngle:k.saddleAngle,hasMount:state.hasMount,mountProt:k.mount,tolMM:k.tol,insertHoleD:k.insertHoleD,baseInfill:state.baseInfill,enableWaist:state.enableWaist,bottomHeavy:state.bottomHeavy,sideMotif:state.sideMotif,motifStyle:state.motifStyle,inlayFit:state.inlayFit,inlayDepth:k.inlayDepth,enablePurfling:state.enablePurfling,enableBaseInlay:state.enableBaseInlay,enableBasePurfling:state.enableBasePurfling,enablePlinthBinding:state.enablePlinthBinding,enableBaseWindowAccents:state.enableBaseWindowAccents,enableColumnAccents:state.enableColumnAccents,spinePairedFholes:state.spinePairedFholes,showAmsPins:state.showAmsPins,palette:state.palette,inlayColor:state.inlayColor,unitMode:state.unitMode};
+ saved[name]={boutShape:state.boutShape,enableStiffener:state.enableStiffener,enableBandNotch:state.enableBandNotch,enableCarryGrip:state.enableCarryGrip,enableRearPerch:state.enableRearPerch,silPadOD:k.silPadOD,silPadDepth:k.silPadDepth,apronText:state.apronText,apronTextSize:k.apronTextSize,apronFont:k.apronFont,lowerBout:k.lb,bodyDepth:k.bd,waistWidth:k.waistWidth,waistHeight:k.waistHeight,backrestH:k.backrestH,totalLength:k.tl,stringPinSpan:k.pins,corkThick:k.cork,leanAngle:k.lean,saddleAngle:k.saddleAngle,hasMount:state.hasMount,mountProt:k.mount,tolMM:k.tol,insertHoleD:k.insertHoleD,baseInfill:state.baseInfill,enableWaist:state.enableWaist,bottomHeavy:state.bottomHeavy,sideMotif:state.sideMotif,motifStyle:state.motifStyle,inlayFit:state.inlayFit,inlayDepth:k.inlayDepth,enablePurfling:state.enablePurfling,enableBaseInlay:state.enableBaseInlay,enableBasePurfling:state.enableBasePurfling,enablePlinthBinding:state.enablePlinthBinding,enableBaseWindowAccents:state.enableBaseWindowAccents,enableColumnAccents:state.enableColumnAccents,spinePairedFholes:state.spinePairedFholes,showAmsPins:state.showAmsPins,palette:state.palette,inlayColor:state.inlayColor,unitMode:state.unitMode};
  setSavedPresets(saved);
  state.preset="saved:"+name;
  refreshSavedPresetsUI();
@@ -4369,7 +4756,7 @@ function bindEvents(){
 
  document.getElementById("btnShareLink").addEventListener("click",function(){
  var k=computeKinematics();
- var shareObj={boutShape:state.boutShape,enableStiffener:state.enableStiffener,enableBandNotch:state.enableBandNotch,enableCarryGrip:state.enableCarryGrip,silPadOD:k.silPadOD,silPadDepth:k.silPadDepth,apronText:state.apronText,apronTextSize:k.apronTextSize,apronFont:k.apronFont,lowerBout:k.lb,bodyDepth:k.bd,waistWidth:k.waistWidth,waistHeight:k.waistHeight,backrestH:k.backrestH,totalLength:k.tl,stringPinSpan:k.pins,corkThick:k.cork,leanAngle:k.lean,saddleAngle:k.saddleAngle,hasMount:state.hasMount,mountProt:k.mount,tolMM:k.tol,insertHoleD:k.insertHoleD,baseInfill:state.baseInfill,enableWaist:state.enableWaist,bottomHeavy:state.bottomHeavy,sideMotif:state.sideMotif,motifStyle:state.motifStyle,inlayFit:state.inlayFit,inlayDepth:k.inlayDepth,enablePurfling:state.enablePurfling,enableBaseInlay:state.enableBaseInlay,enableBasePurfling:state.enableBasePurfling,enablePlinthBinding:state.enablePlinthBinding,enableBaseWindowAccents:state.enableBaseWindowAccents,enableColumnAccents:state.enableColumnAccents,spinePairedFholes:state.spinePairedFholes,showAmsPins:state.showAmsPins,palette:state.palette,inlayColor:state.inlayColor,unitMode:state.unitMode};
+ var shareObj={boutShape:state.boutShape,enableStiffener:state.enableStiffener,enableBandNotch:state.enableBandNotch,enableCarryGrip:state.enableCarryGrip,enableRearPerch:state.enableRearPerch,silPadOD:k.silPadOD,silPadDepth:k.silPadDepth,apronText:state.apronText,apronTextSize:k.apronTextSize,apronFont:k.apronFont,lowerBout:k.lb,bodyDepth:k.bd,waistWidth:k.waistWidth,waistHeight:k.waistHeight,backrestH:k.backrestH,totalLength:k.tl,stringPinSpan:k.pins,corkThick:k.cork,leanAngle:k.lean,saddleAngle:k.saddleAngle,hasMount:state.hasMount,mountProt:k.mount,tolMM:k.tol,insertHoleD:k.insertHoleD,baseInfill:state.baseInfill,enableWaist:state.enableWaist,bottomHeavy:state.bottomHeavy,sideMotif:state.sideMotif,motifStyle:state.motifStyle,inlayFit:state.inlayFit,inlayDepth:k.inlayDepth,enablePurfling:state.enablePurfling,enableBaseInlay:state.enableBaseInlay,enableBasePurfling:state.enableBasePurfling,enablePlinthBinding:state.enablePlinthBinding,enableBaseWindowAccents:state.enableBaseWindowAccents,enableColumnAccents:state.enableColumnAccents,spinePairedFholes:state.spinePairedFholes,showAmsPins:state.showAmsPins,palette:state.palette,inlayColor:state.inlayColor,unitMode:state.unitMode};
  var url=location.href.split("#")[0]+"#cfg="+encodeURIComponent(JSON.stringify(shareObj));
  try{history.replaceState(null,"",url);}catch(e){}
  if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -4401,6 +4788,7 @@ function bindEvents(){
  if(typeof p.enableStiffener==="boolean")state.enableStiffener=p.enableStiffener;
  if(typeof p.enableBandNotch==="boolean")state.enableBandNotch=p.enableBandNotch;
  if(typeof p.enableCarryGrip==="boolean")state.enableCarryGrip=p.enableCarryGrip;
+ if(typeof p.enableRearPerch==="boolean")state.enableRearPerch=p.enableRearPerch;
  if(typeof p.silPadOD==="number")state.silPadOD=p.silPadOD;
  if(typeof p.silPadDepth==="number")state.silPadDepth=p.silPadDepth;
  if(typeof p.apronText==="string")state.apronText=p.apronText;
@@ -4445,8 +4833,8 @@ function bindEvents(){
  el.addEventListener("blur",function(){state.highlightKey="";renderSVGs(computeKinematics());});
  });
 
- [["hasMount","hasMount"],["enableWaist","enableWaist"],["enableStiffener","enableStiffener"],["enableBandNotch","enableBandNotch"],["enableCarryGrip","enableCarryGrip"],["bottomHeavy","bottomHeavy"],["showCG","showCG"],["showDims","showDims"],["enablePurfling","enablePurfling"],["enableBaseInlay","enableBaseInlay"],["enableBasePurfling","enableBasePurfling"],["enablePlinthBinding","enablePlinthBinding"],["enableBaseWindowAccents","enableBaseWindowAccents"],["enableColumnAccents","enableColumnAccents"],["spinePairedFholes","spinePairedFholes"],["showAmsPins","showAmsPins"]].forEach(function(pair){
- document.getElementById(pair[0]).addEventListener("change",function(){state[pair[1]]=this.checked;if(pair[0]==="showCG"&&this.checked&&state.studioView!=="assembled"){state.studioView="assembled";document.querySelectorAll("#studioViewStrip .chip").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-sv")==="assembled");});setCamPreset("hero");}updateAll();});
+ [["hasMount","hasMount"],["enableWaist","enableWaist"],["enableStiffener","enableStiffener"],["enableBandNotch","enableBandNotch"],["enableCarryGrip","enableCarryGrip"],["enableRearPerch","enableRearPerch"],["bottomHeavy","bottomHeavy"],["showCG","showCG"],["showDims","showDims"],["enablePurfling","enablePurfling"],["enableBaseInlay","enableBaseInlay"],["enableBasePurfling","enableBasePurfling"],["enablePlinthBinding","enablePlinthBinding"],["enableBaseWindowAccents","enableBaseWindowAccents"],["enableColumnAccents","enableColumnAccents"],["spinePairedFholes","spinePairedFholes"],["showAmsPins","showAmsPins"]].forEach(function(pair){
+ document.getElementById(pair[0]).addEventListener("change",function(){state[pair[1]]=this.checked;if((pair[0]==="showCG"&&this.checked&&state.studioView!=="assembled")||(pair[0]==="enableRearPerch"&&!this.checked&&state.studioView==="p_perch")){state.studioView="assembled";document.querySelectorAll("#studioViewStrip .chip").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-sv")==="assembled");});setCamPreset("hero");}updateAll();});
  });
 
  document.querySelectorAll("#studioViewStrip .chip").forEach(function(b){
